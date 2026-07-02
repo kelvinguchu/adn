@@ -17,19 +17,19 @@
 
 /* Play/Pause button styling */
 .rhap_main-controls-button {
-  color: #2aaac6 !important;
+  color: #fd5202 !important;
   font-size: 24px !important;
   width: 48px !important;
   height: 48px !important;
   background-color: white !important;
-  border: 2px solid #2aaac6 !important;
+  border: 2px solid #fd5202 !important;
   border-radius: 50% !important;
   transition: all 0.2s ease !important;
   margin: 0 8px !important;
 }
 
 .rhap_main-controls-button:hover {
-  background-color: #2aaac6 !important;
+  background-color: #fd5202 !important;
   color: white !important;
   transform: scale(1.05) !important;
 }
@@ -49,8 +49,8 @@
 
 .rhap_rewind-button:hover,
 .rhap_forward-button:hover {
-  color: #2aaac6 !important;
-  background-color: rgba(42, 170, 198, 0.1) !important;
+  color: #fd5202 !important;
+  background-color: rgba(253, 82, 2, 0.1) !important;
 }
 
 /* Progress bar section */
@@ -72,7 +72,7 @@
 
 /* Progress bar indicator */
 .rhap_progress-indicator {
-  background-color: #2aaac6 !important;
+  background-color: #fd5202 !important;
   height: 100% !important;
   border-radius: 3px !important;
   transition: all 0.1s ease !important;
@@ -80,7 +80,7 @@
 
 /* Download progress */
 .rhap_download-progress {
-  background-color: rgba(42, 170, 198, 0.3) !important;
+  background-color: rgba(253, 82, 2, 0.3) !important;
   height: 100% !important;
   border-radius: 3px !important;
 }
@@ -117,8 +117,8 @@
 }
 
 .rhap_volume-button:hover {
-  color: #2aaac6 !important;
-  background-color: rgba(42, 170, 198, 0.1) !important;
+  color: #fd5202 !important;
+  background-color: rgba(253, 82, 2, 0.1) !important;
 }
 
 /* Volume bar */
@@ -132,7 +132,7 @@
 }
 
 .rhap_volume-indicator {
-  background-color: #2aaac6 !important;
+  background-color: #fd5202 !important;
   height: 100% !important;
   border-radius: 2px !important;
 }
@@ -144,8 +144,8 @@
 
 /* Additional status-based styling */
 .rhap_play-status--playing .rhap_progress-indicator {
-  background-color: #2aaac6 !important;
-  box-shadow: 0 0 8px rgba(42, 170, 198, 0.3) !important;
+  background-color: #fd5202 !important;
+  box-shadow: 0 0 8px rgba(253, 82, 2, 0.3) !important;
 }
 
 .rhap_play-status--paused .rhap_progress-indicator {

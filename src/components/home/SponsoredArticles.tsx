@@ -20,15 +20,15 @@ const SponsoredEmptyState: React.FC = () => {
       <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-sm text-gray-500 mb-6">
         <span className="flex items-center gap-1.5">
           <Phone className="h-3.5 w-3.5 text-amber-500" />
-          +252628881171
+          +252000000000
         </span>
         <span className="flex items-center gap-1.5">
           <Mail className="h-3.5 w-3.5 text-amber-500" />
-          Info@dawan.africa
+          Info@adntvnews.com
         </span>
       </div>
       <a
-        href="mailto:Info@dawan.africa?subject=Sponsored Article Inquiry"
+        href="mailto:Info@adntvnews.com?subject=Sponsored Article Inquiry"
         className="inline-flex items-center px-6 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-medium text-sm transition-colors"
       >
         Contact Us for Sponsorship

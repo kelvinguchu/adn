@@ -9,12 +9,12 @@ import { getPodcasts, getCategories, getPlaylists, getPlaylistById } from '@/lib
 
 export const metadata: Metadata = {
   ...sharedMetadata,
-  title: 'Podcasts | Dawan Africa - African Voices & Stories',
+  title: 'Podcasts | ADN TV News - African Voices & Stories',
   description:
     'Listen to engaging podcasts featuring African voices, stories, and perspectives. In-depth discussions on politics, culture, business, and current affairs across the continent.',
   openGraph: {
     ...sharedMetadata.openGraph,
-    title: 'Podcasts | Dawan Africa - African Voices & Stories',
+    title: 'Podcasts | ADN TV News - African Voices & Stories',
     description:
       'Listen to engaging podcasts featuring African voices, stories, and perspectives. In-depth discussions on politics, culture, business, and current affairs across the continent.',
     url: new URL('/podcasts', siteConfig.url).toString(),
@@ -24,13 +24,13 @@ export const metadata: Metadata = {
         url: '/logo.png',
         width: 1200,
         height: 630,
-        alt: 'Dawan Africa - African Podcasts & Audio Stories',
+        alt: 'ADN TV News - African Podcasts & Audio Stories',
       },
     ],
   },
   twitter: {
     ...sharedMetadata.twitter,
-    title: 'Podcasts | Dawan Africa - African Voices & Stories',
+    title: 'Podcasts | ADN TV News - African Voices & Stories',
     description:
       'Listen to engaging podcasts featuring African voices, stories, and perspectives. In-depth discussions on politics, culture, business, and current affairs across the continent.',
     images: ['/logo.png'],
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     'African politics podcast',
     'African business podcast',
     'Horn of Africa',
-    'Dawan Africa',
+    'ADN TV News',
     'African perspectives',
   ],
   alternates: {
@@ -115,7 +115,7 @@ export default async function PodcastsPage({ searchParams }: Readonly<PodcastsPa
       return (
         <main className="bg-gray-50 min-h-screen">
           <div className="container mx-auto px-4 py-8">
-            <h1 className="text-3xl font-bold text-[#2aaac6] mb-8">Podcast Playlists</h1>
+            <h1 className="text-3xl font-bold text-[#fd5202] mb-8">Podcast Playlists</h1>
             <PlaylistGrid playlists={playlists} />
           </div>
         </main>

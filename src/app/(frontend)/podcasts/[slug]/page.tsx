@@ -18,13 +18,13 @@ export async function generateMetadata({ params }: PodcastDetailPageProps): Prom
   if (!podcast) {
     return {
       ...sharedMetadata,
-      title: 'Podcast not found | Dawan Africa',
+      title: 'Podcast not found | ADN TV News',
       robots: { index: false, follow: false },
     }
   }
 
   const displayTitle = getPodcastDisplayTitle(podcast)
-  const description = podcast.description ?? 'Listen to or watch this podcast on Dawan Africa.'
+  const description = podcast.description ?? 'Listen to or watch this podcast on ADN TV News.'
   const coverImage = getPodcastCoverImage(podcast)
 
   return {

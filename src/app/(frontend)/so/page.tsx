@@ -12,22 +12,22 @@ import { getSomaliaHomePageData } from '@/lib/somalia-homepage-actions'
 
 export const metadata: Metadata = {
   ...sharedMetadata,
-  title: 'Dawan Africa Somalia - Somali News and Stories',
+  title: 'ADN TV News Somalia - Somali News and Stories',
   openGraph: {
     ...sharedMetadata.openGraph,
-    title: 'Dawan Africa Somalia - Somali News and Stories',
+    title: 'ADN TV News Somalia - Somali News and Stories',
     description:
       'Stay close to Somalia with the latest news, stories, and analysis from Mogadishu to Hargeisa. Trusted Somali coverage on politics, security, culture, and business.',
     type: 'website',
     url: `${siteConfig.url}/so`,
-    siteName: 'Dawan Africa Somalia',
+    siteName: 'ADN TV News Somalia',
   },
   twitter: {
     ...sharedMetadata.twitter,
-    title: 'Dawan Africa Somalia - Somali News and Stories',
+    title: 'ADN TV News Somalia - Somali News and Stories',
     description:
       'Stay close to Somalia with the latest news, stories, and analysis from Mogadishu to Hargeisa. Trusted Somali coverage on politics, security, culture, and business.',
-    site: '@dawanafrica',
+    site: '@adntvnews',
   },
   alternates: {
     canonical: new URL('/so', siteConfig.url).toString(),

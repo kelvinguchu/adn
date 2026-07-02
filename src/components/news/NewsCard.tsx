@@ -31,7 +31,7 @@ export const NewsCard: React.FC<NewsCardProps> = ({ post, showCategories = true 
       : null
 
   // Brand color instead of dynamic color
-  const brandColor = '#2aaac6'
+  const brandColor = '#fd5202'
 
   return (
     <article className="group shadow-md relative flex flex-col h-full overflow-hidden rounded-xl bg-white transition-all duration-500 hover:translate-y-[-4px]">
@@ -110,7 +110,7 @@ export const NewsCard: React.FC<NewsCardProps> = ({ post, showCategories = true 
             </div>
 
             {/* Title with simple hover effect */}
-            <h3 className="font-sans text-base leading-tight text-gray-900 group-hover:text-[#2aaac6] transition-colors">
+            <h3 className="font-sans text-base leading-tight text-gray-900 group-hover:text-[#fd5202] transition-colors">
               {post.name}
             </h3>
 

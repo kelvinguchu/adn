@@ -14,7 +14,7 @@ export async function GET(request: Request) {
       `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=10`,
       {
         headers: {
-          'User-Agent': 'Dawan-Africa-WebApp/1.0 (https://www.dawan.africa)',
+          'User-Agent': 'ADN-TV-News-WebApp/1.0 (https://www.adntvnews.com)',
         },
       },
     )

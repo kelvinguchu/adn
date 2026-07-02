@@ -69,7 +69,7 @@ export const ImageBlock: React.FC<ImageBlockProps> = ({ image, altText }) => {
         )}
       </figure>
       {imageObj && (
-        <ImageStructuredData image={imageObj} pageUrl={resolvePageUrl()} siteName="Dawan Africa" />
+        <ImageStructuredData image={imageObj} pageUrl={resolvePageUrl()} siteName="ADN TV News" />
       )}
     </>
   )
@@ -142,7 +142,7 @@ export const CoverBlock: React.FC<CoverBlockProps> = ({
 
       {/* Structured data for SEO */}
       {imageObj?.filename && (
-        <ImageStructuredData image={imageObj} pageUrl={resolvePageUrl()} siteName="Dawan Africa" />
+        <ImageStructuredData image={imageObj} pageUrl={resolvePageUrl()} siteName="ADN TV News" />
       )}
     </div>
   )

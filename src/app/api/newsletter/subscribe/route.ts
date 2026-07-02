@@ -152,7 +152,7 @@ async function sendWelcomeEmail(
       subject,
       html,
       headers: {
-        'List-Unsubscribe': `<${unsubscribeUrl}>, <mailto:info@dawan.africa?subject=unsubscribe>`,
+        'List-Unsubscribe': `<${unsubscribeUrl}>, <mailto:info@adntvnews.com?subject=unsubscribe>`,
         'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
       },
     })

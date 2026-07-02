@@ -34,7 +34,7 @@ const UserAuth: React.FC = () => {
       <div className="flex items-center space-x-2">
         <Link
           href="/account"
-          className="flex items-center text-xs text-gray-500 hover:text-[#2aaac6] transition-colors"
+          className="flex items-center text-xs text-gray-500 hover:text-[#fd5202] transition-colors"
         >
           <div className="flex items-center">
             <Avatar className="h-6 w-6 mr-1.5 border border-slate-200">
@@ -76,14 +76,14 @@ const UserAuth: React.FC = () => {
     <>
       <Link
         href="/login"
-        className="flex items-center text-xs text-gray-500 hover:text-[#2aaac6] transition-colors"
+        className="flex items-center text-xs text-gray-500 hover:text-[#fd5202] transition-colors"
       >
         <BiUser size={16} className="mr-1" />
         <span className="hidden sm:inline">Login</span>
       </Link>
       <Link
         href="/register"
-        className="hidden sm:flex items-center text-xs text-gray-500 hover:text-[#2aaac6] transition-colors"
+        className="hidden sm:flex items-center text-xs text-gray-500 hover:text-[#fd5202] transition-colors"
       >
         <BiUserPlus size={16} className="mr-1" />
         <span className="hidden sm:inline">Register</span>

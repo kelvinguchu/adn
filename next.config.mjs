@@ -6,7 +6,7 @@ const nextConfig = {
   experimental: {
     serverActions: {
       bodySizeLimit: '500mb',
-      allowedOrigins: ['dawan.africa', 'www.dawan.africa'],
+      allowedOrigins: ['adntvnews.com', 'www.adntvnews.com'],
     },
   },
 

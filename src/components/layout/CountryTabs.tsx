@@ -71,7 +71,7 @@ const CountryTabs: React.FC<CountryTabsProps> = ({ countries, isMobile = false }
     const widthClasses = compact ? 'min-w-0' : ''
 
     const baseClasses = `relative flex items-center justify-center ${spacingClasses} whitespace-nowrap rounded-none ${paddingClasses} font-semibold uppercase tracking-wide transition-colors duration-200 border-b-2`
-    const activeClasses = 'text-[#2aaac6] border-[#2aaac6]'
+    const activeClasses = 'text-[#fd5202] border-[#fd5202]'
     const loadingClasses = 'cursor-wait text-slate-400 border-transparent'
     const defaultClasses =
       'text-slate-500 border-transparent hover:text-slate-900 hover:border-slate-200'

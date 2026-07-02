@@ -135,7 +135,7 @@ export const NewsList: React.FC<NewsListProps> = async ({ searchParams = {} }) =
         <div className="mb-4">
           <Link
             href="/news"
-            className="inline-flex items-center text-[#2aaac6] hover:text-[#238ca3] transition-colors text-sm font-medium"
+            className="inline-flex items-center text-[#fd5202] hover:text-[#d64402] transition-colors text-sm font-medium"
           >
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to All News
@@ -182,8 +182,8 @@ export const NewsList: React.FC<NewsListProps> = async ({ searchParams = {} }) =
                     className={cn(
                       'rounded-full border px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm',
                       isActive
-                        ? 'border-[#2aaac6] bg-[#2aaac6] text-white shadow-sm'
-                        : 'border-gray-200 bg-white text-gray-600 hover:border-[#2aaac6] hover:text-[#2aaac6]',
+                        ? 'border-[#fd5202] bg-[#fd5202] text-white shadow-sm'
+                        : 'border-gray-200 bg-white text-gray-600 hover:border-[#fd5202] hover:text-[#fd5202]',
                     )}
                   >
                     {option.label}
@@ -226,7 +226,7 @@ export const NewsList: React.FC<NewsListProps> = async ({ searchParams = {} }) =
                 }
                 className={cn(
                   currentPage === 1 && 'pointer-events-none opacity-50',
-                  'hover:bg-[#2aaac6]/10 hover:text-[#2aaac6]',
+                  'hover:bg-[#fd5202]/10 hover:text-[#fd5202]',
                 )}
               />
             </PaginationItem>
@@ -241,8 +241,8 @@ export const NewsList: React.FC<NewsListProps> = async ({ searchParams = {} }) =
                     isActive={entry === currentPage}
                     className={cn(
                       entry === currentPage
-                        ? 'bg-[#2aaac6] text-white'
-                        : 'hover:bg-[#2aaac6]/10 hover:text-[#2aaac6]',
+                        ? 'bg-[#fd5202] text-white'
+                        : 'hover:bg-[#fd5202]/10 hover:text-[#fd5202]',
                     )}
                   >
                     {entry}
@@ -262,7 +262,7 @@ export const NewsList: React.FC<NewsListProps> = async ({ searchParams = {} }) =
                 }
                 className={cn(
                   currentPage === totalPages && 'pointer-events-none opacity-50',
-                  'hover:bg-[#2aaac6]/10 hover:text-[#2aaac6]',
+                  'hover:bg-[#fd5202]/10 hover:text-[#fd5202]',
                 )}
               />
             </PaginationItem>

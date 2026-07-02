@@ -89,7 +89,7 @@ const generateHeadlineVideoEntry = (video: HeadlineVideo, baseUrl: string): stri
   if (!thumbnailUrl || !contentUrl) return null
 
   const title = escapeXml(video.title || 'Untitled Video')
-  const description = escapeXml(video.description || video.title || 'Video from Dawan Africa')
+  const description = escapeXml(video.description || video.title || 'Video from ADN TV News')
 
   let videoTags = `
       <video:thumbnail_loc>${escapeXml(thumbnailUrl)}</video:thumbnail_loc>
@@ -117,7 +117,7 @@ const generateHeadlineVideoEntry = (video: HeadlineVideo, baseUrl: string): stri
 
   // Uploader info
   videoTags += `
-      <video:uploader info="${escapeXml(baseUrl)}">Dawan Africa</video:uploader>`
+      <video:uploader info="${escapeXml(baseUrl)}">ADN TV News</video:uploader>`
 
   return `  <url>
     <loc>${escapeXml(pageUrl)}</loc>
@@ -139,7 +139,7 @@ const generatePodcastVideoEntry = (podcast: Podcast, baseUrl: string): string | 
   if (!thumbnailUrl || !contentUrl) return null
 
   const title = escapeXml(podcast.title || 'Untitled Podcast')
-  const description = escapeXml(podcast.description || podcast.title || 'Podcast from Dawan Africa')
+  const description = escapeXml(podcast.description || podcast.title || 'Podcast from ADN TV News')
 
   let videoTags = `
       <video:thumbnail_loc>${escapeXml(thumbnailUrl)}</video:thumbnail_loc>
@@ -168,7 +168,7 @@ const generatePodcastVideoEntry = (podcast: Podcast, baseUrl: string): string | 
 
   // Uploader info - use host name if available
   const host = podcast.peopleInvolved?.find((p) => p.role === 'host')
-  const uploaderName = host?.name || 'Dawan Africa'
+  const uploaderName = host?.name || 'ADN TV News'
   videoTags += `
       <video:uploader info="${escapeXml(baseUrl)}">${escapeXml(uploaderName)}</video:uploader>`
 

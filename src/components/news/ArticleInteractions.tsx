@@ -157,10 +157,10 @@ export const ArticleInteractions: React.FC<ArticleInteractionsProps> = ({ post, 
             disabled={isUpdatingLike || isLoadingUser}
           >
             {isUpdatingLike ? (
-              <Loader2 className="h-4 w-4 text-[#2aaac6] animate-spin" />
+              <Loader2 className="h-4 w-4 text-[#fd5202] animate-spin" />
             ) : (
               <ThumbsUp
-                className={`h-4 w-4 ${isLiked ? 'text-blue-500 fill-blue-500' : 'text-[#2aaac6]'}`}
+                className={`h-4 w-4 ${isLiked ? 'text-blue-500 fill-blue-500' : 'text-[#fd5202]'}`}
               />
             )}
             <span className="text-sm font-medium">
@@ -173,10 +173,10 @@ export const ArticleInteractions: React.FC<ArticleInteractionsProps> = ({ post, 
             disabled={isUpdatingFavorite || isLoadingUser}
           >
             {isUpdatingFavorite ? (
-              <Loader2 className="h-4 w-4 text-[#2aaac6] animate-spin" />
+              <Loader2 className="h-4 w-4 text-[#fd5202] animate-spin" />
             ) : (
               <Bookmark
-                className={`h-4 w-4 ${isFavorited ? 'text-red-500 fill-red-500' : 'text-[#2aaac6]'}`}
+                className={`h-4 w-4 ${isFavorited ? 'text-red-500 fill-red-500' : 'text-[#fd5202]'}`}
               />
             )}
             <span className="text-sm font-medium">

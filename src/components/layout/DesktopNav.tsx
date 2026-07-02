@@ -17,7 +17,7 @@ const DesktopNav: React.FC<DesktopNavProps> = ({ categories }) => {
           <div className="col-span-3 relative z-20 bg-white">
             <SearchInput
               isHeaderSearch={true}
-              inputClassName="h-9 rounded-full text-sm border-gray-200 focus-visible:ring-[#2aaac6] bg-white"
+              inputClassName="h-9 rounded-full text-sm border-gray-200 focus-visible:ring-[#fd5202] bg-white"
               buttonClassName="h-9 px-3"
               redirectPath="/news"
               placeholder="Search articles..."

@@ -125,7 +125,7 @@ export const FloatingAudioPlayer: React.FC = () => {
           <div className="w-full h-full flex items-center justify-center">
             <button
               onClick={togglePlayPause}
-              className="w-12 h-12 flex items-center justify-center bg-[#2aaac6] hover:bg-[#238ca3] text-white rounded-lg transition-colors"
+              className="w-12 h-12 flex items-center justify-center bg-[#fd5202] hover:bg-[#d64402] text-white rounded-lg transition-colors"
             >
               {isActive ? <Pause className="w-6 h-6" /> : <Play className="w-6 h-6 ml-0.5" />}
             </button>
@@ -142,7 +142,7 @@ export const FloatingAudioPlayer: React.FC = () => {
             {/* Header with controls */}
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center space-x-2">
-                <Music className="w-4 h-4 text-[#2aaac6]" />
+                <Music className="w-4 h-4 text-[#fd5202]" />
                 <span className="text-xs text-gray-500 font-medium">Now Playing</span>
               </div>
               <div className="flex items-center space-x-1">
@@ -172,7 +172,7 @@ export const FloatingAudioPlayer: React.FC = () => {
               {displayArticleSlug && (
                 <Link
                   href={`/news/${displayArticleSlug}`}
-                  className="text-xs text-[#2aaac6] hover:text-[#238ca3] mt-1 inline-block"
+                  className="text-xs text-[#fd5202] hover:text-[#d64402] mt-1 inline-block"
                 >
                   View Article →
                 </Link>
@@ -189,7 +189,7 @@ export const FloatingAudioPlayer: React.FC = () => {
                 onKeyDown={handleProgressKeyDown}
               >
                 <div
-                  className="h-full bg-[#2aaac6] rounded-full transition-all duration-150"
+                  className="h-full bg-[#fd5202] rounded-full transition-all duration-150"
                   style={{ width: `${duration ? (currentTime / duration) * 100 : 0}%` }}
                 />
               </button>
@@ -211,7 +211,7 @@ export const FloatingAudioPlayer: React.FC = () => {
 
                 <button
                   onClick={togglePlayPause}
-                  className="w-10 h-10 flex items-center justify-center bg-[#2aaac6] hover:bg-[#238ca3] text-white rounded-full transition-colors"
+                  className="w-10 h-10 flex items-center justify-center bg-[#fd5202] hover:bg-[#d64402] text-white rounded-full transition-colors"
                 >
                   {isActive ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 ml-0.5" />}
                 </button>
@@ -244,7 +244,7 @@ export const FloatingAudioPlayer: React.FC = () => {
                   onKeyDown={handleVolumeKeyDown}
                 >
                   <div
-                    className="h-full bg-[#2aaac6] rounded-full transition-all duration-150"
+                    className="h-full bg-[#fd5202] rounded-full transition-all duration-150"
                     style={{ width: `${volume * 100}%` }}
                   />
                 </button>

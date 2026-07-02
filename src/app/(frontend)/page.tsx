@@ -10,22 +10,22 @@ import { getHomePageData } from '@/lib/homepage-actions'
 
 export const metadata: Metadata = {
   ...sharedMetadata,
-  title: 'Dawan Africa - Uncovering the Continent Through Its Own Lens',
+  title: "ADN TV News - Africa's Stories, Told Boldly",
   openGraph: {
     ...sharedMetadata.openGraph,
-    title: 'Dawan Africa - Uncovering the Continent Through Its Own Lens',
+    title: "ADN TV News - Africa's Stories, Told Boldly",
     description:
       'Discover the latest news, stories, and insights from across Africa. Your trusted source for African perspectives on politics, culture, business, and more.',
     type: 'website',
     url: siteConfig.url,
-    siteName: 'Dawan Africa',
+    siteName: 'ADN TV News',
   },
   twitter: {
     ...sharedMetadata.twitter,
-    title: 'Dawan Africa - Uncovering the Continent Through Its Own Lens',
+    title: "ADN TV News - Africa's Stories, Told Boldly",
     description:
       'Discover the latest news, stories, and insights from across Africa. Your trusted source for African perspectives on politics, culture, business, and more.',
-    site: '@dawanafrica',
+    site: '@adntvnews',
   },
   alternates: {
     canonical: new URL('/', siteConfig.url).toString(),

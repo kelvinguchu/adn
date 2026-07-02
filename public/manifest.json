@@ -1,5 +1,5 @@
 {
-  "theme_color": "#2EC6FE",
+  "theme_color": "#fd5202",
   "background_color": "#FFFFFF",
   "icons": [
     {
@@ -20,9 +20,9 @@
   "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
   "dir": "auto",
   "lang": "en-US",
-  "name": "Dawan Africa",
-  "short_name": "Dawan Africa",
-  "description": "Dawan Africa",
+  "name": "ADN TV News",
+  "short_name": "ADN TV News",
+  "description": "ADN TV News",
   "id": "/",
   "start_url": "/",
   "scope": "/",

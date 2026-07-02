@@ -15,13 +15,13 @@ export const RecentNewsList: React.FC<RecentNewsListProps> = ({ posts, postsToSh
     <Card className="h-full border-0 py-2 shadow-md">
       <div
         className="sticky top-0 flex items-center justify-between gap-2 border-b border-gray-100 bg-white p-2 sm:p-3 -mb-4 z-10"
-        style={{ borderColor: '#2aaac6' }}
+        style={{ borderColor: '#fd5202' }}
       >
         <div className="flex items-center gap-1 sm:gap-2">
-          <Newspaper className="h-4 w-4 sm:h-5 sm:w-5" style={{ color: '#2aaac6' }} />
+          <Newspaper className="h-4 w-4 sm:h-5 sm:w-5" style={{ color: '#fd5202' }} />
           <h2 className="font-sans text-base sm:text-xl font-bold text-gray-900">Recent News</h2>
         </div>
-        <div className="text-[10px] sm:text-xs text-[#2aaac6] font-medium">
+        <div className="text-[10px] sm:text-xs text-[#fd5202] font-medium">
           {postsToShow} articles
         </div>
       </div>

@@ -38,7 +38,7 @@ export const FeaturedPostCard: React.FC<FeaturedPostCardProps> = ({
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent">
             <div className="absolute bottom-0 left-0 p-3 sm:p-4 md:p-6">
               <div className="mb-2 flex gap-2">
-                <Badge className="text-xs font-medium" style={{ backgroundColor: '#2aaac6' }}>
+                <Badge className="text-xs font-medium" style={{ backgroundColor: '#fd5202' }}>
                   FEATURED
                 </Badge>
                 <Badge
@@ -58,7 +58,7 @@ export const FeaturedPostCard: React.FC<FeaturedPostCardProps> = ({
               )}
               <div
                 className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-medium text-white transition-all group-hover:gap-2"
-                style={{ backgroundColor: '#2aaac6' }}
+                style={{ backgroundColor: '#fd5202' }}
               >
                 Read Full Story
                 <ArrowRight className="ml-1 h-3 w-3 sm:h-4 sm:w-4" />
@@ -78,7 +78,7 @@ export const FeaturedPostCard: React.FC<FeaturedPostCardProps> = ({
           )}
           <div
             className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-medium text-white transition-all group-hover:gap-2"
-            style={{ backgroundColor: '#2aaac6' }}
+            style={{ backgroundColor: '#fd5202' }}
           >
             Read Full Story
             <ArrowRight className="ml-1 h-3 w-3 sm:h-4 sm:w-4" />

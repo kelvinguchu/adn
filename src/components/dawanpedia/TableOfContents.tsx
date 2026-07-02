@@ -109,9 +109,9 @@ export function TableOfContents({ items }: Readonly<TableOfContentsProps>) {
                 onClick={(e) => handleClick(e, item.id)}
                 className={cn(
                   'group relative flex items-start gap-2 rounded-lg px-3 py-2.5 text-sm transition-all duration-200',
-                  'hover:bg-[#2aaac6]/10 hover:text-[#2aaac6]',
+                  'hover:bg-[#fd5202]/10 hover:text-[#fd5202]',
                   isActive &&
-                    'bg-[#2aaac6]/10 text-[#2aaac6] font-medium border-l-2 border-[#2aaac6]',
+                    'bg-[#fd5202]/10 text-[#fd5202] font-medium border-l-2 border-[#fd5202]',
                   !isFirstLevel && 'text-sm',
                 )}
                 style={{ paddingLeft: `${12 + depthPadding}px` }}
@@ -122,7 +122,7 @@ export function TableOfContents({ items }: Readonly<TableOfContentsProps>) {
                     className={cn(
                       'h-3.5 w-3.5 flex-shrink-0 mt-0.5 transition-all duration-200',
                       isActive
-                        ? 'text-[#2aaac6]'
+                        ? 'text-[#fd5202]'
                         : 'text-muted-foreground group-hover:translate-x-0.5',
                     )}
                   />
@@ -136,7 +136,7 @@ export function TableOfContents({ items }: Readonly<TableOfContentsProps>) {
                     className={cn(
                       'flex-shrink-0 rounded-md px-1.5 py-0.5 text-xs font-medium transition-colors duration-200',
                       isActive
-                        ? 'bg-[#2aaac6]/20 text-[#2aaac6]'
+                        ? 'bg-[#fd5202]/20 text-[#fd5202]'
                         : 'bg-secondary text-secondary-foreground',
                     )}
                   >

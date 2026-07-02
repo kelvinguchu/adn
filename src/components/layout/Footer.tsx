@@ -25,46 +25,46 @@ const Footer: React.FC = () => {
           <div className="sm:col-span-2 lg:col-span-4">
             <div className="mb-4 sm:mb-6">
               <Image
-                src="/dark-mode-logo.png"
-                alt="Dawan Africa"
+                src="/logo.png"
+                alt="ADN TV News"
                 width={140}
                 height={42}
                 priority
                 className="mb-3 sm:mb-4 w-auto h-[36px] sm:h-[42px]"
               />
               <p className="text-slate-300 text-sm max-w-xs">
-                Uncovering the Continent — Through Its Own Lens
+                Africa&apos;s Stories, Told Boldly
               </p>
             </div>
 
             <div className="flex flex-col space-y-2 sm:space-y-3 text-slate-300 text-sm">
               <div className="flex items-center">
-                <BiMap className="h-4 w-4 sm:h-5 sm:w-5 mr-3 text-[#2aaac6]" />
-                <span>Marinio Rd, Mogadishu, Somalia</span>
+                <BiMap className="h-4 w-4 sm:h-5 sm:w-5 mr-3 text-[#fd5202]" />
+                <span>Mogadishu, Somalia</span>
               </div>
               <div className="flex items-center">
-                <BiPhone className="h-4 w-4 sm:h-5 sm:w-5 mr-3 text-[#2aaac6]" />
-                <span>+252628881171</span>
+                <BiPhone className="h-4 w-4 sm:h-5 sm:w-5 mr-3 text-[#fd5202]" />
+                <span>+252000000000</span>
               </div>
               <div className="flex items-center">
-                <BiEnvelope className="h-4 w-4 sm:h-5 sm:w-5 mr-3 text-[#2aaac6]" />
-                <span>Info@dawan.africa</span>
+                <BiEnvelope className="h-4 w-4 sm:h-5 sm:w-5 mr-3 text-[#fd5202]" />
+                <span>Info@adntvnews.com</span>
               </div>
             </div>
             <div className="mt-4 sm:mt-6 flex space-x-3 sm:space-x-4">
               <a
-                href="https://youtube.com/@dawanafrica?si=MeDNmWJDGkFWiF45"
+                href="https://youtube.com/@adntvnews?si=MeDNmWJDGkFWiF45"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-slate-800 p-1.5 sm:p-2 rounded-full hover:bg-[#2aaac6] transition-colors"
+                className="bg-slate-800 p-1.5 sm:p-2 rounded-full hover:bg-[#fd5202] transition-colors"
               >
                 <BiLogoYoutube className="h-4 w-4 sm:h-5 sm:w-5" />
               </a>
               <a
-                href="https://x.com/dawanafrica?s=11&t=cGgYbc_v8C1zcdmiZHSiRg"
+                href="https://x.com/adntvnews"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-slate-800 p-1.5 sm:p-2 rounded-full hover:bg-[#2aaac6] transition-colors"
+                className="bg-slate-800 p-1.5 sm:p-2 rounded-full hover:bg-[#fd5202] transition-colors"
               >
                 <BiLogoTwitter className="h-4 w-4 sm:h-5 sm:w-5" />
               </a>
@@ -72,15 +72,15 @@ const Footer: React.FC = () => {
                 href="https://www.facebook.com/share/1DLeMnVa2e/?mibextid=wwXIfr"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-slate-800 p-1.5 sm:p-2 rounded-full hover:bg-[#2aaac6] transition-colors"
+                className="bg-slate-800 p-1.5 sm:p-2 rounded-full hover:bg-[#fd5202] transition-colors"
               >
                 <BiLogoFacebook className="h-4 w-4 sm:h-5 sm:w-5" />
               </a>
               <a
-                href="https://www.tiktok.com/@dawanafrica?_t=ZS-8wXUI4l8QKX&_r=1"
+                href="https://www.tiktok.com/@adntvnews?_t=ZS-8wXUI4l8QKX&_r=1"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-slate-800 p-1.5 sm:p-2 rounded-full hover:bg-[#2aaac6] transition-colors"
+                className="bg-slate-800 p-1.5 sm:p-2 rounded-full hover:bg-[#fd5202] transition-colors"
               >
                 <BiLogoTiktok className="h-4 w-4 sm:h-5 sm:w-5" />
               </a>
@@ -88,14 +88,14 @@ const Footer: React.FC = () => {
           </div>
 
           <div className="hidden sm:block sm:col-span-1 lg:col-span-2">
-            <h4 className="text-base sm:text-lg font-bold mb-3 sm:mb-4 text-white relative pb-2 before:content-[''] before:absolute before:bottom-0 before:left-0 before:w-10 sm:before:w-12 before:h-0.5 before:bg-[#2aaac6]">
+            <h4 className="text-base sm:text-lg font-bold mb-3 sm:mb-4 text-white relative pb-2 before:content-[''] before:absolute before:bottom-0 before:left-0 before:w-10 sm:before:w-12 before:h-0.5 before:bg-[#fd5202]">
               Quick Links
             </h4>
             <ul className="space-y-1.5 sm:space-y-2 text-sm">
               <li>
                 <Link
                   href="/"
-                  className="text-slate-300 hover:text-[#2aaac6] transition-colors flex items-center"
+                  className="text-slate-300 hover:text-[#fd5202] transition-colors flex items-center"
                 >
                   <BiChevronRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 mr-1.5 sm:mr-2" />
                   Home
@@ -104,7 +104,7 @@ const Footer: React.FC = () => {
               <li>
                 <Link
                   href="/news"
-                  className="text-slate-300 hover:text-[#2aaac6] transition-colors flex items-center"
+                  className="text-slate-300 hover:text-[#fd5202] transition-colors flex items-center"
                 >
                   <BiChevronRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 mr-1.5 sm:mr-2" />
                   Latest News
@@ -113,7 +113,7 @@ const Footer: React.FC = () => {
               <li>
                 <Link
                   href="/about"
-                  className="text-slate-300 hover:text-[#2aaac6] transition-colors flex items-center"
+                  className="text-slate-300 hover:text-[#fd5202] transition-colors flex items-center"
                 >
                   <BiChevronRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 mr-1.5 sm:mr-2" />
                   About Us
@@ -131,16 +131,16 @@ const Footer: React.FC = () => {
 
         <div className="border-t border-slate-800 mt-6 pt-6 flex flex-col sm:flex-row justify-between items-center">
           <p className="text-slate-400 text-xs sm:text-sm">
-            &copy; {currentYear} Dawan Africa. All rights reserved.
+            &copy; {currentYear} ADN TV News. All rights reserved.
           </p>
           <div className="mt-4 sm:mt-0 flex flex-wrap justify-center gap-4 sm:gap-6">
             <Link
               href="/privacy-policy"
-              className="text-slate-400 hover:text-[#2aaac6] text-xs sm:text-sm"
+              className="text-slate-400 hover:text-[#fd5202] text-xs sm:text-sm"
             >
               Privacy Policy
             </Link>
-            <Link href="/terms" className="text-slate-400 hover:text-[#2aaac6] text-xs sm:text-sm">
+            <Link href="/terms" className="text-slate-400 hover:text-[#fd5202] text-xs sm:text-sm">
               Terms of Service
             </Link>
           </div>

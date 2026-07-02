@@ -4,8 +4,8 @@ import Image from 'next/image'
 const Icon = () => (
   <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
     <Image
-      src="/dark-mode-logo.png"
-      alt="Dawana Africa Logo"
+      src="/logo.png"
+      alt="ADN TV News Logo"
       width={200}
       height={80}
       style={{ padding: '10px 0' }}

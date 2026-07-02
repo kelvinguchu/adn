@@ -158,7 +158,7 @@ export default function ResetPasswordPage() {
                     type={showPassword ? 'text' : 'password'}
                     autoComplete="new-password"
                     required
-                    className="pl-10 pr-10 bg-white border-slate-200 focus:border-[#2aaac6] focus:ring-[#2aaac6]/10 text-sm"
+                    className="pl-10 pr-10 bg-white border-slate-200 focus:border-[#fd5202] focus:ring-[#fd5202]/10 text-sm"
                     placeholder="Enter new password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -188,7 +188,7 @@ export default function ResetPasswordPage() {
                     type={showConfirmPassword ? 'text' : 'password'}
                     autoComplete="new-password"
                     required
-                    className="pl-10 pr-10 bg-white border-slate-200 focus:border-[#2aaac6] focus:ring-[#2aaac6]/10 text-sm"
+                    className="pl-10 pr-10 bg-white border-slate-200 focus:border-[#fd5202] focus:ring-[#fd5202]/10 text-sm"
                     placeholder="Confirm new password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
@@ -262,7 +262,7 @@ export default function ResetPasswordPage() {
               <div className="pt-2">
                 <Button
                   type="submit"
-                  className="w-full bg-[#2aaac6] hover:bg-[#238da1] shadow-sm transition-colors text-sm"
+                  className="w-full bg-[#fd5202] hover:bg-[#d64402] shadow-sm transition-colors text-sm"
                   disabled={isLoading || !token || !password || !confirmPassword}
                 >
                   {isLoading ? (
@@ -280,14 +280,14 @@ export default function ResetPasswordPage() {
             <div className="mt-6 text-center space-y-4">
               <p className="text-sm text-slate-500">
                 Remember your password?{' '}
-                <Link href="/login" className="font-medium text-[#2aaac6] hover:text-[#238da1]">
+                <Link href="/login" className="font-medium text-[#fd5202] hover:text-[#d64402]">
                   Sign in here
                 </Link>
               </p>
 
               <Link
                 href="/"
-                className="inline-flex items-center text-sm text-slate-500 hover:text-[#2aaac6] transition-colors"
+                className="inline-flex items-center text-sm text-slate-500 hover:text-[#fd5202] transition-colors"
               >
                 <ArrowLeft className="h-4 w-4 mr-1" />
                 Back to Home

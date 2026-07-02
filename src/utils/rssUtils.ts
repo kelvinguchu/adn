@@ -77,7 +77,7 @@ export function generateRSSDescription(post: BlogPost, maxLength: number = 300):
   }
 
   if (!description.trim()) {
-    description = post.name || 'Read more on Dawan Africa'
+    description = post.name || 'Read more on ADN TV News'
   }
 
   if (description.length > maxLength) {
@@ -189,8 +189,8 @@ export function generateRSSFeed(posts: BlogPost[]): string {
     <language>${language}</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <generator>Next.js RSS Generator</generator>
-    <webMaster>info@dawan.africa (Dawan Africa)</webMaster>
-    <managingEditor>info@dawan.africa (Dawan Africa)</managingEditor>
+    <webMaster>info@adntvnews.com (ADN TV News)</webMaster>
+    <managingEditor>info@adntvnews.com (ADN TV News)</managingEditor>
     <copyright>Copyright ${new Date().getFullYear()} ${siteConfig.name}</copyright>
     <image>
       <url>${link}/logo.png</url>

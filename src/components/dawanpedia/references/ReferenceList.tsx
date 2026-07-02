@@ -56,7 +56,7 @@ export function ReferenceList({ references }: Readonly<ReferenceListProps>) {
               key={key}
               className="flex gap-4 pb-4 border-b border-gray-100 last:border-0 last:pb-0"
             >
-              <span className="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-[#2aaac6]/10 text-[#2aaac6] text-xs font-semibold">
+              <span className="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-[#fd5202]/10 text-[#fd5202] text-xs font-semibold">
                 {index + 1}
               </span>
               <div className="flex-1 space-y-1">
@@ -67,7 +67,7 @@ export function ReferenceList({ references }: Readonly<ReferenceListProps>) {
                 {reference.url && (
                   <a
                     href={reference.url}
-                    className="text-[#2aaac6] hover:text-[#26a8d1] hover:underline inline-flex items-center gap-1 transition-colors"
+                    className="text-[#fd5202] hover:text-[#c43d02] hover:underline inline-flex items-center gap-1 transition-colors"
                     target="_blank"
                     rel="noopener noreferrer"
                   >

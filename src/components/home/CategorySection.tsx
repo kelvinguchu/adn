@@ -44,7 +44,7 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
     },
     {
       icon: <CircleDollarSign className="h-8 w-8" />,
-      gradient: 'from-[#2aaac6] to-[#218ba0]',
+      gradient: 'from-[#fd5202] to-[#c43d02]',
     },
     {
       icon: <Smartphone className="h-8 w-8" />,
@@ -60,7 +60,7 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
     },
     {
       icon: <Sparkles className="h-8 w-8" />,
-      gradient: 'from-[#2aaac6] to-[#218ba0]',
+      gradient: 'from-[#fd5202] to-[#c43d02]',
     },
   ]
 
@@ -123,7 +123,7 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
                       aria-label={`Read article: ${post.name}`}
                     >
                       <div className="flex flex-col">
-                        <h4 className="text-sm font-medium text-gray-900 line-clamp-2 group-hover/article:text-[#2aaac6] transition-colors mb-2">
+                        <h4 className="text-sm font-medium text-gray-900 line-clamp-2 group-hover/article:text-[#fd5202] transition-colors mb-2">
                           {post.name}
                         </h4>
                         <span className="text-xs text-gray-500">
@@ -137,10 +137,10 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
 
                     {/* Category browse link */}
                     <Link href={buildCategoryHref(category.slug)} className="block">
-                      <div className="mt-3 pt-3 border-t border-gray-100 flex justify-between items-center hover:text-[#2aaac6]/80 transition-colors">
-                        <span className="text-sm font-medium text-[#2aaac6]">Browse articles</span>
+                      <div className="mt-3 pt-3 border-t border-gray-100 flex justify-between items-center hover:text-[#fd5202]/80 transition-colors">
+                        <span className="text-sm font-medium text-[#fd5202]">Browse articles</span>
                         <div className="h-8 w-8 rounded-full flex items-center justify-center">
-                          <ArrowRight className="h-4 w-4 text-[#2aaac6]" />
+                          <ArrowRight className="h-4 w-4 text-[#fd5202]" />
                         </div>
                       </div>
                     </Link>
@@ -150,10 +150,10 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
                     <p className="text-sm text-gray-600 mb-3">
                       Explore the latest {category.name.toLowerCase()} articles
                     </p>
-                    <div className="mt-3 pt-3 border-t border-gray-100 flex justify-between items-center hover:text-[#2aaac6]/80 transition-colors">
-                      <span className="text-sm font-medium text-[#2aaac6]">Browse articles</span>
+                    <div className="mt-3 pt-3 border-t border-gray-100 flex justify-between items-center hover:text-[#fd5202]/80 transition-colors">
+                      <span className="text-sm font-medium text-[#fd5202]">Browse articles</span>
                       <div className="h-8 w-8 rounded-full flex items-center justify-center">
-                        <ArrowRight className="h-4 w-4 text-[#2aaac6]" />
+                        <ArrowRight className="h-4 w-4 text-[#fd5202]" />
                       </div>
                     </div>
                   </Link>

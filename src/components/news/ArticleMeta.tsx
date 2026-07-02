@@ -103,7 +103,7 @@ export const ArticleMeta: React.FC<ArticleMetaProps> = ({ post }) => {
               />
             </div>
           ) : (
-            <UserCircle className="h-6 w-6 sm:h-7 sm:w-7 text-[#2aaac6]" />
+            <UserCircle className="h-6 w-6 sm:h-7 sm:w-7 text-[#fd5202]" />
           )}
         </div>
         <div className="flex-1 min-w-0">
@@ -111,7 +111,7 @@ export const ArticleMeta: React.FC<ArticleMetaProps> = ({ post }) => {
             By{' '}
             <Link
               href={getReporterUrl(post)}
-              className="text-[#2aaac6] hover:text-[#238ca3] transition-colors underline decoration-1 underline-offset-2"
+              className="text-[#fd5202] hover:text-[#d64402] transition-colors underline decoration-1 underline-offset-2"
             >
               {getPostAuthorName(post)}
             </Link>{' '}

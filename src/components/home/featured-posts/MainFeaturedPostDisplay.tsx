@@ -37,8 +37,8 @@ export const MainFeaturedPostDisplay: React.FC<MainFeaturedPostDisplayProps> = (
                 className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
             ) : (
-              <div className="h-full w-full bg-gradient-to-r from-blue-50 to-teal-50 flex items-center justify-center">
-                <span className="text-[#2aaac6]/70 text-base sm:text-xl font-sans font-bold">
+              <div className="h-full w-full bg-gradient-to-r from-orange-50 to-indigo-50 flex items-center justify-center">
+                <span className="text-[#fd5202]/70 text-base sm:text-xl font-sans font-bold">
                   Featured Story
                 </span>
               </div>
@@ -63,7 +63,7 @@ export const MainFeaturedPostDisplay: React.FC<MainFeaturedPostDisplayProps> = (
                 <p className="mb-3 sm:mb-5 text-xs sm:text-sm leading-relaxed text-gray-200 line-clamp-2 sm:line-clamp-3">
                   {excerpt}
                 </p>
-                <div className="bg-[#2aaac6] hover:bg-[#2aaac6]/80 text-white gap-1 group-hover:gap-2 transition-all text-xs sm:text-sm h-8 sm:h-9 inline-flex items-center px-3 rounded-md">
+                <div className="bg-[#fd5202] hover:bg-[#fd5202]/80 text-white gap-1 group-hover:gap-2 transition-all text-xs sm:text-sm h-8 sm:h-9 inline-flex items-center px-3 rounded-md">
                   Read Full Story
                   <ArrowRight className="h-3 w-3 sm:h-4 sm:w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </div>

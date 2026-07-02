@@ -37,7 +37,7 @@ export function TimelineSection({ events }: Readonly<TimelineSectionProps>) {
   }
 
   return (
-    <div className="mt-6 border-l-2 border-[#2aaac6] pl-6 space-y-8">
+    <div className="mt-6 border-l-2 border-[#fd5202] pl-6 space-y-8">
       {events.map((event) => {
         const paragraphs = lexicalToParagraphs(event.description)
         const key =
@@ -60,7 +60,7 @@ export function TimelineSection({ events }: Readonly<TimelineSectionProps>) {
 
         return (
           <article key={key} className="relative group">
-            <span className="absolute -left-[29px] top-1 h-5 w-5 rounded-full bg-[#2aaac6] border-4 border-white shadow-sm group-hover:scale-110 transition-transform" />
+            <span className="absolute -left-[29px] top-1 h-5 w-5 rounded-full bg-[#fd5202] border-4 border-white shadow-sm group-hover:scale-110 transition-transform" />
             <header className="space-y-1 mb-3">
               <div className="font-semibold text-gray-900 text-base">{event.title}</div>
               <time className="text-sm text-gray-500 flex items-center gap-1">

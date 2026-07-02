@@ -32,7 +32,7 @@ function LoginClientBoundary() {
     <>
       {registered && (
         <div className="bg-blue-50 border border-blue-100 text-blue-700 p-4 mb-6 max-w-md mx-auto rounded-md shadow-sm flex items-center">
-          <CheckCircle2 className="h-5 w-5 mr-2 flex-shrink-0 text-[#2aaac6]" />
+          <CheckCircle2 className="h-5 w-5 mr-2 flex-shrink-0 text-[#fd5202]" />
           <p className="text-sm">Registration successful! Verify your email before signing in.</p>
         </div>
       )}

@@ -90,7 +90,7 @@ const PostCard: React.FC<PostCardProps> = ({ post, type }) => {
               <ThumbsUp className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-blue-500 mt-0.5 sm:mt-1 mr-2 sm:mr-3 flex-shrink-0" />
             )}
             <div>
-              <h3 className="font-medium text-sm sm:text-base text-slate-800 leading-tight hover:text-[#2aaac6]">
+              <h3 className="font-medium text-sm sm:text-base text-slate-800 leading-tight hover:text-[#fd5202]">
                 {post.name}
               </h3>
               <p className="text-xs text-slate-500 mt-0.5 sm:mt-1">{formattedDate}</p>
@@ -117,7 +117,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({ type, message }) => {
       )}
       <p className="text-sm text-slate-500">{message}</p>
       <div className="mt-3 sm:mt-4">
-        <Link href="/news" className="text-xs font-medium text-[#2aaac6] hover:text-[#238da1]">
+        <Link href="/news" className="text-xs font-medium text-[#fd5202] hover:text-[#d64402]">
           Browse articles to {type === 'favorites' ? 'favorite' : 'like'}
         </Link>
       </div>

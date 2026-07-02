@@ -5,26 +5,26 @@ import Link from 'next/link'
 export const OurPlatforms: React.FC = () => {
   const platforms = [
     {
-      name: 'Dawan TV',
+      name: 'ADN TV',
       description:
         'Broadcasting in Somali, focusing on the Somali region within the Horn of Africa.',
-      url: 'https://www.dawan.so',
-      displayUrl: 'www.dawan.so',
+      url: 'https://www.adntvnews.so',
+      displayUrl: 'www.adntvnews.so',
       icon: <BiTv className="h-8 w-8 sm:h-12 sm:w-12" />,
       language: 'Somali',
-      bgColor: 'bg-[#2aaac6]',
-      hoverColor: 'hover:bg-[#1e88a8]',
+      bgColor: 'bg-[#fd5202]',
+      hoverColor: 'hover:bg-[#c43d02]',
     },
     {
-      name: 'Dawan Africa',
+      name: 'ADN TV News',
       description:
         'Delivering news and content in English, covering the Horn of Africa countries and beyond.',
-      url: 'https://www.dawan.africa',
-      displayUrl: 'www.dawan.africa',
+      url: 'https://www.adntvnews.com',
+      displayUrl: 'www.adntvnews.com',
       icon: <BiGlobe className="h-8 w-8 sm:h-12 sm:w-12" />,
       language: 'English',
-      bgColor: 'bg-[#2aaac6]',
-      hoverColor: 'hover:bg-[#1e88a8]',
+      bgColor: 'bg-[#fd5202]',
+      hoverColor: 'hover:bg-[#c43d02]',
     },
     {
       name: 'بوابة إفريقيا ',
@@ -34,8 +34,8 @@ export const OurPlatforms: React.FC = () => {
       displayUrl: 'www.bawaba.africa',
       icon: <BiBookOpen className="h-8 w-8 sm:h-12 sm:w-12" />,
       language: 'Arabic',
-      bgColor: 'bg-[#2aaac6]',
-      hoverColor: 'hover:bg-[#1e88a8]',
+      bgColor: 'bg-[#fd5202]',
+      hoverColor: 'hover:bg-[#c43d02]',
     },
   ]
 
@@ -73,7 +73,7 @@ export const OurPlatforms: React.FC = () => {
                 </div>
 
                 {/* Platform Name */}
-                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-3 sm:mb-4 group-hover:text-[#2aaac6] transition-colors duration-300">
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-3 sm:mb-4 group-hover:text-[#fd5202] transition-colors duration-300">
                   {platform.name}
                 </h3>
 
@@ -100,7 +100,7 @@ export const OurPlatforms: React.FC = () => {
 
           {/* Bottom Message */}
           <div className="text-center mt-12 sm:mt-16">
-            <div className="bg-[#2aaac6] rounded-lg sm:rounded-xl p-6 sm:p-8 text-white">
+            <div className="bg-[#fd5202] rounded-lg sm:rounded-xl p-6 sm:p-8 text-white">
               <h3 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">
                 Connecting Communities Across Languages
               </h3>

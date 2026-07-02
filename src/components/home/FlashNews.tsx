@@ -18,14 +18,14 @@ export const FlashNews: React.FC<FlashNewsProps> = ({ currentFlashPost }) => {
     <div
       className="relative overflow-hidden"
       style={{
-        backgroundColor: 'rgba(42, 170, 198, 0.03)',
-        borderColor: 'rgba(42, 170, 198, 0.12)',
+        backgroundColor: 'rgba(253, 82, 2, 0.03)',
+        borderColor: 'rgba(253, 82, 2, 0.12)',
       }}
     >
       <div className="flex flex-wrap sm:flex-nowrap items-stretch">
         <div
           className="flex-shrink-0 px-3 py-1 sm:px-4 sm:py-2 text-white"
-          style={{ backgroundColor: '#2aaac6' }}
+          style={{ backgroundColor: '#fd5202' }}
         >
           <div className="flex items-center gap-1 h-full">
             <Zap className="h-3 w-3 sm:h-4 sm:w-4 animate-pulse text-white" />
@@ -44,7 +44,7 @@ export const FlashNews: React.FC<FlashNewsProps> = ({ currentFlashPost }) => {
           >
             <Link
               href={`/news/${currentFlashPost.slug}`}
-              className="text-gray-800 hover:text-[#2aaac6] hover:underline transition-colors"
+              className="text-gray-800 hover:text-[#fd5202] hover:underline transition-colors"
             >
               <span className="line-clamp-1 text-xs sm:text-sm font-medium">
                 {currentFlashPost.name}
@@ -56,8 +56,8 @@ export const FlashNews: React.FC<FlashNewsProps> = ({ currentFlashPost }) => {
         <div
           className="w-full sm:w-auto sm:ml-auto flex-shrink-0 border-t sm:border-t-0 sm:border-l px-3 py-1 sm:px-4 sm:py-2 text-xs"
           style={{
-            borderColor: 'rgba(42, 170, 198, 0.2)',
-            color: 'rgba(42, 170, 198, 0.8)',
+            borderColor: 'rgba(253, 82, 2, 0.2)',
+            color: 'rgba(253, 82, 2, 0.8)',
           }}
         >
           {formatTimeAgo(currentFlashPost.createdAt)}

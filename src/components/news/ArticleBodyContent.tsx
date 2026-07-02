@@ -45,7 +45,7 @@ const SOCIAL_LINKS = [
   },
   {
     label: 'Telegram',
-    href: 'https://t.me/Dawan_Africa',
+    href: 'https://t.me/ADN_TV_News',
     icon: <BiLogoTelegram className="h-4 w-4" />,
   },
   {
@@ -55,12 +55,12 @@ const SOCIAL_LINKS = [
   },
   {
     label: 'YouTube',
-    href: 'https://youtube.com/@dawanafrica?si=MeDNmWJDGkFWiF45',
+    href: 'https://youtube.com/@adntvnews?si=MeDNmWJDGkFWiF45',
     icon: <BiLogoYoutube className="h-4 w-4" />,
   },
   {
     label: 'X (Twitter)',
-    href: 'https://x.com/dawanafrica?s=11&t=cGgYbc_v8C1zcdmiZHSiRg',
+    href: 'https://x.com/adntvnews',
     icon: <BiLogoTwitter className="h-4 w-4" />,
   },
   {
@@ -70,7 +70,7 @@ const SOCIAL_LINKS = [
   },
   {
     label: 'TikTok',
-    href: 'https://www.tiktok.com/@dawanafrica?_t=ZS-8wXUI4l8QKX&_r=1',
+    href: 'https://www.tiktok.com/@adntvnews?_t=ZS-8wXUI4l8QKX&_r=1',
     icon: <BiLogoTiktok className="h-4 w-4" />,
   },
 ]
@@ -450,8 +450,8 @@ const SocialFollowBanner: React.FC<SocialFollowBannerProps> = ({ postTitle }) =>
             rel="noopener noreferrer"
             className={`inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full transition-colors ${
               link.accent
-                ? 'bg-[#2aaac6]/15 text-[#0d6c83] hover:bg-[#2aaac6]/25'
-                : 'bg-gray-100 hover:bg-[#2aaac6]/15 hover:text-[#0d6c83]'
+                ? 'bg-[#fd5202]/15 text-[#1a166b] hover:bg-[#fd5202]/25'
+                : 'bg-gray-100 hover:bg-[#fd5202]/15 hover:text-[#1a166b]'
             }`}
             aria-label={link.label}
           >
@@ -463,7 +463,7 @@ const SocialFollowBanner: React.FC<SocialFollowBannerProps> = ({ postTitle }) =>
             title={postTitle}
             buttonVariant="ghost"
             buttonSize="icon"
-            className="h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-gray-100 hover:bg-[#2aaac6]/15 hover:text-[#0d6c83]"
+            className="h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-gray-100 hover:bg-[#fd5202]/15 hover:text-[#1a166b]"
           />
         </div>
       </div>

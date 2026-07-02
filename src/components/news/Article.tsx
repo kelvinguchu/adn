@@ -90,11 +90,11 @@ export const Article: React.FC<ArticleProps> = ({
                     <div className="flex flex-col sm:flex-row sm:justify-between gap-3 mb-8">
                       <Link
                         href={moreArticlesHref}
-                        className="px-6 py-3 bg-[#2aaac6] hover:bg-[#238ca3] transition-colors text-white font-medium rounded-lg text-center sm:text-left"
+                        className="px-6 py-3 bg-[#fd5202] hover:bg-[#d64402] transition-colors text-white font-medium rounded-lg text-center sm:text-left"
                       >
                         {moreArticlesLabel}
                       </Link>
-                      <BackToTopButton className="px-6 py-3 bg-white hover:bg-gray-50 transition-colors text-[#2aaac6] font-medium border border-gray-200 rounded-lg text-center sm:text-left">
+                      <BackToTopButton className="px-6 py-3 bg-white hover:bg-gray-50 transition-colors text-[#fd5202] font-medium border border-gray-200 rounded-lg text-center sm:text-left">
                         Back to Top
                       </BackToTopButton>
                     </div>

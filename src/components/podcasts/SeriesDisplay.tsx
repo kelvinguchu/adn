@@ -73,7 +73,7 @@ export const SeriesDisplay: React.FC<SeriesDisplayProps> = ({
 
   return (
     <div className="relative bg-white rounded-3xl border-0 shadow-xl shadow-slate-200/50 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-[#2aaac6]/5 via-transparent to-slate-50/30" />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#fd5202]/5 via-transparent to-slate-50/30" />
 
       {/* Series Header */}
       <div className="relative">
@@ -105,8 +105,8 @@ export const SeriesDisplay: React.FC<SeriesDisplayProps> = ({
                     sizes="96px"
                   />
                 ) : (
-                  <div className="w-full h-full bg-gradient-to-br from-[#2aaac6]/20 via-[#2aaac6]/10 to-[#2aaac6]/5 flex items-center justify-center">
-                    <Music className="w-10 h-10 text-[#2aaac6]" />
+                  <div className="w-full h-full bg-gradient-to-br from-[#fd5202]/20 via-[#fd5202]/10 to-[#fd5202]/5 flex items-center justify-center">
+                    <Music className="w-10 h-10 text-[#fd5202]" />
                   </div>
                 )}
               </div>
@@ -117,7 +117,7 @@ export const SeriesDisplay: React.FC<SeriesDisplayProps> = ({
               <div className="flex items-start justify-between mb-4">
                 <div className="space-y-3">
                   <div className="flex items-center gap-3">
-                    <Badge className="bg-[#2aaac6]/10 text-[#2aaac6] border-[#2aaac6]/20 font-medium">
+                    <Badge className="bg-[#fd5202]/10 text-[#fd5202] border-[#fd5202]/20 font-medium">
                       Podcast Series
                     </Badge>
                   </div>
@@ -125,7 +125,7 @@ export const SeriesDisplay: React.FC<SeriesDisplayProps> = ({
                   <h2 className="text-2xl font-bold text-slate-900 leading-tight">
                     <Link
                       href={`/podcasts/series/${series.slug}`}
-                      className="hover:text-[#2aaac6] transition-colors duration-300"
+                      className="hover:text-[#fd5202] transition-colors duration-300"
                     >
                       {series.name}
                     </Link>
@@ -137,7 +137,7 @@ export const SeriesDisplay: React.FC<SeriesDisplayProps> = ({
                   variant="ghost"
                   size="sm"
                   onClick={() => setIsExpanded(!isExpanded)}
-                  className="flex items-center gap-2 h-10 px-4 rounded-full bg-slate-100/80 backdrop-blur-sm text-slate-600 hover:bg-[#2aaac6]/10 hover:text-[#2aaac6] transition-all duration-300"
+                  className="flex items-center gap-2 h-10 px-4 rounded-full bg-slate-100/80 backdrop-blur-sm text-slate-600 hover:bg-[#fd5202]/10 hover:text-[#fd5202] transition-all duration-300"
                 >
                   {isExpanded ? (
                     <>
@@ -154,13 +154,13 @@ export const SeriesDisplay: React.FC<SeriesDisplayProps> = ({
               {/* Series Stats */}
               <div className="flex flex-wrap items-center gap-6 text-sm">
                 <div className="flex items-center gap-2 text-slate-600">
-                  <div className="w-2 h-2 rounded-full bg-[#2aaac6]" />
+                  <div className="w-2 h-2 rounded-full bg-[#fd5202]" />
                   <span className="font-medium">{seriesEpisodes.length} episodes</span>
                 </div>
 
                 {latestEpisode && (
                   <div className="flex items-center gap-2 text-slate-600">
-                    <Calendar className="w-4 h-4 text-[#2aaac6]" />
+                    <Calendar className="w-4 h-4 text-[#fd5202]" />
                     <span>
                       Latest: {formatTimeAgo(latestEpisode.publishedAt || latestEpisode.createdAt)}
                     </span>
@@ -201,13 +201,13 @@ export const SeriesDisplay: React.FC<SeriesDisplayProps> = ({
               return (
                 <div
                   key={podcast.id}
-                  className="group mx-6 rounded-2xl border border-slate-200/60 hover:border-[#2aaac6]/30 hover:shadow-lg hover:shadow-[#2aaac6]/10 bg-white/60 backdrop-blur-sm transition-all duration-300"
+                  className="group mx-6 rounded-2xl border border-slate-200/60 hover:border-[#fd5202]/30 hover:shadow-lg hover:shadow-[#fd5202]/10 bg-white/60 backdrop-blur-sm transition-all duration-300"
                 >
                   <div className="p-5">
                     <div className="flex items-center gap-4">
                       {/* Episode Number */}
-                      <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#2aaac6]/10 flex items-center justify-center">
-                        <span className="text-sm font-bold text-[#2aaac6]">
+                      <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#fd5202]/10 flex items-center justify-center">
+                        <span className="text-sm font-bold text-[#fd5202]">
                           {podcast.episodeNumber || seriesEpisodes.length - index}
                         </span>
                       </div>
@@ -224,8 +224,8 @@ export const SeriesDisplay: React.FC<SeriesDisplayProps> = ({
                               sizes="64px"
                             />
                           ) : (
-                            <div className="w-full h-full bg-gradient-to-br from-[#2aaac6]/20 via-[#2aaac6]/10 to-[#2aaac6]/5 flex items-center justify-center">
-                              <Headphones className="w-6 h-6 text-[#2aaac6]" />
+                            <div className="w-full h-full bg-gradient-to-br from-[#fd5202]/20 via-[#fd5202]/10 to-[#fd5202]/5 flex items-center justify-center">
+                              <Headphones className="w-6 h-6 text-[#fd5202]" />
                             </div>
                           )}
 
@@ -233,9 +233,9 @@ export const SeriesDisplay: React.FC<SeriesDisplayProps> = ({
                           <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                             <div className="w-6 h-6 rounded-full bg-white/90 flex items-center justify-center">
                               {isCurrentTrack && isPlaying ? (
-                                <Pause className="w-3 h-3 text-[#2aaac6]" />
+                                <Pause className="w-3 h-3 text-[#fd5202]" />
                               ) : (
-                                <Play className="w-3 h-3 text-[#2aaac6] ml-0.5" />
+                                <Play className="w-3 h-3 text-[#fd5202] ml-0.5" />
                               )}
                             </div>
                           </div>
@@ -245,10 +245,10 @@ export const SeriesDisplay: React.FC<SeriesDisplayProps> = ({
                       {/* Episode Info */}
                       <div className="flex-grow min-w-0 space-y-2">
                         <div className="flex items-start justify-between gap-3">
-                          <h4 className="font-semibold text-slate-900 text-base line-clamp-2 leading-tight group-hover:text-[#2aaac6] transition-colors duration-300">
+                          <h4 className="font-semibold text-slate-900 text-base line-clamp-2 leading-tight group-hover:text-[#fd5202] transition-colors duration-300">
                             <Link
                               href={`/podcasts/${podcast.slug}`}
-                              className="hover:text-[#2aaac6] transition-colors duration-300"
+                              className="hover:text-[#fd5202] transition-colors duration-300"
                             >
                               {podcast.title}
                             </Link>
@@ -302,7 +302,7 @@ export const SeriesDisplay: React.FC<SeriesDisplayProps> = ({
                   <Button
                     variant="ghost"
                     onClick={() => setShowAll(false)}
-                    className="text-slate-600 hover:text-[#2aaac6] h-11 px-8 rounded-full hover:bg-[#2aaac6]/10 transition-all duration-300"
+                    className="text-slate-600 hover:text-[#fd5202] h-11 px-8 rounded-full hover:bg-[#fd5202]/10 transition-all duration-300"
                   >
                     Show less
                   </Button>
@@ -311,7 +311,7 @@ export const SeriesDisplay: React.FC<SeriesDisplayProps> = ({
                 <div className="text-center">
                   <Button
                     onClick={() => setShowAll(true)}
-                    className="bg-[#2aaac6] hover:bg-[#2aaac6]/90 text-white h-11 px-8 rounded-full shadow-lg hover:shadow-xl hover:shadow-[#2aaac6]/30 transition-all duration-300"
+                    className="bg-[#fd5202] hover:bg-[#fd5202]/90 text-white h-11 px-8 rounded-full shadow-lg hover:shadow-xl hover:shadow-[#fd5202]/30 transition-all duration-300"
                   >
                     Show {seriesEpisodes.length - maxEpisodesPreview} more episodes
                   </Button>

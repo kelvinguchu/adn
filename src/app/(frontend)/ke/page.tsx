@@ -11,22 +11,22 @@ import { ManualAd } from '@/components/ads/ManualAds'
 
 export const metadata: Metadata = {
   ...sharedMetadata,
-  title: 'Dawan Africa Kenya - Kenyan News and Stories',
+  title: 'ADN TV News Kenya - Kenyan News and Stories',
   openGraph: {
     ...sharedMetadata.openGraph,
-    title: 'Dawan Africa Kenya - Kenyan News and Stories',
+    title: 'ADN TV News Kenya - Kenyan News and Stories',
     description:
       'Discover the latest news, stories, and insights from Kenya. Your trusted source for Kenyan perspectives on politics, culture, business, and more.',
     type: 'website',
     url: `${siteConfig.url}/ke`,
-    siteName: 'Dawan Africa Kenya',
+    siteName: 'ADN TV News Kenya',
   },
   twitter: {
     ...sharedMetadata.twitter,
-    title: 'Dawan Africa Kenya - Kenyan News and Stories',
+    title: 'ADN TV News Kenya - Kenyan News and Stories',
     description:
       'Discover the latest news, stories, and insights from Kenya. Your trusted source for Kenyan perspectives on politics, culture, business, and more.',
-    site: '@dawanafrica',
+    site: '@adntvnews',
   },
   alternates: {
     canonical: new URL('/ke', siteConfig.url).toString(),

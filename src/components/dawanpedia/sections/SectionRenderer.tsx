@@ -48,7 +48,7 @@ export function SectionRenderer({ entry }: Readonly<SectionRendererProps>) {
             <header className="mb-6 border-b border-gray-200 pb-3">
               <h2 className="text-2xl font-bold text-gray-900">{section.heading}</h2>
             </header>
-            <div className="prose prose-slate max-w-none prose-headings:font-bold prose-headings:text-gray-900 prose-p:text-gray-700 prose-p:leading-relaxed prose-a:text-[#2aaac6] prose-a:no-underline hover:prose-a:underline prose-strong:text-gray-900 prose-code:text-[#2aaac6] prose-code:bg-gray-100 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm prose-pre:bg-gray-900 prose-pre:text-gray-100 prose-blockquote:border-[#2aaac6] prose-blockquote:bg-[#2aaac6]/5 prose-img:rounded-lg prose-img:shadow-md">
+            <div className="prose prose-slate max-w-none prose-headings:font-bold prose-headings:text-gray-900 prose-p:text-gray-700 prose-p:leading-relaxed prose-a:text-[#fd5202] prose-a:no-underline hover:prose-a:underline prose-strong:text-gray-900 prose-code:text-[#fd5202] prose-code:bg-gray-100 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm prose-pre:bg-gray-900 prose-pre:text-gray-100 prose-blockquote:border-[#fd5202] prose-blockquote:bg-[#fd5202]/5 prose-img:rounded-lg prose-img:shadow-md">
               <RichTextRenderer content={section.content as any} />
             </div>
             {hasTimelineEvents(section) ? <TimelineSection events={section.events} /> : null}

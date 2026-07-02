@@ -78,7 +78,7 @@ async function generateCategoryRSSFeed(posts: BlogPost[], category: BlogCategory
       posts.map(async (post) => {
         const postTitle = escapeXml(post.name || 'Untitled')
         const postLink = `${siteConfig.url}/news/${post.slug}`
-        const postDescription = escapeXml(post.name || 'Read more on Dawan Africa')
+        const postDescription = escapeXml(post.name || 'Read more on ADN TV News')
         const pubDate = new Date(getPostPublicationDate(post)).toUTCString()
         const guid = `${siteConfig.url}/news/${post.slug}`
 
@@ -105,8 +105,8 @@ async function generateCategoryRSSFeed(posts: BlogPost[], category: BlogCategory
     <language>${language}</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <generator>Next.js RSS Generator</generator>
-    <webMaster>info@dawan.africa (Dawan Africa)</webMaster>
-    <managingEditor>info@dawan.africa (Dawan Africa)</managingEditor>
+    <webMaster>info@adntvnews.com (ADN TV News)</webMaster>
+    <managingEditor>info@adntvnews.com (ADN TV News)</managingEditor>
     <copyright>Copyright ${new Date().getFullYear()} ${siteConfig.name}</copyright>
     <category>${escapedCategoryName}</category>
     <image>
@@ -151,7 +151,7 @@ export async function GET(
       `<?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0">
   <channel>
-    <title>Dawan Africa - RSS Feed Error</title>
+    <title>ADN TV News - RSS Feed Error</title>
     <description>An error occurred while generating the category RSS feed</description>
     <link>${siteConfig.url}</link>
   </channel>

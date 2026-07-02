@@ -22,7 +22,7 @@ const toAbsoluteUrl = (url?: string | null): string | undefined => {
 
 if (process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY) {
   webpush.setVapidDetails(
-    'mailto:infos@dawan.africa',
+    'mailto:infos@adntvnews.com',
     process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY,
     process.env.VAPID_PRIVATE_KEY,
   )
@@ -305,7 +305,7 @@ export async function sendNewPostNotification(_postId: string) {
 
     const title = post.name?.trim() || 'New article'
     const body =
-      getPostExcerpt(post, { maxLength: 140 }) || 'Read the latest story on Dawan Africa.'
+      getPostExcerpt(post, { maxLength: 140 }) || 'Read the latest story on ADN TV News.'
     const articleUrl =
       (typeof post.articleUrl === 'string' && post.articleUrl) ||
       `${SITE_URL}/news/${encodeURIComponent(post.slug)}`

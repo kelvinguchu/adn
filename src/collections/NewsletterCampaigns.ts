@@ -169,7 +169,7 @@ async function sendNewsletterEmail({
   const subject =
     typeof doc.subject === 'string' && doc.subject.length > 0
       ? doc.subject
-      : 'Dawan Africa Newsletter'
+      : 'ADN TV News Newsletter'
 
   try {
     const unsubscribeUrl = buildUnsubscribeUrl(subscriber.email)
@@ -195,9 +195,9 @@ async function sendNewsletterEmail({
       subject,
       html: htmlContent,
       text: textContent,
-      replyTo: 'info@dawan.africa',
+      replyTo: 'info@adntvnews.com',
       headers: {
-        'List-Unsubscribe': `<${unsubscribeUrl}>, <mailto:info@dawan.africa?subject=unsubscribe>`,
+        'List-Unsubscribe': `<${unsubscribeUrl}>, <mailto:info@adntvnews.com?subject=unsubscribe>`,
         'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
       },
     })

@@ -78,7 +78,7 @@ export const RelatedArticles: React.FC<RelatedArticlesProps> = ({
             <Link
               key={post.id}
               href={`/news/${post.slug}`}
-              className="group flex flex-col h-full bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 hover:border-[#2aaac6]/30"
+              className="group flex flex-col h-full bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 hover:border-[#fd5202]/30"
             >
               {thumbnailUrl ? (
                 <div className="relative h-40 sm:h-48 w-full overflow-hidden bg-gray-100">
@@ -92,13 +92,13 @@ export const RelatedArticles: React.FC<RelatedArticlesProps> = ({
                   <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 </div>
               ) : (
-                <div className="h-32 bg-gradient-to-r from-[#2aaac6]/10 to-[#2aaac6]/20 flex items-center justify-center">
-                  <span className="text-[#2aaac6] font-medium">Read Article</span>
+                <div className="h-32 bg-gradient-to-r from-[#fd5202]/10 to-[#fd5202]/20 flex items-center justify-center">
+                  <span className="text-[#fd5202] font-medium">Read Article</span>
                 </div>
               )}
 
               <div className="flex flex-col flex-grow p-4">
-                <h3 className="text-base sm:text-lg font-semibold text-gray-800 group-hover:text-[#2aaac6] transition-colors duration-300 mb-2 line-clamp-2">
+                <h3 className="text-base sm:text-lg font-semibold text-gray-800 group-hover:text-[#fd5202] transition-colors duration-300 mb-2 line-clamp-2">
                   {post.name}
                 </h3>
 
@@ -128,7 +128,7 @@ export const RelatedArticles: React.FC<RelatedArticlesProps> = ({
                             return (
                               <span
                                 key={categoryId}
-                                className="inline-block px-2 py-0.5 text-xs bg-[#2aaac6]/10 text-[#2aaac6] rounded-full"
+                                className="inline-block px-2 py-0.5 text-xs bg-[#fd5202]/10 text-[#fd5202] rounded-full"
                               >
                                 {categoryName}
                               </span>
@@ -140,7 +140,7 @@ export const RelatedArticles: React.FC<RelatedArticlesProps> = ({
                 </div>
 
                 <div className="mt-3 pt-3 border-t border-gray-100">
-                  <span className="inline-block text-xs sm:text-sm font-medium text-[#2aaac6] group-hover:translate-x-1 transition-transform duration-300">
+                  <span className="inline-block text-xs sm:text-sm font-medium text-[#fd5202] group-hover:translate-x-1 transition-transform duration-300">
                     Read more →
                   </span>
                 </div>

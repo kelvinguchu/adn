@@ -40,7 +40,7 @@ self.addEventListener('push', (event) => {
         url: url || '/', // URL to open on click
       },
       requireInteraction: false,
-      tag: 'dawan-notification', // This helps prevent duplicates
+      tag: 'adn-notification', // This helps prevent duplicates
     }
 
     // CRITICAL: Use event.waitUntil to ensure the notification is shown
@@ -54,7 +54,7 @@ self.addEventListener('push', (event) => {
         .catch((error) => {
           console.error('Error showing notification:', error)
           // Fallback notification to prevent iOS Safari from revoking permissions
-          return self.registration.showNotification('Dawan Africa News', {
+          return self.registration.showNotification('ADN TV News', {
             body: 'Stay updated with latest news',
             icon: '/logo.png',
             badge: '/favicon.png',
@@ -66,7 +66,7 @@ self.addEventListener('push', (event) => {
     console.error('Error parsing push data:', error)
     // Show fallback notification even if parsing fails
     event.waitUntil(
-      self.registration.showNotification('Dawan Africa News', {
+      self.registration.showNotification('ADN TV News', {
         body: 'Stay updated with latest news',
         icon: '/logo.png',
         badge: '/favicon.png',

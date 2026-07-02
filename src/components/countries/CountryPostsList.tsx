@@ -212,7 +212,7 @@ const CountryPostsList: React.FC<CountryPostsListProps> = ({
             <Button
               type="submit"
               size="default"
-              className="h-9 sm:h-10 px-3 sm:px-4 bg-[#2aaac6] hover:bg-[#238ca3]"
+              className="h-9 sm:h-10 px-3 sm:px-4 bg-[#fd5202] hover:bg-[#d64402]"
             >
               <Search className="h-4 w-4 sm:h-5 sm:w-5" />
               <span className="sr-only">Search</span>
@@ -257,7 +257,7 @@ const CountryPostsList: React.FC<CountryPostsListProps> = ({
             size="sm"
             onClick={goToPreviousPage}
             disabled={currentPage === 1}
-            className="h-8 w-8 sm:h-10 sm:w-10 p-0 hover:bg-[#2aaac6]/10 hover:text-[#2aaac6]"
+            className="h-8 w-8 sm:h-10 sm:w-10 p-0 hover:bg-[#fd5202]/10 hover:text-[#fd5202]"
           >
             <ArrowLeft className="h-4 w-4 sm:h-5 sm:w-5" />
           </Button>
@@ -269,7 +269,7 @@ const CountryPostsList: React.FC<CountryPostsListProps> = ({
             size="sm"
             onClick={goToNextPage}
             disabled={currentPage === totalPages}
-            className="h-8 w-8 sm:h-10 sm:w-10 p-0 hover:bg-[#2aaac6]/10 hover:text-[#2aaac6]"
+            className="h-8 w-8 sm:h-10 sm:w-10 p-0 hover:bg-[#fd5202]/10 hover:text-[#fd5202]"
           >
             <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />
           </Button>

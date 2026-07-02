@@ -57,7 +57,7 @@ export const VideoSearchBar: React.FC<VideoSearchBarProps> = ({ defaultValue = '
           </button>
         )}
       </div>
-      <Button type="submit" className="bg-[#2aaac6] text-white hover:bg-[#2194ac]">
+      <Button type="submit" className="bg-[#fd5202] text-white hover:bg-[#c43d02]">
         <Search className="h-5 w-5" />
         <span className="sr-only">Search videos</span>
       </Button>

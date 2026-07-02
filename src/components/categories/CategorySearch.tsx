@@ -98,7 +98,7 @@ export const CategorySearch: React.FC<CategorySearchProps> = ({
       <Button
         type="submit"
         size="default"
-        className={`bg-[#2aaac6] hover:bg-[#238ca3] ${buttonClassName}`}
+        className={`bg-[#fd5202] hover:bg-[#d64402] ${buttonClassName}`}
       >
         <Search className="h-5 w-5" />
         <span className="sr-only">Search</span>

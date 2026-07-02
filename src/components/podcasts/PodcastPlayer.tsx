@@ -125,7 +125,7 @@ export const PodcastPlayer: React.FC<PodcastPlayerProps> = ({
       <div
         className={`relative bg-gradient-to-r from-white via-slate-50/50 to-white rounded-2xl border border-slate-200/60 shadow-lg shadow-slate-200/40 overflow-hidden ${className}`}
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-[#2aaac6]/5 via-transparent to-[#2aaac6]/5" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#fd5202]/5 via-transparent to-[#fd5202]/5" />
 
         <div className="relative p-5">
           <div className="flex items-center gap-4">
@@ -140,8 +140,8 @@ export const PodcastPlayer: React.FC<PodcastPlayerProps> = ({
                   sizes="64px"
                 />
               ) : (
-                <div className="w-full h-full bg-gradient-to-br from-[#2aaac6]/20 via-[#2aaac6]/10 to-[#2aaac6]/5 flex items-center justify-center">
-                  <Headphones className="w-6 h-6 text-[#2aaac6]" />
+                <div className="w-full h-full bg-gradient-to-br from-[#fd5202]/20 via-[#fd5202]/10 to-[#fd5202]/5 flex items-center justify-center">
+                  <Headphones className="w-6 h-6 text-[#fd5202]" />
                 </div>
               )}
             </div>
@@ -151,7 +151,7 @@ export const PodcastPlayer: React.FC<PodcastPlayerProps> = ({
               <h3 className="font-semibold text-slate-900 text-sm line-clamp-1">
                 <Link
                   href={`/podcasts/${podcast.slug}`}
-                  className="hover:text-[#2aaac6] transition-colors duration-300"
+                  className="hover:text-[#fd5202] transition-colors duration-300"
                 >
                   {displayTitle}
                 </Link>
@@ -169,7 +169,7 @@ export const PodcastPlayer: React.FC<PodcastPlayerProps> = ({
                 size="sm"
                 onClick={handlePlayPause}
                 disabled={!audioTrack}
-                className="w-10 h-10 p-0 rounded-full bg-[#2aaac6]/10 hover:bg-[#2aaac6]/20 text-[#2aaac6] transition-all duration-300"
+                className="w-10 h-10 p-0 rounded-full bg-[#fd5202]/10 hover:bg-[#fd5202]/20 text-[#fd5202] transition-all duration-300"
               >
                 {isCurrentTrack && isPlaying ? (
                   <Pause className="w-4 h-4" />
@@ -191,7 +191,7 @@ export const PodcastPlayer: React.FC<PodcastPlayerProps> = ({
                     onValueChange={handleSeek}
                     max={100}
                     step={0.1}
-                    className="w-full [&_[role=slider]]:bg-[#2aaac6] [&_[role=slider]]:border-[#2aaac6]"
+                    className="w-full [&_[role=slider]]:bg-[#fd5202] [&_[role=slider]]:border-[#fd5202]"
                   />
                 </div>
                 <span className="text-slate-500 w-10">
@@ -210,7 +210,7 @@ export const PodcastPlayer: React.FC<PodcastPlayerProps> = ({
     <div
       className={`relative bg-white rounded-3xl border-0 shadow-2xl shadow-slate-200/50 overflow-hidden ${className}`}
     >
-      <div className="absolute inset-0 bg-gradient-to-br from-[#2aaac6]/5 via-transparent to-slate-50/50" />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#fd5202]/5 via-transparent to-slate-50/50" />
 
       {/* Header with Background */}
       <div className="relative">
@@ -231,7 +231,7 @@ export const PodcastPlayer: React.FC<PodcastPlayerProps> = ({
           <div className="flex items-start justify-between mb-6">
             <div className="flex-grow space-y-2">
               <div className="flex items-center gap-3">
-                <Badge className="bg-[#2aaac6]/10 text-[#2aaac6] border-[#2aaac6]/20 font-medium">
+                <Badge className="bg-[#fd5202]/10 text-[#fd5202] border-[#fd5202]/20 font-medium">
                   Podcast Episode
                 </Badge>
               </div>
@@ -240,13 +240,13 @@ export const PodcastPlayer: React.FC<PodcastPlayerProps> = ({
 
               <div className="flex items-center gap-6 text-slate-600">
                 <span className="flex items-center gap-2 font-medium">
-                  <Users className="w-4 h-4 text-[#2aaac6]" />
+                  <Users className="w-4 h-4 text-[#fd5202]" />
                   {peopleInvolved}
                 </span>
 
                 {podcast.publishedAt && (
                   <span className="flex items-center gap-2 text-sm">
-                    <Calendar className="w-4 h-4 text-[#2aaac6]" />
+                    <Calendar className="w-4 h-4 text-[#fd5202]" />
                     {formatTimeAgo(podcast.publishedAt || podcast.createdAt)}
                   </span>
                 )}
@@ -270,7 +270,7 @@ export const PodcastPlayer: React.FC<PodcastPlayerProps> = ({
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-10 w-10 rounded-full bg-slate-100 text-slate-400 hover:bg-slate-200 hover:text-[#2aaac6] transition-all duration-300"
+                className="h-10 w-10 rounded-full bg-slate-100 text-slate-400 hover:bg-slate-200 hover:text-[#fd5202] transition-all duration-300"
               >
                 <Share2 className="w-4 h-4" />
               </Button>
@@ -279,7 +279,7 @@ export const PodcastPlayer: React.FC<PodcastPlayerProps> = ({
                 variant="ghost"
                 size="sm"
                 onClick={() => setIsExpanded(!isExpanded)}
-                className="h-10 w-10 rounded-full bg-slate-100 text-slate-400 hover:bg-slate-200 hover:text-[#2aaac6] transition-all duration-300"
+                className="h-10 w-10 rounded-full bg-slate-100 text-slate-400 hover:bg-slate-200 hover:text-[#fd5202] transition-all duration-300"
               >
                 {isExpanded ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
               </Button>
@@ -294,7 +294,7 @@ export const PodcastPlayer: React.FC<PodcastPlayerProps> = ({
                   <Badge
                     key={category.id}
                     variant="outline"
-                    className="border-[#2aaac6]/20 text-[#2aaac6] bg-white/80 backdrop-blur-sm"
+                    className="border-[#fd5202]/20 text-[#fd5202] bg-white/80 backdrop-blur-sm"
                   >
                     <Tag className="w-3 h-3 mr-1" />
                     {category.name}
@@ -320,8 +320,8 @@ export const PodcastPlayer: React.FC<PodcastPlayerProps> = ({
                 sizes="256px"
               />
             ) : (
-              <div className="w-full h-full bg-gradient-to-br from-[#2aaac6]/20 via-[#2aaac6]/10 to-[#2aaac6]/5 flex items-center justify-center">
-                <Headphones className="w-20 h-20 text-[#2aaac6]" />
+              <div className="w-full h-full bg-gradient-to-br from-[#fd5202]/20 via-[#fd5202]/10 to-[#fd5202]/5 flex items-center justify-center">
+                <Headphones className="w-20 h-20 text-[#fd5202]" />
               </div>
             )}
 
@@ -330,7 +330,7 @@ export const PodcastPlayer: React.FC<PodcastPlayerProps> = ({
               <Button
                 onClick={handlePlayPause}
                 disabled={!audioTrack}
-                className="w-16 h-16 rounded-full bg-white/90 hover:bg-white text-[#2aaac6] shadow-2xl transition-all duration-300 hover:scale-110"
+                className="w-16 h-16 rounded-full bg-white/90 hover:bg-white text-[#fd5202] shadow-2xl transition-all duration-300 hover:scale-110"
               >
                 {isCurrentTrack && isPlaying ? (
                   <Pause className="w-7 h-7" />
@@ -348,7 +348,7 @@ export const PodcastPlayer: React.FC<PodcastPlayerProps> = ({
               <Button
                 variant="outline"
                 size="lg"
-                className="w-14 h-14 p-0 rounded-full border-2 border-slate-200 hover:border-[#2aaac6] hover:text-[#2aaac6] transition-all duration-300"
+                className="w-14 h-14 p-0 rounded-full border-2 border-slate-200 hover:border-[#fd5202] hover:text-[#fd5202] transition-all duration-300"
                 onClick={() => seekTo(Math.max(0, currentTime - 15))}
                 disabled={!isCurrentTrack}
               >
@@ -359,7 +359,7 @@ export const PodcastPlayer: React.FC<PodcastPlayerProps> = ({
                 size="lg"
                 onClick={handlePlayPause}
                 disabled={!audioTrack}
-                className="w-20 h-20 p-0 rounded-full bg-gradient-to-br from-[#2aaac6] to-[#1e90a6] hover:from-[#2aaac6]/90 hover:to-[#1e90a6]/90 text-white shadow-2xl shadow-[#2aaac6]/30 hover:scale-105 transition-all duration-300"
+                className="w-20 h-20 p-0 rounded-full bg-gradient-to-br from-[#fd5202] to-[#c43d02] hover:from-[#fd5202]/90 hover:to-[#c43d02]/90 text-white shadow-2xl shadow-[#fd5202]/30 hover:scale-105 transition-all duration-300"
               >
                 {isCurrentTrack && isPlaying ? (
                   <Pause className="w-9 h-9" />
@@ -371,7 +371,7 @@ export const PodcastPlayer: React.FC<PodcastPlayerProps> = ({
               <Button
                 variant="outline"
                 size="lg"
-                className="w-14 h-14 p-0 rounded-full border-2 border-slate-200 hover:border-[#2aaac6] hover:text-[#2aaac6] transition-all duration-300"
+                className="w-14 h-14 p-0 rounded-full border-2 border-slate-200 hover:border-[#fd5202] hover:text-[#fd5202] transition-all duration-300"
                 onClick={() => seekTo(Math.min(duration || 0, currentTime + 15))}
                 disabled={!isCurrentTrack}
               >
@@ -392,7 +392,7 @@ export const PodcastPlayer: React.FC<PodcastPlayerProps> = ({
                       onValueChange={handleSeek}
                       max={100}
                       step={0.1}
-                      className="w-full h-2 [&_[role=slider]]:w-5 [&_[role=slider]]:h-5 [&_[role=slider]]:bg-[#2aaac6] [&_[role=slider]]:border-2 [&_[role=slider]]:border-white [&_[role=slider]]:shadow-lg"
+                      className="w-full h-2 [&_[role=slider]]:w-5 [&_[role=slider]]:h-5 [&_[role=slider]]:bg-[#fd5202] [&_[role=slider]]:border-2 [&_[role=slider]]:border-white [&_[role=slider]]:shadow-lg"
                     />
                   </div>
                   <span className="text-sm font-medium text-slate-600 w-14">
@@ -409,7 +409,7 @@ export const PodcastPlayer: React.FC<PodcastPlayerProps> = ({
                   variant="ghost"
                   size="sm"
                   onClick={toggleMute}
-                  className="w-10 h-10 p-0 rounded-full hover:bg-slate-100 text-slate-600 hover:text-[#2aaac6] transition-all duration-300"
+                  className="w-10 h-10 p-0 rounded-full hover:bg-slate-100 text-slate-600 hover:text-[#fd5202] transition-all duration-300"
                 >
                   {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
                 </Button>
@@ -419,7 +419,7 @@ export const PodcastPlayer: React.FC<PodcastPlayerProps> = ({
                     onValueChange={handleVolumeChange}
                     max={100}
                     step={1}
-                    className="w-full [&_[role=slider]]:bg-[#2aaac6] [&_[role=slider]]:border-[#2aaac6]"
+                    className="w-full [&_[role=slider]]:bg-[#fd5202] [&_[role=slider]]:border-[#fd5202]"
                   />
                 </div>
               </div>
@@ -435,7 +435,7 @@ export const PodcastPlayer: React.FC<PodcastPlayerProps> = ({
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="h-10 px-4 rounded-full hover:bg-slate-100 text-slate-600 hover:text-[#2aaac6] transition-all duration-300"
+                  className="h-10 px-4 rounded-full hover:bg-slate-100 text-slate-600 hover:text-[#fd5202] transition-all duration-300"
                 >
                   <Download className="w-4 h-4 mr-2" />
                   Download
@@ -474,13 +474,13 @@ export const PodcastPlayer: React.FC<PodcastPlayerProps> = ({
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-[#2aaac6]/30 hover:bg-[#2aaac6]/5 transition-all duration-300 group"
+                  className="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-[#fd5202]/30 hover:bg-[#fd5202]/5 transition-all duration-300 group"
                 >
-                  <div className="w-10 h-10 rounded-full bg-[#2aaac6]/10 flex items-center justify-center group-hover:bg-[#2aaac6]/20 transition-colors">
-                    <ExternalLink className="w-5 h-5 text-[#2aaac6]" />
+                  <div className="w-10 h-10 rounded-full bg-[#fd5202]/10 flex items-center justify-center group-hover:bg-[#fd5202]/20 transition-colors">
+                    <ExternalLink className="w-5 h-5 text-[#fd5202]" />
                   </div>
                   <div>
-                    <h4 className="font-medium text-slate-900 group-hover:text-[#2aaac6] transition-colors">
+                    <h4 className="font-medium text-slate-900 group-hover:text-[#fd5202] transition-colors">
                       {link.title}
                     </h4>
                     {link.description && (

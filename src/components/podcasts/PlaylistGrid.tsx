@@ -53,7 +53,7 @@ export const PlaylistGrid: React.FC<PlaylistGridProps> = ({ playlists }) => {
             </div>
 
             <div className="flex flex-col justify-center p-3 min-w-0 flex-1">
-              <h3 className="font-bold text-sm sm:text-base text-gray-900 group-hover:text-[#2aaac6] transition-colors line-clamp-2 leading-tight">
+              <h3 className="font-bold text-sm sm:text-base text-gray-900 group-hover:text-[#fd5202] transition-colors line-clamp-2 leading-tight">
                 {playlist.name}
               </h3>
               <div className="flex items-center gap-1.5 mt-1.5 text-xs text-gray-500">

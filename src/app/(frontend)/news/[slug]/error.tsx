@@ -27,7 +27,7 @@ export default function ErrorPage({
             // Attempt to recover by trying to re-render the segment
             () => reset()
           }
-          className="bg-[#2aaac6] hover:bg-[#238ca3] text-white"
+          className="bg-[#fd5202] hover:bg-[#d64402] text-white"
         >
           Try again
         </Button>

@@ -114,11 +114,11 @@ export const PodcastDetailsSheet: React.FC<PodcastDetailsSheetProps> = ({
                       className="object-cover object-center"
                       sizes="(max-width: 1024px) 95vw, 40vw"
                     />
-                    <div className="absolute inset-0 bg-linear-to-br from-[#2aaac6]/90 via-[#2aaac6]/60 to-black/80" />
+                    <div className="absolute inset-0 bg-linear-to-br from-[#fd5202]/90 via-[#fd5202]/60 to-black/80" />
                     <div className="absolute inset-0 bg-linear-to-t from-black via-transparent to-transparent" />
                   </>
                 ) : (
-                  <div className="absolute inset-0 bg-linear-to-br from-[#2aaac6] via-[#2aaac6]/80 to-[#2aaac6]/60">
+                  <div className="absolute inset-0 bg-linear-to-br from-[#fd5202] via-[#fd5202]/80 to-[#fd5202]/60">
                     <div className="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-transparent" />
                   </div>
                 )}
@@ -179,7 +179,7 @@ export const PodcastDetailsSheet: React.FC<PodcastDetailsSheetProps> = ({
                   <Button
                     variant="outline"
                     size="icon"
-                    className="h-14 w-14 border-2 border-[#2aaac6]/30 text-[#2aaac6] hover:bg-[#2aaac6]/10 hover:border-[#2aaac6]/50 rounded-2xl transition-all duration-300"
+                    className="h-14 w-14 border-2 border-[#fd5202]/30 text-[#fd5202] hover:bg-[#fd5202]/10 hover:border-[#fd5202]/50 rounded-2xl transition-all duration-300"
                     aria-label="Share episode"
                   >
                     <Share2 className="w-6 h-6" />
@@ -190,9 +190,9 @@ export const PodcastDetailsSheet: React.FC<PodcastDetailsSheetProps> = ({
 
                 {peopleInvolved && peopleInvolved.trim() !== '' && (
                   <div className="relative overflow-hidden bg-linear-to-br from-slate-50 via-white to-slate-50/50 p-6 rounded-3xl border border-slate-200/60">
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-[#2aaac6]/5 rounded-full -translate-y-16 translate-x-16"></div>
+                    <div className="absolute top-0 right-0 w-32 h-32 bg-[#fd5202]/5 rounded-full -translate-y-16 translate-x-16"></div>
                     <div className="flex items-start gap-4 relative z-10">
-                      <div className="w-12 h-12 bg-linear-to-br from-[#2aaac6] to-[#2aaac6]/80 rounded-2xl flex items-center justify-center shrink-0">
+                      <div className="w-12 h-12 bg-linear-to-br from-[#fd5202] to-[#fd5202]/80 rounded-2xl flex items-center justify-center shrink-0">
                         <Users className="w-6 h-6 text-white" />
                       </div>
                       <div>
@@ -218,7 +218,7 @@ export const PodcastDetailsSheet: React.FC<PodcastDetailsSheetProps> = ({
                         return (
                           <Badge
                             key={categoryKey}
-                            className="bg-linear-to-r from-[#2aaac6]/15 via-[#2aaac6]/10 to-[#2aaac6]/5 text-[#2aaac6] border-[#2aaac6]/30 hover:from-[#2aaac6]/25 hover:via-[#2aaac6]/20 hover:to-[#2aaac6]/10 hover:border-[#2aaac6]/50 transition-all duration-300 px-4 py-2 text-sm font-semibold rounded-xl"
+                            className="bg-linear-to-r from-[#fd5202]/15 via-[#fd5202]/10 to-[#fd5202]/5 text-[#fd5202] border-[#fd5202]/30 hover:from-[#fd5202]/25 hover:via-[#fd5202]/20 hover:to-[#fd5202]/10 hover:border-[#fd5202]/50 transition-all duration-300 px-4 py-2 text-sm font-semibold rounded-xl"
                           >
                             {label}
                           </Badge>
@@ -241,12 +241,12 @@ export const PodcastDetailsSheet: React.FC<PodcastDetailsSheetProps> = ({
                 )}
 
                 {playlistDoc && (
-                  <div className="relative overflow-hidden bg-linear-to-br from-[#2aaac6]/8 via-[#2aaac6]/4 to-transparent p-6 rounded-3xl border border-[#2aaac6]/25">
-                    <div className="absolute top-0 left-0 w-40 h-40 bg-[#2aaac6]/10 rounded-full -translate-y-20 -translate-x-20"></div>
+                  <div className="relative overflow-hidden bg-linear-to-br from-[#fd5202]/8 via-[#fd5202]/4 to-transparent p-6 rounded-3xl border border-[#fd5202]/25">
+                    <div className="absolute top-0 left-0 w-40 h-40 bg-[#fd5202]/10 rounded-full -translate-y-20 -translate-x-20"></div>
                     <div className="relative z-10">
                       <h3 className="font-bold text-xl text-slate-900 mb-3">Playlist</h3>
                       <div className="bg-white/60 backdrop-blur-sm p-4 rounded-2xl border border-white/40">
-                        <p className="font-bold text-[#2aaac6] text-lg">{playlistDoc.name}</p>
+                        <p className="font-bold text-[#fd5202] text-lg">{playlistDoc.name}</p>
                         {/* Playlist description removed */}
                       </div>
                     </div>

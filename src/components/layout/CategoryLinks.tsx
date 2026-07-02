@@ -74,8 +74,8 @@ const CategoryLinks: React.FC<CategoryLinksProps> = (props) => {
     key?: string,
   ) => {
     const commonClasses = isMobile
-      ? 'px-3 py-2 rounded-md text-gray-700 hover:bg-gray-50 hover:text-[#2aaac6] block'
-      : 'text-gray-700 hover:text-[#2aaac6] hover:bg-transparent rounded-md whitespace-nowrap shrink-0'
+      ? 'px-3 py-2 rounded-md text-gray-700 hover:bg-gray-50 hover:text-[#fd5202] block'
+      : 'text-gray-700 hover:text-[#fd5202] hover:bg-transparent rounded-md whitespace-nowrap shrink-0'
 
     const content = icon ? (
       <span className="flex items-center">

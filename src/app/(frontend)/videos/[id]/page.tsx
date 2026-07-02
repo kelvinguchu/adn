@@ -17,12 +17,12 @@ export async function generateMetadata({ params }: VideoDetailPageProps): Promis
   if (!video) {
     return {
       ...sharedMetadata,
-      title: 'Video not found | Dawan Africa',
+      title: 'Video not found | ADN TV News',
       robots: { index: false, follow: false },
     }
   }
 
-  const description = video.description ?? 'Watch the latest episode from Dawan Africa.'
+  const description = video.description ?? 'Watch the latest episode from ADN TV News.'
 
   return {
     ...sharedMetadata,

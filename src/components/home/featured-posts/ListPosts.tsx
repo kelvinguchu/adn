@@ -23,7 +23,7 @@ export const ListPosts: React.FC<ListPostsProps> = ({ posts }) => {
           <Separator className="w-full bg-gray-200" />
         </div>
         <span className="relative bg-gradient-to-b from-white to-gray-50 px-4 sm:px-6 inline-flex items-center">
-          <Tag className="h-4 w-4 sm:h-5 sm:w-5 text-[#2aaac6] mr-2" />
+          <Tag className="h-4 w-4 sm:h-5 sm:w-5 text-[#fd5202] mr-2" />
           <h3 className="font-sans text-lg sm:text-xl font-bold text-gray-800">Recent Articles</h3>
         </span>
       </div>
@@ -35,7 +35,7 @@ export const ListPosts: React.FC<ListPostsProps> = ({ posts }) => {
             <Link
               key={post.id}
               href={`/news/${post.slug}`}
-              className="group flex gap-2 sm:gap-3 items-start pb-3 sm:pb-4 border-b border-gray-100 hover:border-[#2aaac6]/20 transition-colors w-full overflow-hidden hover:bg-gray-50/50 px-2 rounded-sm"
+              className="group flex gap-2 sm:gap-3 items-start pb-3 sm:pb-4 border-b border-gray-100 hover:border-[#fd5202]/20 transition-colors w-full overflow-hidden hover:bg-gray-50/50 px-2 rounded-sm"
               aria-label={`Read article: ${post.name}`}
             >
               <div className="relative flex-shrink-0 w-12 h-12 sm:w-16 sm:h-16 rounded-md overflow-hidden bg-gray-100">
@@ -53,7 +53,7 @@ export const ListPosts: React.FC<ListPostsProps> = ({ posts }) => {
                 )}
               </div>
               <div className="flex-1 min-w-0 overflow-hidden">
-                <h4 className="font-sans text-xs sm:text-sm font-bold leading-tight line-clamp-2 group-hover:text-[#2aaac6] transition-colors">
+                <h4 className="font-sans text-xs sm:text-sm font-bold leading-tight line-clamp-2 group-hover:text-[#fd5202] transition-colors">
                   {post.name}
                 </h4>
               </div>
@@ -65,7 +65,7 @@ export const ListPosts: React.FC<ListPostsProps> = ({ posts }) => {
         <Link href="/news">
           <Button
             variant="outline"
-            className="border-[#2aaac6] text-[#2aaac6] hover:bg-[#2aaac6]/5 transition-all text-xs sm:text-sm h-9"
+            className="border-[#fd5202] text-[#fd5202] hover:bg-[#fd5202]/5 transition-all text-xs sm:text-sm h-9"
           >
             View All Articles
             <ArrowRight className="ml-2 h-3 w-3 sm:h-4 sm:w-4 transition-transform duration-300 group-hover:translate-x-1" />

@@ -152,8 +152,8 @@ export const NewsletterPopup: React.FC<NewsletterPopupProps> = ({ delay = 5000 }
           <div className="text-center pr-8">
             <div className="mb-2">
               <Image
-                src="/dark-mode-logo.png"
-                alt="Dawan Africa"
+                src="/logo.png"
+                alt="ADN TV News"
                 width={140}
                 height={42}
                 className="mx-auto"
@@ -185,7 +185,7 @@ export const NewsletterPopup: React.FC<NewsletterPopupProps> = ({ delay = 5000 }
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
                 disabled={isLoading}
-                className="h-11 border-slate-200 focus:border-[#2aaac6] focus:ring-[#2aaac6]/20"
+                className="h-11 border-slate-200 focus:border-[#fd5202] focus:ring-[#fd5202]/20"
               />
             </div>
 
@@ -202,7 +202,7 @@ export const NewsletterPopup: React.FC<NewsletterPopupProps> = ({ delay = 5000 }
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   disabled={isLoading}
-                  className="h-11 pl-11 border-slate-200 focus:border-[#2aaac6] focus:ring-[#2aaac6]/20"
+                  className="h-11 pl-11 border-slate-200 focus:border-[#fd5202] focus:ring-[#fd5202]/20"
                 />
                 <Mail className="absolute left-3 top-3.5 h-4 w-4 text-slate-400" />
               </div>
@@ -242,7 +242,7 @@ export const NewsletterPopup: React.FC<NewsletterPopupProps> = ({ delay = 5000 }
             <div className="flex flex-col pt-3">
               <Button
                 type="submit"
-                className="w-full h-11 bg-[#2aaac6] hover:bg-[#1e90a6] text-white font-medium"
+                className="w-full h-11 bg-[#fd5202] hover:bg-[#c43d02] text-white font-medium"
                 disabled={isLoading || !email.trim()}
               >
                 {isLoading ? (

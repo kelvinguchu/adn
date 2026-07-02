@@ -63,7 +63,7 @@ export const PendingVerificationClient: React.FC<PendingVerificationClientProps>
     <Card className="border-slate-200 shadow-sm max-w-lg w-full">
       <CardHeader className="space-y-3 text-center">
         <div className="flex justify-center">
-          <MailCheck className="h-12 w-12 text-[#2aaac6]" />
+          <MailCheck className="h-12 w-12 text-[#fd5202]" />
         </div>
         <CardTitle className="text-2xl font-semibold text-slate-900">Check your email</CardTitle>
         <CardDescription className="text-slate-600">
@@ -75,7 +75,7 @@ export const PendingVerificationClient: React.FC<PendingVerificationClientProps>
       <CardContent className="space-y-6">
         <div className="space-y-3 bg-slate-50 border border-slate-200 rounded-md p-4 text-sm text-slate-600">
           <div className="flex items-start space-x-3">
-            <ShieldAlert className="h-5 w-5 text-[#2aaac6] mt-0.5" />
+            <ShieldAlert className="h-5 w-5 text-[#fd5202] mt-0.5" />
             <div className="space-y-2">
               <p className="font-medium text-slate-700">Before you continue:</p>
               <ul className="list-disc list-inside space-y-1 ml-1">
@@ -100,13 +100,13 @@ export const PendingVerificationClient: React.FC<PendingVerificationClientProps>
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             placeholder="name@example.com"
-            className="bg-white border-slate-200 focus:border-[#2aaac6] focus:ring-[#2aaac6]/10 text-sm"
+            className="bg-white border-slate-200 focus:border-[#fd5202] focus:ring-[#fd5202]/10 text-sm"
           />
           <Button
             type="button"
             onClick={handleResend}
             disabled={isResending}
-            className="mt-2 w-full bg-[#2aaac6] hover:bg-[#238da1] text-sm"
+            className="mt-2 w-full bg-[#fd5202] hover:bg-[#d64402] text-sm"
           >
             <RefreshCw className="h-4 w-4 mr-2" />
             {isResending ? 'Sending...' : 'Resend verification email'}
@@ -129,7 +129,7 @@ export const PendingVerificationClient: React.FC<PendingVerificationClientProps>
           <p>Once verified, you can continue to sign in.</p>
           <Link
             href="/login"
-            className="inline-flex items-center text-[#2aaac6] hover:text-[#238da1]"
+            className="inline-flex items-center text-[#fd5202] hover:text-[#d64402]"
           >
             Go to login
           </Link>

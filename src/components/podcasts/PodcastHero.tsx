@@ -281,7 +281,7 @@ export const PodcastHero: React.FC<PodcastHeroProps> = ({ podcast }) => {
               <div className="absolute inset-0 flex items-center justify-center bg-black/30 backdrop-blur-sm">
                 <Button
                   onClick={handlePlayAudio}
-                  className="h-20 w-20 rounded-full bg-[#2aaac6] hover:bg-[#228ca3] text-white shadow-2xl transition-transform hover:scale-105"
+                  className="h-20 w-20 rounded-full bg-[#fd5202] hover:bg-[#228ca3] text-white shadow-2xl transition-transform hover:scale-105"
                 >
                   {isCurrentlyPlaying ? (
                     <Pause className="h-10 w-10" />
@@ -320,7 +320,7 @@ export const PodcastHero: React.FC<PodcastHeroProps> = ({ podcast }) => {
               onClick={handleToggleLike}
               disabled={isUpdatingLike || isLoadingUser}
               className={`flex items-center gap-2 px-3 py-1.5 rounded-full transition-colors ${
-                isLiked ? 'bg-[#2aaac6]/10 text-[#2aaac6]' : 'hover:bg-gray-100'
+                isLiked ? 'bg-[#fd5202]/10 text-[#fd5202]' : 'hover:bg-gray-100'
               }`}
             >
               <ThumbsUp className={`h-4 w-4 ${isLiked ? 'fill-current' : ''}`} />
@@ -351,7 +351,7 @@ export const PodcastHero: React.FC<PodcastHeroProps> = ({ podcast }) => {
               <RichTextRenderer content={descriptionContent} />
               <button
                 onClick={() => setIsDescriptionExpanded(false)}
-                className="mt-2 text-[#2aaac6] font-semibold hover:underline flex items-center gap-1"
+                className="mt-2 text-[#fd5202] font-semibold hover:underline flex items-center gap-1"
               >
                 Show less <ChevronUp className="h-4 w-4" />
               </button>
@@ -362,7 +362,7 @@ export const PodcastHero: React.FC<PodcastHeroProps> = ({ podcast }) => {
               {fullText.length > 50 && (
                 <button
                   onClick={() => setIsDescriptionExpanded(true)}
-                  className="text-[#2aaac6] font-semibold hover:underline inline-flex items-center gap-0.5 mt-1"
+                  className="text-[#fd5202] font-semibold hover:underline inline-flex items-center gap-0.5 mt-1"
                 >
                   Show more <ChevronDown className="h-3 w-3" />
                 </button>

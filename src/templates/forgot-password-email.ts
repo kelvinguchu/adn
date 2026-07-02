@@ -32,26 +32,26 @@ export const generateForgotPasswordEmailHTML = (args?: {
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reset Your Password - Dawan Africa</title>
+    <title>Reset Your Password - ADN TV News</title>
   </head>
   <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f8fafc;">
     <div style="background-color: #0f172a; padding: 40px 30px; text-align: center; border-radius: 8px 8px 0 0;">
-      <img src="${baseUrl}/dark-mode-logo.png" alt="Dawan Africa" style="max-width: 200px; height: auto;">
+      <img src="${baseUrl}/logo.png" alt="ADN TV News" style="max-width: 200px; height: auto;">
     </div>
     
     <div style="background-color: white; padding: 40px 30px; border-radius: 0 0 8px 8px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
-      <h1 style="color: #2aaac6; text-align: center; margin-bottom: 24px; font-size: 28px;">Reset Your Password</h1>
+      <h1 style="color: #fd5202; text-align: center; margin-bottom: 24px; font-size: 28px;">Reset Your Password</h1>
       
       <p style="font-size: 16px; margin-bottom: 20px;">Hello ${safeUserName},</p>
       
       <p style="font-size: 16px; margin-bottom: 20px;">
-        We received a request to reset the password for your Dawan Africa account (${safeUserEmail}). 
+        We received a request to reset the password for your ADN TV News account (${safeUserEmail}). 
         If you made this request, click the button below to set a new password.
       </p>
       
       <div style="text-align: center; margin: 32px 0;">
         <a href="${resetPasswordURL}" 
-           style="background-color: #2aaac6; color: white; padding: 16px 32px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 16px; display: inline-block; transition: background-color 0.3s;">
+           style="background-color: #fd5202; color: white; padding: 16px 32px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 16px; display: inline-block; transition: background-color 0.3s;">
           Reset Password
         </a>
       </div>
@@ -59,7 +59,7 @@ export const generateForgotPasswordEmailHTML = (args?: {
       <p style="font-size: 14px; color: #666; margin-bottom: 16px;">
         If the button above doesn't work, copy and paste this link into your browser:
       </p>
-      <p style="font-size: 14px; color: #2aaac6; word-break: break-all; margin-bottom: 24px;">
+      <p style="font-size: 14px; color: #fd5202; word-break: break-all; margin-bottom: 24px;">
         ${resetPasswordURL}
       </p>
       
@@ -74,7 +74,7 @@ export const generateForgotPasswordEmailHTML = (args?: {
       </div>
       
       <div style="border-top: 1px solid #e5e7eb; padding-top: 24px; margin-top: 32px;">
-        <h3 style="color: #2aaac6; margin-bottom: 16px;">Need Help?</h3>
+        <h3 style="color: #fd5202; margin-bottom: 16px;">Need Help?</h3>
         <p style="color: #666; font-size: 14px; line-height: 1.6;">
           If you're having trouble accessing your account or didn't request this password reset, 
           please contact our support team. We're here to help keep your account secure.
@@ -83,7 +83,7 @@ export const generateForgotPasswordEmailHTML = (args?: {
       
       <div style="text-align: center; margin-top: 32px; padding-top: 24px; border-top: 1px solid #e5e7eb;">
         <p style="font-size: 12px; color: #999; margin: 0;">
-          © 2024 Dawan Africa. All rights reserved.<br>
+          © 2024 ADN TV News. All rights reserved.<br>
           Your trusted source for African news and insights.
         </p>
       </div>
@@ -100,5 +100,5 @@ export const generateForgotPasswordEmailSubject = (_args?: {
     name?: string
   }
 }): string => {
-  return 'Reset Your Password - Dawan Africa'
+  return 'Reset Your Password - ADN TV News'
 }

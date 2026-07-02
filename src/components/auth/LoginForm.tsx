@@ -80,7 +80,7 @@ export const LoginForm: React.FC = () => {
                   type="email"
                   autoComplete="email"
                   required
-                  className="pl-10 bg-white border-slate-200 focus:border-[#2aaac6] focus:ring-[#2aaac6]/10 text-sm"
+                  className="pl-10 bg-white border-slate-200 focus:border-[#fd5202] focus:ring-[#fd5202]/10 text-sm"
                   placeholder="name@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -95,7 +95,7 @@ export const LoginForm: React.FC = () => {
                 </Label>
                 <Link
                   href="/forgot-password"
-                  className="text-xs font-medium text-[#2aaac6] hover:text-[#238da1]"
+                  className="text-xs font-medium text-[#fd5202] hover:text-[#d64402]"
                 >
                   Forgot password?
                 </Link>
@@ -110,7 +110,7 @@ export const LoginForm: React.FC = () => {
                   type="password"
                   autoComplete="current-password"
                   required
-                  className="pl-10 bg-white border-slate-200 focus:border-[#2aaac6] focus:ring-[#2aaac6]/10 text-sm"
+                  className="pl-10 bg-white border-slate-200 focus:border-[#fd5202] focus:ring-[#fd5202]/10 text-sm"
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -145,7 +145,7 @@ export const LoginForm: React.FC = () => {
             <div className="pt-2">
               <Button
                 type="submit"
-                className="w-full bg-[#2aaac6] hover:bg-[#238da1] shadow-sm transition-colors text-sm"
+                className="w-full bg-[#fd5202] hover:bg-[#d64402] shadow-sm transition-colors text-sm"
                 disabled={isLoading}
               >
                 {isLoading ? 'Signing in...' : 'Sign in'}
@@ -156,7 +156,7 @@ export const LoginForm: React.FC = () => {
           <div className="mt-6 text-center">
             <p className="text-sm text-slate-500">
               Don&apos;t have an account?{' '}
-              <Link href="/register" className="font-medium text-[#2aaac6] hover:text-[#238da1]">
+              <Link href="/register" className="font-medium text-[#fd5202] hover:text-[#d64402]">
                 Create account
               </Link>
             </p>

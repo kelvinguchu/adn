@@ -332,7 +332,7 @@ export function PushNotificationManager() {
         <button
           onClick={isSubscribed ? unsubscribeFromNotifications : subscribeToNotifications}
           disabled={isLoading}
-          className="flex items-center cursor-pointer gap-2 px-1 py-1.5 text-gray-600 hover:text-[#2aaac6] hover:bg-gray-100 rounded-md transition-colors disabled:opacity-50"
+          className="flex items-center cursor-pointer gap-2 px-1 py-1.5 text-gray-600 hover:text-[#fd5202] hover:bg-gray-100 rounded-md transition-colors disabled:opacity-50"
         >
           {buttonIcon}
           <span className="text-xs">{buttonLabel}</span>

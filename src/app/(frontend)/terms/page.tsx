@@ -3,20 +3,20 @@ import type { Metadata } from 'next'
 import TermsAndConditions from '@/components/terms/TermsAndConditions'
 
 export const metadata: Metadata = {
-  title: 'Terms and Conditions | Dawan Africa',
+  title: 'Terms and Conditions | ADN TV News',
   description:
-    'Terms and Conditions for Dawan Africa - Learn about our terms of service, user accounts, subscription policies, and acceptable use guidelines.',
+    'Terms and Conditions for ADN TV News - Learn about our terms of service, user accounts, subscription policies, and acceptable use guidelines.',
   openGraph: {
-    title: 'Terms and Conditions | Dawan Africa',
+    title: 'Terms and Conditions | ADN TV News',
     description:
-      'Terms and Conditions for Dawan Africa - Learn about our terms of service, user accounts, subscription policies, and acceptable use guidelines.',
+      'Terms and Conditions for ADN TV News - Learn about our terms of service, user accounts, subscription policies, and acceptable use guidelines.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Terms and Conditions | Dawan Africa',
+    title: 'Terms and Conditions | ADN TV News',
     description:
-      'Terms and Conditions for Dawan Africa - Learn about our terms of service, user accounts, subscription policies, and acceptable use guidelines.',
+      'Terms and Conditions for ADN TV News - Learn about our terms of service, user accounts, subscription policies, and acceptable use guidelines.',
   },
 }
 

@@ -17,7 +17,7 @@ interface ImageStructuredDataProps {
 export default function ImageStructuredData({
   image,
   pageUrl,
-  siteName = 'Dawan Africa',
+  siteName = 'ADN TV News',
 }: Readonly<ImageStructuredDataProps>) {
   if (!image.filename) {
     return null

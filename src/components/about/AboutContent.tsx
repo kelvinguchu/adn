@@ -36,7 +36,7 @@ export const AboutContent: React.FC = () => {
               Our Mission
             </h2>
             <p className="text-base sm:text-lg md:text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
-              Dawan Media Group is a dynamic media company established in 2023, dedicated to
+              ADN TV News is a dynamic media company established in 2023, dedicated to
               covering the Horn of Africa region. We provide comprehensive news, in-depth analysis,
               business insights, political coverage, and cultural stories that matter.
             </p>
@@ -49,7 +49,7 @@ export const AboutContent: React.FC = () => {
                 key={index}
                 className="bg-white rounded-lg sm:rounded-xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow duration-300 text-center group"
               >
-                <div className="text-[#2aaac6] mb-4 sm:mb-6 group-hover:scale-110 transition-transform duration-300">
+                <div className="text-[#fd5202] mb-4 sm:mb-6 group-hover:scale-110 transition-transform duration-300">
                   {service.icon}
                 </div>
                 <h3 className="text-lg sm:text-xl font-semibold text-gray-900 mb-3 sm:mb-4">
@@ -68,7 +68,7 @@ export const AboutContent: React.FC = () => {
               Our Vision
             </h3>
             <p className="text-base sm:text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              At Dawan Media Group, we are committed to informing, engaging, and connecting
+              At ADN TV News, we are committed to informing, engaging, and connecting
               communities across languages and borders. We believe in the power of authentic
               storytelling to bridge cultures and foster understanding throughout the Horn of Africa
               and beyond.

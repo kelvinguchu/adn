@@ -2,10 +2,10 @@ import type { Metadata } from 'next'
 import { PUBLIC_SITE_URL } from '@/lib/public-site-url'
 
 export const siteConfig = {
-  name: 'Dawan Africa',
-  description: 'Uncovering the Continent Through Its Own Lens',
+  name: 'ADN TV News',
+  description: "Africa's Stories, Told Boldly",
   url: process.env.NODE_ENV === 'production' ? PUBLIC_SITE_URL : 'http://localhost:3000',
-  themeColor: '#2EC6FE',
+  themeColor: '#fd5202',
 }
 
 export const sharedMetadata: Metadata = {
@@ -20,7 +20,7 @@ export const sharedMetadata: Metadata = {
     'News',
     'Business',
     'Analysis',
-    'Dawan Africa',
+    'ADN TV News',
     'African News',
     'East Africa',
     'Horn of Africa',
@@ -45,9 +45,9 @@ export const sharedMetadata: Metadata = {
   generator: 'Next.js',
   applicationName: siteConfig.name,
   referrer: 'origin-when-cross-origin',
-  authors: [{ name: 'Dawan Africa', url: siteConfig.url }],
-  creator: 'Dawan Africa',
-  publisher: 'Dawan Africa',
+  authors: [{ name: 'ADN TV News', url: siteConfig.url }],
+  creator: 'ADN TV News',
+  publisher: 'ADN TV News',
   formatDetection: {
     email: false,
     address: false,
@@ -82,8 +82,8 @@ export const sharedMetadata: Metadata = {
     title: siteConfig.name,
     description: siteConfig.description,
     images: ['/logo.png'],
-    creator: '@dawanafrica',
-    site: '@dawanafrica',
+    creator: '@adntvnews',
+    site: '@adntvnews',
   },
   robots: {
     index: true,

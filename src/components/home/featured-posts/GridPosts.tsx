@@ -58,11 +58,11 @@ export const GridPosts: React.FC<GridPostsProps> = ({ posts }) => {
                       </>
                     )}
                   </div>
-                  <h3 className="font-sans text-sm sm:text-base font-bold line-clamp-2 mb-1.5 sm:mb-2 group-hover:text-[#2aaac6] transition-colors break-words">
+                  <h3 className="font-sans text-sm sm:text-base font-bold line-clamp-2 mb-1.5 sm:mb-2 group-hover:text-[#fd5202] transition-colors break-words">
                     {post.name}
                   </h3>
                   <p className="text-xs text-gray-600 line-clamp-2 mb-2 sm:mb-3">{excerpt}</p>
-                  <div className="flex items-center text-[#2aaac6] group-hover:text-[#2aaac6]/80">
+                  <div className="flex items-center text-[#fd5202] group-hover:text-[#fd5202]/80">
                     <span className="text-xs sm:text-sm">Read more</span>
                     <ArrowRight className="ml-1 sm:ml-2 h-3 w-3 sm:h-3.5 sm:w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                   </div>

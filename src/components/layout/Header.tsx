@@ -153,7 +153,7 @@ const Header: React.FC<HeaderProps> = ({ initialCategories = [] }) => {
             <div className="lg:hidden">
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="flex h-10 w-10 items-center justify-center rounded-md text-gray-600 transition-colors hover:bg-gray-100 hover:text-[#2aaac6]"
+                className="flex h-10 w-10 items-center justify-center rounded-md text-gray-600 transition-colors hover:bg-gray-100 hover:text-[#fd5202]"
                 aria-label="Open main menu"
               >
                 {isMenuOpen ? <BiX className="h-5 w-5" /> : <BiMenu className="h-5 w-5" />}
@@ -164,7 +164,7 @@ const Header: React.FC<HeaderProps> = ({ initialCategories = [] }) => {
               <Link href={homeHref}>
                 <Image
                   src="/logo.png"
-                  alt="Dawan Africa"
+                  alt="ADN TV News"
                   width={200}
                   height={45}
                   className="h-[45px] w-auto"
@@ -177,7 +177,7 @@ const Header: React.FC<HeaderProps> = ({ initialCategories = [] }) => {
                 <Link href={homeHref}>
                   <Image
                     src="/logo.png"
-                    alt="Dawan Africa"
+                    alt="ADN TV News"
                     width={140}
                     height={32}
                     className="h-[32px] w-auto"
@@ -207,7 +207,7 @@ const Header: React.FC<HeaderProps> = ({ initialCategories = [] }) => {
               {isInstallable && (
                 <button
                   onClick={handleInstallClick}
-                  className="hidden cursor-pointer md:flex items-center gap-2 px-1 py-1.5 text-gray-600 hover:text-[#2aaac6] hover:bg-gray-100 rounded-md transition-colors"
+                  className="hidden cursor-pointer md:flex items-center gap-2 px-1 py-1.5 text-gray-600 hover:text-[#fd5202] hover:bg-gray-100 rounded-md transition-colors"
                 >
                   <BiDownload className="h-4 w-4" />
                   <span className="text-xs">Install App</span>
@@ -221,7 +221,7 @@ const Header: React.FC<HeaderProps> = ({ initialCategories = [] }) => {
                   variant="ghost"
                   size="icon"
                   onClick={() => setSearchOpen(!searchOpen)}
-                  className="text-gray-600 hover:text-[#2aaac6]"
+                  className="text-gray-600 hover:text-[#fd5202]"
                   aria-label="Search"
                 >
                   <BiSearch className="h-5 w-5" />

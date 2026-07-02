@@ -53,8 +53,8 @@ export default buildConfig({
     process.env.NEXT_PUBLIC_SITE_URL ??
     'http://localhost:3000',
   cors: [
-    'https://www.dawan.africa',
-    'https://dawan.africa',
+    'https://www.adntvnews.com',
+    'https://adntvnews.com',
     process.env.PAYLOAD_PUBLIC_SERVER_URL,
     process.env.PAYLOAD_SERVER_URL,
     process.env.NEXT_PUBLIC_SERVER_URL,
@@ -62,8 +62,8 @@ export default buildConfig({
     'http://localhost:3000',
   ].filter(Boolean) as string[],
   csrf: [
-    'https://www.dawan.africa',
-    'https://dawan.africa',
+    'https://www.adntvnews.com',
+    'https://adntvnews.com',
     process.env.PAYLOAD_PUBLIC_SERVER_URL,
     process.env.PAYLOAD_SERVER_URL,
     process.env.NEXT_PUBLIC_SERVER_URL,
@@ -73,7 +73,7 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     meta: {
-      titleSuffix: '- Dawan Africa',
+      titleSuffix: '- ADN TV News',
       openGraph: {
         images: [{ url: '/logo.png' }],
       },
@@ -144,8 +144,8 @@ export default buildConfig({
   }),
 
   email: resendAdapter({
-    defaultFromAddress: 'info@dawan.africa',
-    defaultFromName: 'Dawan Africa',
+    defaultFromAddress: 'info@adntvnews.com',
+    defaultFromName: 'ADN TV News',
     apiKey: process.env.RESEND_API_KEY || '',
   }),
 

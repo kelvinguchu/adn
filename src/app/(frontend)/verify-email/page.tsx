@@ -7,7 +7,7 @@ import { verifyUserEmail } from '@/lib/auth'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Email Verification | Dawan Africa',
+  title: 'Email Verification | ADN TV News',
   description: 'Verify your email address to complete your account setup.',
   robots: 'noindex, nofollow',
 }
@@ -64,7 +64,7 @@ export default async function VerifyEmailPage({ searchParams }: VerifyEmailPageP
 
             <div className="space-y-3">
               <Link href="/" className="block">
-                <Button className="w-full bg-[#2aaac6] hover:bg-[#238da1] text-white">
+                <Button className="w-full bg-[#fd5202] hover:bg-[#d64402] text-white">
                   Go to Homepage
                 </Button>
               </Link>

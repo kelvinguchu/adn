@@ -110,7 +110,7 @@ export const RegisterForm: React.FC = () => {
                   type="text"
                   autoComplete="name"
                   required
-                  className="pl-10 bg-white border-slate-200 focus:border-[#2aaac6] focus:ring-[#2aaac6]/10 text-sm"
+                  className="pl-10 bg-white border-slate-200 focus:border-[#fd5202] focus:ring-[#fd5202]/10 text-sm"
                   placeholder="John Doe"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -135,7 +135,7 @@ export const RegisterForm: React.FC = () => {
                   type="email"
                   autoComplete="email"
                   required
-                  className="pl-10 bg-white border-slate-200 focus:border-[#2aaac6] focus:ring-[#2aaac6]/10 text-sm"
+                  className="pl-10 bg-white border-slate-200 focus:border-[#fd5202] focus:ring-[#fd5202]/10 text-sm"
                   placeholder="name@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -157,7 +157,7 @@ export const RegisterForm: React.FC = () => {
                   type="password"
                   autoComplete="new-password"
                   required
-                  className="pl-10 bg-white border-slate-200 focus:border-[#2aaac6] focus:ring-[#2aaac6]/10 text-sm"
+                  className="pl-10 bg-white border-slate-200 focus:border-[#fd5202] focus:ring-[#fd5202]/10 text-sm"
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -179,7 +179,7 @@ export const RegisterForm: React.FC = () => {
                   type="password"
                   autoComplete="new-password"
                   required
-                  className="pl-10 bg-white border-slate-200 focus:border-[#2aaac6] focus:ring-[#2aaac6]/10 text-sm"
+                  className="pl-10 bg-white border-slate-200 focus:border-[#fd5202] focus:ring-[#fd5202]/10 text-sm"
                   placeholder="••••••••"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
@@ -192,7 +192,7 @@ export const RegisterForm: React.FC = () => {
                 id="newsletter-subscribe"
                 checked={subscribeToNewsletter}
                 onCheckedChange={(checked) => setSubscribeToNewsletter(checked as boolean)}
-                className="border-slate-300 data-[state=checked]:bg-[#2aaac6] data-[state=checked]:border-[#2aaac6]"
+                className="border-slate-300 data-[state=checked]:bg-[#fd5202] data-[state=checked]:border-[#fd5202]"
               />
               <Label
                 htmlFor="newsletter-subscribe"
@@ -209,7 +209,7 @@ export const RegisterForm: React.FC = () => {
             <div className="pt-2">
               <Button
                 type="submit"
-                className="w-full bg-[#2aaac6] hover:bg-[#238da1] shadow-sm transition-colors text-sm"
+                className="w-full bg-[#fd5202] hover:bg-[#d64402] shadow-sm transition-colors text-sm"
                 disabled={isLoading}
               >
                 {isLoading ? 'Creating account...' : 'Create account'}
@@ -220,7 +220,7 @@ export const RegisterForm: React.FC = () => {
           <div className="mt-6 text-center">
             <p className="text-sm text-slate-500">
               Already have an account?{' '}
-              <Link href="/login" className="font-medium text-[#2aaac6] hover:text-[#238da1]">
+              <Link href="/login" className="font-medium text-[#fd5202] hover:text-[#d64402]">
                 Sign in
               </Link>
             </p>

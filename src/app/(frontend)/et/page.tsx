@@ -12,22 +12,22 @@ import { getEthiopiaHomePageData } from '@/lib/ethiopia-homepage-actions'
 
 export const metadata: Metadata = {
   ...sharedMetadata,
-  title: 'Dawan Africa Ethiopia - Ethiopian News and Stories',
+  title: 'ADN TV News Ethiopia - Ethiopian News and Stories',
   openGraph: {
     ...sharedMetadata.openGraph,
-    title: 'Dawan Africa Ethiopia - Ethiopian News and Stories',
+    title: 'ADN TV News Ethiopia - Ethiopian News and Stories',
     description:
       'Follow Ethiopia through in-depth news and stories from Addis Ababa to Mekelle. Insightful coverage of politics, culture, economy, and the Horn of Africa.',
     type: 'website',
     url: `${siteConfig.url}/et`,
-    siteName: 'Dawan Africa Ethiopia',
+    siteName: 'ADN TV News Ethiopia',
   },
   twitter: {
     ...sharedMetadata.twitter,
-    title: 'Dawan Africa Ethiopia - Ethiopian News and Stories',
+    title: 'ADN TV News Ethiopia - Ethiopian News and Stories',
     description:
       'Follow Ethiopia through in-depth news and stories from Addis Ababa to Mekelle. Insightful coverage of politics, culture, economy, and the Horn of Africa.',
-    site: '@dawanafrica',
+    site: '@adntvnews',
   },
   alternates: {
     canonical: new URL('/et', siteConfig.url).toString(),

@@ -317,17 +317,17 @@ export class NewsletterSender {
     return `
       <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #eee; font-size: 12px; color: #666;">
         <p>
-          You received this email because you subscribed to Dawan Africa newsletter.
+          You received this email because you subscribed to ADN TV News newsletter.
           <br>
-          <a href="${baseUrl}/api/newsletter/unsubscribe?token={{unsubscribeToken}}" style="color: #2aaac6;">
+          <a href="${baseUrl}/api/newsletter/unsubscribe?token={{unsubscribeToken}}" style="color: #fd5202;">
             Unsubscribe
           </a> |
-          <a href="${baseUrl}" style="color: #2aaac6;">
+          <a href="${baseUrl}" style="color: #fd5202;">
             Visit our website
           </a>
         </p>
         <p>
-          Dawan Africa<br>
+          ADN TV News<br>
           Marinio Rd, Mogadishu, Somalia
         </p>
       </div>

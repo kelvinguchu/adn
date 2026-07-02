@@ -4,8 +4,8 @@ export const normalizeSiteUrl = (value: string) => {
   try {
     const url = new URL(trimmedValue)
 
-    if (url.hostname === 'dawan.africa') {
-      url.hostname = 'www.dawan.africa'
+    if (url.hostname === 'adntvnews.com') {
+      url.hostname = 'www.adntvnews.com'
     }
 
     return url.toString().replace(/\/$/, '')
@@ -19,5 +19,5 @@ export const PUBLIC_SITE_URL = normalizeSiteUrl(
     process.env.NEXT_PUBLIC_SERVER_URL ||
     process.env.PAYLOAD_PUBLIC_SERVER_URL ||
     process.env.PAYLOAD_SERVER_URL ||
-    'https://www.dawan.africa',
+    'https://www.adntvnews.com',
 )

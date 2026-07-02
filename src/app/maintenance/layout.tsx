@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Dawan Africa - Temporarily Unavailable',
-  description: 'Dawan Africa is currently experiencing technical difficulties.',
+  title: 'ADN TV News - Temporarily Unavailable',
+  description: 'ADN TV News is currently experiencing technical difficulties.',
   robots: { index: false, follow: false },
 }
 
@@ -35,7 +35,7 @@ const styles = `
   .divider {
     width: 48px;
     height: 2px;
-    background-color: #2aaac6;
+    background-color: #fd5202;
     margin-bottom: 1.75rem;
     border-radius: 1px;
   }
@@ -90,7 +90,7 @@ const styles = `
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    color: #2aaac6;
+    color: #fd5202;
     text-decoration: none;
     font-size: 0.85rem;
     font-weight: 500;

@@ -8,12 +8,12 @@ import { Skeleton } from '@/components/ui/skeleton'
 
 export const metadata: Metadata = {
   ...sharedMetadata,
-  title: 'Blockchain | Dawan Africa - African Financial Markets & Analysis',
+  title: 'Blockchain | ADN TV News - African Financial Markets & Analysis',
   description:
     'Track African financial markets, get real-time market data, expert analysis, and insights into African economies and business trends.',
   openGraph: {
     ...sharedMetadata.openGraph,
-    title: 'Blockchain | Dawan Africa - African Financial Markets & Analysis',
+    title: 'Blockchain | ADN TV News - African Financial Markets & Analysis',
     description:
       'Track African financial markets, get real-time market data, expert analysis, and insights into African economies and business trends.',
     url: new URL('/blockchain', siteConfig.url).toString(),
@@ -23,13 +23,13 @@ export const metadata: Metadata = {
         url: '/logo.png',
         width: 1200,
         height: 630,
-        alt: 'Dawan Africa - African Financial Markets & Analysis',
+        alt: 'ADN TV News - African Financial Markets & Analysis',
       },
     ],
   },
   twitter: {
     ...sharedMetadata.twitter,
-    title: 'Blockchain | Dawan Africa - African Financial Markets & Analysis',
+    title: 'Blockchain | ADN TV News - African Financial Markets & Analysis',
     description:
       'Track African financial markets, get real-time market data, expert analysis, and insights into African economies and business trends.',
     images: ['/logo.png'],

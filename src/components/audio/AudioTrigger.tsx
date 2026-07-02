@@ -35,7 +35,7 @@ const MinimalTriggerButton: React.FC<MinimalTriggerProps> = ({
 }) => (
   <button
     onClick={onClick}
-    className={`inline-flex items-center space-x-2 text-[#2aaac6] hover:text-[#238ca3] transition-colors ${className}`}
+    className={`inline-flex items-center space-x-2 text-[#fd5202] hover:text-[#d64402] transition-colors ${className}`}
     title={isCurrentlyPlaying ? 'Pause audio' : 'Play audio'}
   >
     {isCurrentlyPlaying ? (
@@ -62,7 +62,7 @@ const IconTriggerButton: React.FC<IconTriggerProps> = ({
 }) => (
   <button
     onClick={onClick}
-    className={`inline-flex items-center justify-center ${SIZE_CLASSES[size]} bg-[#2aaac6] hover:bg-[#238ca3] text-white rounded-full transition-all hover:scale-105 ${className}`}
+    className={`inline-flex items-center justify-center ${SIZE_CLASSES[size]} bg-[#fd5202] hover:bg-[#d64402] text-white rounded-full transition-all hover:scale-105 ${className}`}
     title={isCurrentlyPlaying ? 'Pause audio' : 'Play audio'}
   >
     {isCurrentlyPlaying ? (
@@ -92,7 +92,7 @@ const DefaultTriggerButton: React.FC<DefaultTriggerProps> = ({
 }) => (
   <button
     onClick={onClick}
-    className={`inline-flex items-center space-x-2 px-4 py-2 bg-[#2aaac6] hover:bg-[#238ca3] text-white rounded-lg transition-all hover:scale-105 ${className}`}
+    className={`inline-flex items-center space-x-2 px-4 py-2 bg-[#fd5202] hover:bg-[#d64402] text-white rounded-lg transition-all hover:scale-105 ${className}`}
   >
     <Volume2 className={ICON_SIZE_CLASSES[size]} />
     <span className="text-sm font-medium">{label}</span>

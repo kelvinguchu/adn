@@ -58,7 +58,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
       <>
         <Link
           href="/account"
-          className="flex items-center px-3 py-2 rounded-md text-gray-700 hover:bg-gray-50 hover:text-[#2aaac6]"
+          className="flex items-center px-3 py-2 rounded-md text-gray-700 hover:bg-gray-50 hover:text-[#fd5202]"
           onClick={() => setIsMenuOpen(false)}
         >
           <Avatar className="h-6 w-6 mr-2 border border-slate-200">
@@ -95,14 +95,14 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
       <>
         <Link
           href="/login"
-          className="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-50 hover:text-[#2aaac6]"
+          className="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-50 hover:text-[#fd5202]"
           onClick={() => setIsMenuOpen(false)}
         >
           Login
         </Link>
         <Link
           href="/register"
-          className="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-50 hover:text-[#2aaac6]"
+          className="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-50 hover:text-[#fd5202]"
           onClick={() => setIsMenuOpen(false)}
         >
           Register
@@ -133,7 +133,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
                       key={country.slug}
                       type="button"
                       onClick={() => handleMobileCountrySelect(country)}
-                      className="rounded-md border border-gray-200 px-3 py-2 text-sm font-semibold uppercase text-gray-600 transition hover:border-[#2aaac6] hover:text-[#2aaac6]"
+                      className="rounded-md border border-gray-200 px-3 py-2 text-sm font-semibold uppercase text-gray-600 transition hover:border-[#fd5202] hover:text-[#fd5202]"
                     >
                       {country.label}
                     </button>
@@ -170,10 +170,10 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
                     handleInstallClick()
                     setIsMenuOpen(false)
                   }}
-                  className="flex items-center gap-2 w-full px-4 py-3 bg-[#2EC6FE] text-white rounded-md hover:bg-[#26a8d1] transition-colors"
+                  className="flex items-center gap-2 w-full px-4 py-3 bg-[#fd5202] text-white rounded-md hover:bg-[#c43d02] transition-colors"
                 >
                   <BiDownload className="h-5 w-5" />
-                  <span className="font-medium">Install Dawan Africa App</span>
+                  <span className="font-medium">Install ADN TV News App</span>
                 </button>
               </div>
             )}

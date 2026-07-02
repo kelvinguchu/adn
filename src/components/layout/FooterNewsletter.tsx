@@ -104,14 +104,14 @@ export function FooterNewsletter() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 disabled={isSubscribing}
-                className="h-10 pl-10 bg-slate-800 border-slate-700 text-white placeholder:text-slate-400 focus:border-[#2aaac6] focus:ring-[#2aaac6]/20"
+                className="h-10 pl-10 bg-slate-800 border-slate-700 text-white placeholder:text-slate-400 focus:border-[#fd5202] focus:ring-[#fd5202]/20"
               />
               <Mail className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
             </div>
             <Button
               type="submit"
               disabled={isSubscribing || !email.trim()}
-              className="h-10 px-6 bg-[#2aaac6] hover:bg-[#1e90a6] text-white border-0"
+              className="h-10 px-6 bg-[#fd5202] hover:bg-[#c43d02] text-white border-0"
             >
               {isSubscribing ? (
                 <>

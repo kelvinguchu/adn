@@ -17,7 +17,7 @@ const MobileSearch: React.FC<MobileSearchProps> = ({ searchOpen }) => {
       <div className="container mx-auto px-4">
         <SearchInput
           isHeaderSearch={true}
-          inputClassName="h-10 rounded-full text-sm border-gray-200 focus-visible:ring-[#2aaac6]"
+          inputClassName="h-10 rounded-full text-sm border-gray-200 focus-visible:ring-[#fd5202]"
           buttonClassName="h-10 px-4"
           redirectPath="/news"
           autoFocus={true}

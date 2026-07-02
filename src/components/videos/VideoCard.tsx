@@ -14,7 +14,7 @@ interface VideoCardProps {
   variant?: 'grid' | 'list'
 }
 
-const brandColor = '#2aaac6'
+const brandColor = '#fd5202'
 const placeholderStyle = {
   backgroundImage: `linear-gradient(135deg, ${brandColor}1A, ${brandColor}0D)`,
   color: brandColor,
@@ -114,11 +114,11 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video, variant = 'grid' })
             )}
           </div>
           <div className="flex flex-col gap-1 min-w-0 p-3">
-            <h3 className="font-semibold text-sm text-gray-900 line-clamp-2 leading-tight group-hover:text-[#2aaac6] transition-colors">
+            <h3 className="font-semibold text-sm text-gray-900 line-clamp-2 leading-tight group-hover:text-[#fd5202] transition-colors">
               {video.title}
             </h3>
             <div className="flex flex-col text-xs text-gray-500">
-              <span>Dawan Video</span>
+              <span>ADN Video</span>
               <div className="flex items-center gap-1">
                 <span>{publishedAgo}</span>
               </div>
@@ -128,9 +128,9 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video, variant = 'grid' })
         <button
           onClick={handleToggleLike}
           disabled={isUpdatingLike}
-          className="absolute bottom-2 cursor-pointer right-2 p-1.5 rounded-full hover:bg-gray-100 text-gray-400 hover:text-[#2aaac6] transition-colors z-10"
+          className="absolute bottom-2 cursor-pointer right-2 p-1.5 rounded-full hover:bg-gray-100 text-gray-400 hover:text-[#fd5202] transition-colors z-10"
         >
-          <ThumbsUp className={`h-4 w-4 ${isLiked ? 'fill-[#2aaac6] text-[#2aaac6]' : ''}`} />
+          <ThumbsUp className={`h-4 w-4 ${isLiked ? 'fill-[#fd5202] text-[#fd5202]' : ''}`} />
         </button>
       </div>
     )
@@ -176,9 +176,9 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video, variant = 'grid' })
         <button
           onClick={handleToggleLike}
           disabled={isUpdatingLike}
-          className="flex items-center gap-1 p-2 -mr-2 rounded-full hover:bg-gray-100 text-gray-400 hover:text-[#2aaac6] transition-colors"
+          className="flex items-center gap-1 p-2 -mr-2 rounded-full hover:bg-gray-100 text-gray-400 hover:text-[#fd5202] transition-colors"
         >
-          <ThumbsUp className={`h-4 w-4 ${isLiked ? 'fill-[#2aaac6] text-[#2aaac6]' : ''}`} />
+          <ThumbsUp className={`h-4 w-4 ${isLiked ? 'fill-[#fd5202] text-[#fd5202]' : ''}`} />
           <span className="font-medium text-xs">{likeCount}</span>
         </button>
       </div>

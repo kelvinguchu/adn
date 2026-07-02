@@ -12,22 +12,22 @@ import { getDjiboutiHomePageData } from '@/lib/djibouti-homepage-actions'
 
 export const metadata: Metadata = {
   ...sharedMetadata,
-  title: 'Dawan Africa Djibouti - Djiboutian News and Stories',
+  title: 'ADN TV News Djibouti - Djiboutian News and Stories',
   openGraph: {
     ...sharedMetadata.openGraph,
-    title: 'Dawan Africa Djibouti - Djiboutian News and Stories',
+    title: 'ADN TV News Djibouti - Djiboutian News and Stories',
     description:
       'Discover the latest news, stories, and insights from Djibouti. Your trusted source for Djiboutian perspectives on politics, culture, business, and more.',
     type: 'website',
     url: `${siteConfig.url}/dj`,
-    siteName: 'Dawan Africa Djibouti',
+    siteName: 'ADN TV News Djibouti',
   },
   twitter: {
     ...sharedMetadata.twitter,
-    title: 'Dawan Africa Djibouti - Djiboutian News and Stories',
+    title: 'ADN TV News Djibouti - Djiboutian News and Stories',
     description:
       'Discover the latest news, stories, and insights from Djibouti. Your trusted source for Djiboutian perspectives on politics, culture, business, and more.',
-    site: '@dawanafrica',
+    site: '@adntvnews',
   },
   alternates: {
     canonical: new URL('/dj', siteConfig.url).toString(),

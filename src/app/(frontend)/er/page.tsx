@@ -12,22 +12,22 @@ import { getEritreaHomePageData } from '@/lib/eritrea-homepage-actions'
 
 export const metadata: Metadata = {
   ...sharedMetadata,
-  title: 'Dawan Africa Eritrea - Eritrean News and Stories',
+  title: 'ADN TV News Eritrea - Eritrean News and Stories',
   openGraph: {
     ...sharedMetadata.openGraph,
-    title: 'Dawan Africa Eritrea - Eritrean News and Stories',
+    title: 'ADN TV News Eritrea - Eritrean News and Stories',
     description:
       'Explore Eritrea with the latest updates from Asmara to Massawa. Comprehensive Eritrean news on politics, society, culture, and the Red Sea corridor.',
     type: 'website',
     url: `${siteConfig.url}/er`,
-    siteName: 'Dawan Africa Eritrea',
+    siteName: 'ADN TV News Eritrea',
   },
   twitter: {
     ...sharedMetadata.twitter,
-    title: 'Dawan Africa Eritrea - Eritrean News and Stories',
+    title: 'ADN TV News Eritrea - Eritrean News and Stories',
     description:
       'Explore Eritrea with the latest updates from Asmara to Massawa. Comprehensive Eritrean news on politics, society, culture, and the Red Sea corridor.',
-    site: '@dawanafrica',
+    site: '@adntvnews',
   },
   alternates: {
     canonical: new URL('/er', siteConfig.url).toString(),

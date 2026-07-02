@@ -91,7 +91,7 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ customItems, className = '' }
                 ) : (
                   <Link
                     href={item.href}
-                    className="text-gray-500 hover:text-[#2aaac6] transition-colors duration-200"
+                    className="text-gray-500 hover:text-[#fd5202] transition-colors duration-200"
                   >
                     {item.name}
                   </Link>

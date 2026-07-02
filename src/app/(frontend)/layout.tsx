@@ -32,7 +32,7 @@ const { themeColor: sharedThemeColor, ...restSharedMetadata } = sharedMetadata a
 }
 
 export const viewport: Viewport = {
-  themeColor: sharedThemeColor || '#2EC6FE',
+  themeColor: sharedThemeColor || '#fd5202',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 1,
@@ -100,32 +100,31 @@ export default function RootLayout({ children }: { readonly children: React.Reac
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'Dawan Africa',
-    alternateName: 'Dawan Africa News',
+    name: 'ADN TV News',
+    alternateName: 'ADN',
     url: siteConfig.url,
     logo: `${siteConfig.url}/logo.png`,
-    description: 'Uncovering the Continent Through Its Own Lens',
+    description: siteConfig.description,
     sameAs: [
-      'https://x.com/dawanafrica?s=11&t=cGgYbc_v8C1zcdmiZHSiRg',
+      'https://x.com/adntvnews',
       'https://www.facebook.com/share/1DLeMnVa2e/?mibextid=wwXIfr',
-      'https://youtube.com/@dawanafrica?si=MeDNmWJDGkFWiF45',
-      'https://www.tiktok.com/@dawanafrica?_t=ZS-8wXUI4l8QKX&_r=1',
+      'https://youtube.com/@adntvnews?si=MeDNmWJDGkFWiF45',
+      'https://www.tiktok.com/@adntvnews?_t=ZS-8wXUI4l8QKX&_r=1',
     ],
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'Editorial',
-      email: 'Info@dawan.africa',
-      telephone: '+252628881171',
+      email: 'Info@adntvnews.com',
+      telephone: '+252000000000',
     },
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Marinio Rd',
       addressLocality: 'Mogadishu',
       addressCountry: 'Somalia',
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Dawan Africa',
+      name: 'ADN TV News',
       logo: {
         '@type': 'ImageObject',
         url: `${siteConfig.url}/logo.png`,
@@ -136,13 +135,13 @@ export default function RootLayout({ children }: { readonly children: React.Reac
   const websiteStructuredData = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'Dawan Africa',
-    alternateName: 'Dawan Africa News',
+    name: 'ADN TV News',
+    alternateName: 'ADN',
     url: siteConfig.url,
-    description: 'Uncovering the Continent Through Its Own Lens',
+    description: siteConfig.description,
     publisher: {
       '@type': 'Organization',
-      name: 'Dawan Africa',
+      name: 'ADN TV News',
     },
     potentialAction: {
       '@type': 'SearchAction',
@@ -158,7 +157,7 @@ export default function RootLayout({ children }: { readonly children: React.Reac
   const navigationStructuredData = {
     '@context': 'https://schema.org',
     '@type': 'SiteNavigationElement',
-    name: 'Dawan Africa Navigation',
+    name: 'ADN TV News Navigation',
     url: siteConfig.url,
     hasPart: [
       {

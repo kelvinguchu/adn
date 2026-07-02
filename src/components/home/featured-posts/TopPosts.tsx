@@ -60,13 +60,13 @@ export const TopPosts: React.FC<TopPostsProps> = ({ posts }) => {
                     </span>
                   )}
                 </div>
-                <h3 className="font-sans text-base sm:text-lg font-bold leading-tight line-clamp-2 mb-2 sm:mb-3 text-gray-800 group-hover:text-[#2aaac6] transition-colors">
+                <h3 className="font-sans text-base sm:text-lg font-bold leading-tight line-clamp-2 mb-2 sm:mb-3 text-gray-800 group-hover:text-[#fd5202] transition-colors">
                   {post.name}
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-600 line-clamp-2 mb-3 sm:mb-4">
                   {excerpt}
                 </p>
-                <div className="flex items-center text-[#2aaac6] group-hover:text-[#2aaac6]/80">
+                <div className="flex items-center text-[#fd5202] group-hover:text-[#fd5202]/80">
                   <span className="text-xs sm:text-sm">Read more</span>
                   <ArrowRight className="ml-1 sm:ml-2 h-3 w-3 sm:h-3.5 sm:w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                 </div>

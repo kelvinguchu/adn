@@ -71,7 +71,7 @@ function generateInvalidTokenHTML(): string {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Invalid Unsubscribe Link - Dawan Africa</title>
+    <title>Invalid Unsubscribe Link - ADN TV News</title>
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -106,7 +106,7 @@ function generateInvalidTokenHTML(): string {
         }
         .btn {
             display: inline-block;
-            background-color: #2aaac6;
+            background-color: #fd5202;
             color: white;
             padding: 12px 24px;
             text-decoration: none;
@@ -115,7 +115,7 @@ function generateInvalidTokenHTML(): string {
             font-weight: 500;
         }
         .btn:hover {
-            background-color: #1e90a6;
+            background-color: #c43d02;
         }
     </style>
 </head>
@@ -132,7 +132,7 @@ function generateInvalidTokenHTML(): string {
         </ul>
         <div style="margin-top: 30px;">
             <a href="${PUBLIC_SITE_URL}" class="btn">Visit Our Website</a>
-            <a href="mailto:info@dawan.africa" class="btn">Contact Support</a>
+            <a href="mailto:info@adntvnews.com" class="btn">Contact Support</a>
         </div>
     </div>
 </body>
@@ -148,7 +148,7 @@ function generateEmailNotFoundHTML(): string {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Email Not Found - Dawan Africa</title>
+    <title>Email Not Found - ADN TV News</title>
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -183,7 +183,7 @@ function generateEmailNotFoundHTML(): string {
         }
         .btn {
             display: inline-block;
-            background-color: #2aaac6;
+            background-color: #fd5202;
             color: white;
             padding: 12px 24px;
             text-decoration: none;
@@ -192,7 +192,7 @@ function generateEmailNotFoundHTML(): string {
             font-weight: 500;
         }
         .btn:hover {
-            background-color: #1e90a6;
+            background-color: #c43d02;
         }
     </style>
 </head>
@@ -209,7 +209,7 @@ function generateEmailNotFoundHTML(): string {
         </ul>
         <div style="margin-top: 30px;">
             <a href="${PUBLIC_SITE_URL}" class="btn">Visit Our Website</a>
-            <a href="mailto:info@dawan.africa" class="btn">Contact Support</a>
+            <a href="mailto:info@adntvnews.com" class="btn">Contact Support</a>
         </div>
     </div>
 </body>
@@ -308,7 +308,7 @@ export async function GET(req: NextRequest) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Successfully Unsubscribed - Dawan Africa</title>
+    <title>Successfully Unsubscribed - ADN TV News</title>
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -343,7 +343,7 @@ export async function GET(req: NextRequest) {
         }
         .btn {
             display: inline-block;
-            background-color: #2aaac6;
+            background-color: #fd5202;
             color: white;
             padding: 12px 24px;
             text-decoration: none;
@@ -352,7 +352,7 @@ export async function GET(req: NextRequest) {
             font-weight: 500;
         }
         .btn:hover {
-            background-color: #1e90a6;
+            background-color: #c43d02;
         }
         .secondary-btn {
             background-color: #6c757d;
@@ -373,7 +373,7 @@ export async function GET(req: NextRequest) {
         </div>
         <p style="font-size: 14px; color: #999; margin-top: 30px;">
             If you continue to receive emails after unsubscribing, please contact us at 
-            <a href="mailto:info@dawan.africa" style="color: #2aaac6;">info@dawan.africa</a>
+            <a href="mailto:info@adntvnews.com" style="color: #fd5202;">info@adntvnews.com</a>
         </p>
     </div>
 </body>

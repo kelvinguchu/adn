@@ -114,7 +114,7 @@ const buildDigestLexicalContent = (
         const details = summary ? `${bullet} — ${summary}` : bullet
         return buildParagraphNode(details)
       }),
-      buildParagraphNode('Tap through for the in-depth reporting on dawan.africa.'),
+      buildParagraphNode('Tap through for the in-depth reporting on adntvnews.com.'),
     ],
   },
 })
@@ -172,7 +172,7 @@ export const upsertDailyDigestCampaign = async (
   console.log(`📧 [Campaign] Fetched ${stories.length} stories for ${dateInfo.dateKey}`)
 
   const subject = buildDigestSubject(dateInfo, stories.length)
-  const preheader = buildDigestPreheader(stories) || 'Daily news digest from Dawan Africa'
+  const preheader = buildDigestPreheader(stories) || 'Daily news digest from ADN TV News'
 
   if (!stories.length) {
     console.log('📧 [Campaign] No stories found, skipping...')

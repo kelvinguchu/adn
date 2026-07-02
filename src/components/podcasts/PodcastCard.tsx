@@ -161,7 +161,7 @@ export const PodcastCard: React.FC<PodcastCardProps> = ({ podcast, variant = 'de
               variant="ghost"
               size="sm"
               onClick={handlePlayClick}
-              className="w-10 h-10 rounded-full cursor-pointer bg-black/60 text-white hover:bg-[#2aaac6] hover:text-white p-0"
+              className="w-10 h-10 rounded-full cursor-pointer bg-black/60 text-white hover:bg-[#fd5202] hover:text-white p-0"
             >
               {isCurrentlyPlaying ? (
                 <Pause className="w-5 h-5" />
@@ -174,16 +174,16 @@ export const PodcastCard: React.FC<PodcastCardProps> = ({ podcast, variant = 'de
 
         {/* Content */}
         <div className="flex flex-col gap-1 min-w-0 p-3 flex-1">
-          <h3 className="font-semibold text-sm text-gray-900 line-clamp-2 leading-tight group-hover:text-[#2aaac6] transition-colors">
+          <h3 className="font-semibold text-sm text-gray-900 line-clamp-2 leading-tight group-hover:text-[#fd5202] transition-colors">
             <Link
               href={`/podcasts/${podcast.slug}`}
-              className="hover:text-[#2aaac6] transition-colors"
+              className="hover:text-[#fd5202] transition-colors"
             >
               {displayTitle}
             </Link>
           </h3>
           <div className="flex flex-col text-xs text-gray-500">
-            <span>Dawan Podcast</span>
+            <span>ADN Podcast</span>
             <div className="flex items-center gap-1">
               {podcast.episodeNumber && <span>Ep. {podcast.episodeNumber} • </span>}
               <span>{formatDate(podcast.publishedAt || podcast.createdAt)}</span>
@@ -195,9 +195,9 @@ export const PodcastCard: React.FC<PodcastCardProps> = ({ podcast, variant = 'de
           size="icon"
           onClick={handleToggleLike}
           disabled={isUpdatingLike}
-          className="absolute bottom-2 cursor-pointer right-2 h-8 w-8 text-gray-400 hover:text-[#2aaac6] hover:bg-gray-50"
+          className="absolute bottom-2 cursor-pointer right-2 h-8 w-8 text-gray-400 hover:text-[#fd5202] hover:bg-gray-50"
         >
-          <ThumbsUp className={`h-4 w-4 ${isLiked ? 'fill-[#2aaac6] text-[#2aaac6]' : ''}`} />
+          <ThumbsUp className={`h-4 w-4 ${isLiked ? 'fill-[#fd5202] text-[#fd5202]' : ''}`} />
         </Button>
       </div>
     )
@@ -228,7 +228,7 @@ export const PodcastCard: React.FC<PodcastCardProps> = ({ podcast, variant = 'de
             variant="ghost"
             size="icon"
             onClick={handlePlayClick}
-            className="w-12 h-12 cursor-pointer rounded-full bg-black/60 text-white hover:bg-[#2aaac6] hover:text-white backdrop-blur-sm transition-all transform hover:scale-110"
+            className="w-12 h-12 cursor-pointer rounded-full bg-black/60 text-white hover:bg-[#fd5202] hover:text-white backdrop-blur-sm transition-all transform hover:scale-110"
           >
             {isCurrentlyPlaying ? <Pause className="w-6 h-6" /> : <Play className="w-6 h-6 ml-1" />}
           </Button>
@@ -250,10 +250,10 @@ export const PodcastCard: React.FC<PodcastCardProps> = ({ podcast, variant = 'de
       {/* Content */}
       <div className="flex flex-col gap-1 p-4">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="font-bold text-base text-gray-900 line-clamp-2 leading-tight group-hover:text-[#2aaac6] transition-colors">
+          <h3 className="font-bold text-base text-gray-900 line-clamp-2 leading-tight group-hover:text-[#fd5202] transition-colors">
             <Link
               href={`/podcasts/${podcast.slug}`}
-              className="hover:text-[#2aaac6] transition-colors"
+              className="hover:text-[#fd5202] transition-colors"
             >
               {displayTitle}
             </Link>
@@ -264,9 +264,9 @@ export const PodcastCard: React.FC<PodcastCardProps> = ({ podcast, variant = 'de
               size="icon"
               onClick={handleToggleLike}
               disabled={isUpdatingLike}
-              className="h-8 w-8 text-gray-400 cursor-pointer hover:text-[#2aaac6] hover:bg-gray-50"
+              className="h-8 w-8 text-gray-400 cursor-pointer hover:text-[#fd5202] hover:bg-gray-50"
             >
-              <ThumbsUp className={`h-4 w-4 ${isLiked ? 'fill-[#2aaac6] text-[#2aaac6]' : ''}`} />
+              <ThumbsUp className={`h-4 w-4 ${isLiked ? 'fill-[#fd5202] text-[#fd5202]' : ''}`} />
             </Button>
             {hasAudio && (
               <PodcastDetailsSheet
@@ -275,7 +275,7 @@ export const PodcastCard: React.FC<PodcastCardProps> = ({ podcast, variant = 'de
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="h-8 w-8 text-gray-400 cursor-pointer hover:text-[#2aaac6] hover:bg-gray-50"
+                    className="h-8 w-8 text-gray-400 cursor-pointer hover:text-[#fd5202] hover:bg-gray-50"
                   >
                     <Info className="w-4 h-4" />
                     <span className="sr-only">Details</span>

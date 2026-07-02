@@ -16,11 +16,11 @@ function enhanceHTMLWithStyling(html: string): string {
     .replaceAll('<p>', '<p style="margin: 8px 0; color: #333; line-height: 1.6; font-size: 16px;">')
     .replaceAll(
       '<h1>',
-      '<h1 style="font-size: 28px; font-weight: bold; margin: 16px 0 8px 0; color: #2aaac6;">',
+      '<h1 style="font-size: 28px; font-weight: bold; margin: 16px 0 8px 0; color: #fd5202;">',
     )
     .replaceAll(
       '<h2>',
-      '<h2 style="font-size: 24px; font-weight: bold; margin: 14px 0 6px 0; color: #2aaac6;">',
+      '<h2 style="font-size: 24px; font-weight: bold; margin: 14px 0 6px 0; color: #fd5202;">',
     )
     .replaceAll(
       '<h3>',
@@ -43,13 +43,13 @@ function enhanceHTMLWithStyling(html: string): string {
     .replaceAll('<li>', '<li style="margin: 2px 0; color: #333; line-height: 1.6;">')
     .replaceAll(
       '<blockquote>',
-      '<blockquote style="margin: 8px 0; padding: 12px; border-left: 4px solid #2aaac6; background-color: #f8f9fa; font-style: italic; color: #555;">',
+      '<blockquote style="margin: 8px 0; padding: 12px; border-left: 4px solid #fd5202; background-color: #f8f9fa; font-style: italic; color: #555;">',
     )
     .replaceAll(
       /<hr\s*\/?>(?=)/g,
       '<hr style="margin: 12px 0; border: none; border-top: 2px solid #e9ecef;" />',
     )
-    .replaceAll('<a ', '<a style="color: #2aaac6; text-decoration: underline;" ')
+    .replaceAll('<a ', '<a style="color: #fd5202; text-decoration: underline;" ')
     .replaceAll(
       '<code>',
       '<code style="background-color: #f1f1f1; padding: 2px 4px; border-radius: 3px; font-family: monospace;">',
@@ -170,7 +170,7 @@ function buildTopStoriesHtml(articles: NewsletterTopArticle[] | undefined): stri
           <h3 style="margin: 0 0 8px 0; font-size: 18px; color: #0f172a;">${safeTitle}</h3>
           <p style="margin: 0 0 12px 0; color: #444; font-size: 14px; line-height: 1.5;">${safeSummary}</p>
           <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-            <a href="${safeUrl}" style="color: #2aaac6; font-weight: bold; text-decoration: none;">Read the report →</a>
+            <a href="${safeUrl}" style="color: #fd5202; font-weight: bold; text-decoration: none;">Read the report →</a>
             ${viewsBadge}
           </div>
         </div>
@@ -270,11 +270,11 @@ export async function generateNewsletterCampaignEmailHTML({
         .content { padding: 40px 30px; }
         .content p { margin: 0 0 20px 0; color: #333333; font-size: 16px; line-height: 1.6; }
         .cta-section { text-align: center; margin: 30px 0; }
-        .cta-button { display: inline-block; background-color: #2aaac6; color: #ffffff !important; padding: 15px 30px; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 16px; transition: background-color 0.3s ease; }
-        .cta-button:hover { background-color: #1e90a6; }
+        .cta-button { display: inline-block; background-color: #fd5202; color: #ffffff !important; padding: 15px 30px; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 16px; transition: background-color 0.3s ease; }
+        .cta-button:hover { background-color: #c43d02; }
         .footer { background-color: #f8f9fa; padding: 30px; text-align: center; border-top: 1px solid #e9ecef; }
         .footer p { margin: 8px 0; font-size: 14px; color: #6c757d; line-height: 1.4; }
-        .footer a { color: #2aaac6; text-decoration: none; }
+        .footer a { color: #fd5202; text-decoration: none; }
         .footer a:hover { text-decoration: underline; }
         .unsubscribe { margin-top: 20px; padding-top: 20px; border-top: 1px solid #dee2e6; }
         .unsubscribe p { font-size: 12px; color: #868e96; }
@@ -284,7 +284,7 @@ export async function generateNewsletterCampaignEmailHTML({
 <body>
     <div class="email-container" dir="ltr">
         <div class="header">
-            <img src="${normalizedSiteUrl}/logo.png" alt="Dawan Africa" />
+            <img src="${normalizedSiteUrl}/logo.png" alt="ADN TV News" />
             <h1>${escapedSubject}</h1>
         </div>
         <div class="content">
@@ -295,20 +295,20 @@ export async function generateNewsletterCampaignEmailHTML({
             </div>
         </div>
         <div class="footer">
-            <p><strong>Dawan Africa</strong></p>
+            <p><strong>ADN TV News</strong></p>
             <p>Uncovering the continent through its own lens</p>
             <p>
-                <a href="mailto:info@dawan.africa">info@dawan.africa</a> |
-                <a href="${normalizedSiteUrl}">www.dawan.africa</a>
+                <a href="mailto:info@adntvnews.com">info@adntvnews.com</a> |
+                <a href="${normalizedSiteUrl}">www.adntvnews.com</a>
             </p>
-            <p>Marinio Rd, Mogadishu, Somalia | +252628881171</p>
+            <p>Mogadishu, Somalia | +252000000000</p>
             <div class="unsubscribe">
                 <p>This email was sent to ${escapedSubscriberEmail}</p>
                 <p>
                     <a href="${sanitizedUnsubscribeUrl}">Unsubscribe</a> |
                     <a href="${preferencesUrl}">Update preferences</a>
                 </p>
-                <p>© ${currentYear} Dawan Africa. All rights reserved.</p>
+                <p>© ${currentYear} ADN TV News. All rights reserved.</p>
             </div>
         </div>
     </div>
@@ -345,7 +345,7 @@ export function generateNewsletterCampaignEmailText({
   const currentYear = new Date().getFullYear()
 
   return `
-Dawan Africa Newsletter
+ADN TV News Newsletter
 ${subject}
 ===============================================
 
@@ -356,15 +356,15 @@ ${topStoriesText}
 Visit our site: ${normalizedSiteUrl}
 
 ===============================================
-About Dawan Africa
+About ADN TV News
 
 Uncovering the continent through its own lens
 
 Contact us:
-Email: info@dawan.africa
+Email: info@adntvnews.com
 Website: ${normalizedSiteUrl}
-Address: Marinio Rd, Mogadishu, Somalia
-Phone: +252628881171
+Address: Mogadishu, Somalia
+Phone: +252000000000
 
 ===============================================
 Subscription details
@@ -375,6 +375,6 @@ Manage your subscription:
 • Unsubscribe: ${unsubscribeUrl}
 • Update preferences: ${preferencesUrl}
 
-© ${currentYear} Dawan Africa. All rights reserved.
+© ${currentYear} ADN TV News. All rights reserved.
   `.trim()
 }

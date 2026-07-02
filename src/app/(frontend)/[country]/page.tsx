@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: CountryPageProps): Promise<Me
           url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: `${config.countryName} - Dawan Africa`,
+          alt: `${config.countryName} - ADN TV News`,
         },
       ],
     },

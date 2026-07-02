@@ -33,7 +33,7 @@ export function Hero({ entry }: Readonly<HeroProps>) {
         <div className="p-6 space-y-4 lg:w-1/2 lg:flex lg:flex-col lg:justify-center lg:p-12">
           {/* Badge */}
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#2aaac6] px-3 py-1.5 text-sm font-semibold text-white">
+            <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#fd5202] px-3 py-1.5 text-sm font-semibold text-white">
               {isPerson ? (
                 <>
                   <User className="h-4 w-4" />

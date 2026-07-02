@@ -230,7 +230,7 @@ export function buildDigestSubject(dateInfo: DigestDateInfo, storyCount: number)
 
 export function buildDigestPreheader(stories: DigestStory[]): string {
   if (!stories.length) {
-    return 'Daily news digest from Dawan Africa'
+    return 'Daily news digest from ADN TV News'
   }
 
   const headline = stories[0]?.title || ''

@@ -18,10 +18,10 @@ export const MoreNewsList: React.FC<MoreNewsListProps> = ({ posts }) => {
 
   return (
     <Card className="border-0 py-3 px-3 sm:px-4 shadow-md">
-      <div className="flex items-center gap-2  pb-2 border-b" style={{ borderColor: '#2aaac6' }}>
-        <Flame className="h-4 w-4 sm:h-5 sm:w-5" style={{ color: '#2aaac6' }} />
+      <div className="flex items-center gap-2  pb-2 border-b" style={{ borderColor: '#fd5202' }}>
+        <Flame className="h-4 w-4 sm:h-5 sm:w-5" style={{ color: '#fd5202' }} />
         <h2 className="font-sans text-base sm:text-lg font-bold text-gray-900">Trending Now</h2>
-        <div className="ml-auto text-[10px] sm:text-xs text-[#2aaac6] font-medium">
+        <div className="ml-auto text-[10px] sm:text-xs text-[#fd5202] font-medium">
           <span className="md:hidden">{posts.length} articles</span>
           <span className="hidden md:inline">5 articles</span>
         </div>
@@ -40,7 +40,7 @@ export const MoreNewsList: React.FC<MoreNewsListProps> = ({ posts }) => {
               aria-label={`Read article: ${post.name}`}
             >
               {/* Card container with border */}
-              <div className="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-[#2aaac6] transition-colors hover:shadow-md">
+              <div className="border border-gray-200 rounded-lg overflow-hidden bg-white hover:border-[#fd5202] transition-colors hover:shadow-md">
                 <div className="relative aspect-[4/3] w-full overflow-hidden">
                   {imageUrl ? (
                     <Image
@@ -54,9 +54,9 @@ export const MoreNewsList: React.FC<MoreNewsListProps> = ({ posts }) => {
                   ) : (
                     <div
                       className="flex h-full w-full items-center justify-center"
-                      style={{ backgroundColor: 'rgba(42, 170, 198, 0.1)' }}
+                      style={{ backgroundColor: 'rgba(253, 82, 2, 0.1)' }}
                     >
-                      <span className="text-xs" style={{ color: '#2aaac6' }}>
+                      <span className="text-xs" style={{ color: '#fd5202' }}>
                         No image
                       </span>
                     </div>
@@ -66,11 +66,11 @@ export const MoreNewsList: React.FC<MoreNewsListProps> = ({ posts }) => {
                 {/* Content area with padding */}
                 <div className="p-2 sm:p-3 border-t border-gray-100">
                   <div className="text-[10px] sm:text-xs text-gray-500 flex items-center mb-1">
-                    <Clock className="h-2.5 w-2.5 sm:h-3 sm:w-3 mr-1 text-[#2aaac6]" />
+                    <Clock className="h-2.5 w-2.5 sm:h-3 sm:w-3 mr-1 text-[#fd5202]" />
                     <span suppressHydrationWarning>{formatTimeAgo(post.createdAt)}</span>
                   </div>
 
-                  <h3 className="font-sans text-xs sm:text-sm font-medium text-gray-900 line-clamp-2 group-hover:text-[#2aaac6] transition-colors">
+                  <h3 className="font-sans text-xs sm:text-sm font-medium text-gray-900 line-clamp-2 group-hover:text-[#fd5202] transition-colors">
                     {post.name}
                   </h3>
                 </div>

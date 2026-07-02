@@ -12,11 +12,11 @@ export async function generateMetadata({
   const resolvedSearchParams = searchParams ? await searchParams : {}
   const reporterName = resolvedSearchParams.reporter
 
-  const baseTitle = 'News | Dawan Africa - Latest African News & Updates'
+  const baseTitle = 'News | ADN TV News - Latest African News & Updates'
   const baseDescription =
     'Stay informed with the latest news from across Africa. In-depth coverage of politics, business, technology, culture, and more from an African perspective.'
 
-  const title = reporterName ? `Articles by ${reporterName} | Dawan Africa` : baseTitle
+  const title = reporterName ? `Articles by ${reporterName} | ADN TV News` : baseTitle
   const description = reporterName
     ? `Browse all articles written by ${reporterName}. In-depth coverage of African news from an expert perspective.`
     : baseDescription

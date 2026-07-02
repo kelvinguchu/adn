@@ -62,7 +62,7 @@ export async function GET(): Promise<Response> {
       `<?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0">
   <channel>
-    <title>Dawan Africa - RSS Feed Error</title>
+    <title>ADN TV News - RSS Feed Error</title>
     <description>An error occurred while generating the RSS feed</description>
     <link>${siteConfig.url}</link>
   </channel>

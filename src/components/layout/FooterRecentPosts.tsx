@@ -39,7 +39,7 @@ export async function FooterRecentPosts() {
 
   return (
     <div className="hidden sm:block sm:col-span-2 lg:col-span-4">
-      <h4 className="text-base sm:text-lg font-bold mb-3 sm:mb-4 text-white relative pb-2 before:content-[''] before:absolute before:bottom-0 before:left-0 before:w-10 sm:before:w-12 before:h-0.5 before:bg-[#2aaac6]">
+      <h4 className="text-base sm:text-lg font-bold mb-3 sm:mb-4 text-white relative pb-2 before:content-[''] before:absolute before:bottom-0 before:left-0 before:w-10 sm:before:w-12 before:h-0.5 before:bg-[#fd5202]">
         Recent Posts
       </h4>
 
@@ -63,12 +63,12 @@ export async function FooterRecentPosts() {
               </div>
             ) : (
               <div className="bg-slate-800 w-full h-full flex items-center justify-center">
-                <span className="text-[#2aaac6] text-[10px] sm:text-xs">No image</span>
+                <span className="text-[#fd5202] text-[10px] sm:text-xs">No image</span>
               </div>
             )}
           </div>
           <div>
-            <h5 className="text-xs sm:text-sm font-medium text-white group-hover:text-[#2aaac6] transition-colors line-clamp-2">
+            <h5 className="text-xs sm:text-sm font-medium text-white group-hover:text-[#fd5202] transition-colors line-clamp-2">
               {post.name}
             </h5>
             <div className="flex items-center mt-1 text-[10px] sm:text-xs text-slate-400">

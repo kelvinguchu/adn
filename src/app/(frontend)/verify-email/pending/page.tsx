@@ -3,8 +3,8 @@ import type { Metadata } from 'next'
 import { PendingVerificationClient } from './PendingVerificationClient'
 
 export const metadata: Metadata = {
-  title: 'Verify Your Email | Dawan Africa',
-  description: 'Confirm your email address to activate your Dawan Africa account.',
+  title: 'Verify Your Email | ADN TV News',
+  description: 'Confirm your email address to activate your ADN TV News account.',
   robots: 'noindex, nofollow',
 }
 

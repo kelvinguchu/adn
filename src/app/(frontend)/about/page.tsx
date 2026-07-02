@@ -5,25 +5,24 @@ import { AboutContent } from '@/components/about/AboutContent'
 import { OurPlatforms } from '@/components/about/OurPlatforms'
 
 export const metadata: Metadata = {
-  title: 'About Us - Dawan Media Group',
+  title: 'About Us - ADN TV News',
   description:
-    'Learn about Dawan Media Group, a dynamic media company established in 2023, dedicated to covering the Horn of Africa region with comprehensive news, analysis, and cultural stories.',
+    'Learn about ADN TV News, a dynamic media company established in 2023, dedicated to covering the Horn of Africa region with comprehensive news, analysis, and cultural stories.',
   openGraph: {
-    title: 'About Us - Dawan Media Group',
+    title: 'About Us - ADN TV News',
     description:
-      'Uncovering the Continent — Through Its Own Lens. Learn about our mission, platforms, and commitment to connecting communities across languages and borders.',
+      "Africa's Stories, Told Boldly. Learn about our mission, platforms, and commitment to connecting communities across languages and borders.",
     type: 'website',
     locale: 'en_US',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'About Us - Dawan Media Group',
+    title: 'About Us - ADN TV News',
     description:
-      'Learn about Dawan Media Group and our mission to inform, engage, and connect communities across the Horn of Africa.',
+      'Learn about ADN TV News and our mission to inform, engage, and connect communities across the Horn of Africa.',
   },
   keywords: [
-    'Dawan Africa',
-    'Dawan Media Group',
+    'ADN TV News',
     'Horn of Africa news',
     'East Africa media',
     'African journalism',

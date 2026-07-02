@@ -68,7 +68,7 @@ export const FeaturedPostsClient: React.FC<FeaturedPostsClientProps> = ({
       <div className="mb-6 sm:mb-10">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-center gap-2">
-            <TrendingUp className="h-5 w-5 text-[#2aaac6]" strokeWidth={2.5} />
+            <TrendingUp className="h-5 w-5 text-[#fd5202]" strokeWidth={2.5} />
             <h2 className="font-sans text-xl sm:text-2xl font-bold text-gray-900">More Stories</h2>
           </div>
           <Tabs
@@ -80,13 +80,13 @@ export const FeaturedPostsClient: React.FC<FeaturedPostsClientProps> = ({
             <TabsList className="bg-gray-100/80 w-full rounded-full h-9">
               <TabsTrigger
                 value="trending"
-                className="flex-1 sm:flex-none text-xs sm:text-sm data-[state=active]:bg-white data-[state=active]:text-[#2aaac6] rounded-full h-7"
+                className="flex-1 sm:flex-none text-xs sm:text-sm data-[state=active]:bg-white data-[state=active]:text-[#fd5202] rounded-full h-7"
               >
                 Trending
               </TabsTrigger>
               <TabsTrigger
                 value="editors"
-                className="flex-1 sm:flex-none text-xs sm:text-sm data-[state=active]:bg-white data-[state=active]:text-[#2aaac6] rounded-full h-7"
+                className="flex-1 sm:flex-none text-xs sm:text-sm data-[state=active]:bg-white data-[state=active]:text-[#fd5202] rounded-full h-7"
               >
                 Editor&apos;s Picks
               </TabsTrigger>

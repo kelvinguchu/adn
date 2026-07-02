@@ -45,7 +45,7 @@ const Football: React.FC<FootballProps> = ({ selectedCompetition, onSelectCompet
                 className="w-full text-left px-4 py-2 rounded-md hover:bg-gray-100 flex items-center justify-between group"
               >
                 <span className="font-medium text-gray-800">{competition.name}</span>
-                <ChevronRight className="h-4 w-4 text-gray-400 group-hover:text-[#2aaac6] group-hover:translate-x-1 transition-transform" />
+                <ChevronRight className="h-4 w-4 text-gray-400 group-hover:text-[#fd5202] group-hover:translate-x-1 transition-transform" />
               </button>
             </li>
           ))}
@@ -77,7 +77,7 @@ const Football: React.FC<FootballProps> = ({ selectedCompetition, onSelectCompet
         {isLoading && (
           <div className="absolute inset-0 flex items-center justify-center bg-gray-50 bg-opacity-80 z-10">
             <div className="flex flex-col items-center">
-              <Loader2 className="h-8 w-8 text-[#2aaac6] animate-spin mb-2" />
+              <Loader2 className="h-8 w-8 text-[#fd5202] animate-spin mb-2" />
               <p className="text-gray-600">Loading standings...</p>
             </div>
           </div>
@@ -108,7 +108,7 @@ const Football: React.FC<FootballProps> = ({ selectedCompetition, onSelectCompet
                     }, 100)
                   }
                 }}
-                className="px-4 py-2 bg-[#2aaac6] text-white rounded-md hover:bg-[#239ab4] transition-colors"
+                className="px-4 py-2 bg-[#fd5202] text-white rounded-md hover:bg-[#c43d02] transition-colors"
               >
                 Try Again
               </button>

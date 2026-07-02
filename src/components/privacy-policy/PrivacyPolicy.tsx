@@ -32,7 +32,7 @@ const PrivacyPolicy: React.FC = () => {
               </p>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#2aaac6] pb-2">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#fd5202] pb-2">
               Interpretation and Definitions
             </h2>
 
@@ -51,13 +51,13 @@ const PrivacyPolicy: React.FC = () => {
             <ul className="space-y-4 mb-8">
               <li className="bg-gray-50 p-4 rounded-lg">
                 <p>
-                  <strong className="text-[#2aaac6]">Account</strong> means a unique account created
+                  <strong className="text-[#fd5202]">Account</strong> means a unique account created
                   for You to access our Service or parts of our Service.
                 </p>
               </li>
               <li className="bg-gray-50 p-4 rounded-lg">
                 <p>
-                  <strong className="text-[#2aaac6]">Affiliate</strong> means an entity that
+                  <strong className="text-[#fd5202]">Affiliate</strong> means an entity that
                   controls, is controlled by or is under common control with a party, where
                   &quot;control&quot; means ownership of 50% or more of the shares, equity interest
                   or other securities entitled to vote for election of directors or other managing
@@ -66,14 +66,14 @@ const PrivacyPolicy: React.FC = () => {
               </li>
               <li className="bg-gray-50 p-4 rounded-lg">
                 <p>
-                  <strong className="text-[#2aaac6]">Company</strong> (referred to as either
+                  <strong className="text-[#fd5202]">Company</strong> (referred to as either
                   &quot;the Company&quot;, &quot;We&quot;, &quot;Us&quot; or &quot;Our&quot; in this
-                  Agreement) refers to Dawan Media Group, Marinio Rd, Mogadishu, Somalia.
+                  Agreement) refers to ADN TV News, Mogadishu, Somalia.
                 </p>
               </li>
               <li className="bg-gray-50 p-4 rounded-lg">
                 <p>
-                  <strong className="text-[#2aaac6]">Cookies</strong> are small files that are
+                  <strong className="text-[#fd5202]">Cookies</strong> are small files that are
                   placed on Your computer, mobile device or any other device by a website,
                   containing the details of Your browsing history on that website among its many
                   uses.
@@ -81,29 +81,29 @@ const PrivacyPolicy: React.FC = () => {
               </li>
               <li className="bg-gray-50 p-4 rounded-lg">
                 <p>
-                  <strong className="text-[#2aaac6]">Country</strong> refers to: Somalia
+                  <strong className="text-[#fd5202]">Country</strong> refers to: Somalia
                 </p>
               </li>
               <li className="bg-gray-50 p-4 rounded-lg">
                 <p>
-                  <strong className="text-[#2aaac6]">Device</strong> means any device that can
+                  <strong className="text-[#fd5202]">Device</strong> means any device that can
                   access the Service such as a computer, a cellphone or a digital tablet.
                 </p>
               </li>
               <li className="bg-gray-50 p-4 rounded-lg">
                 <p>
-                  <strong className="text-[#2aaac6]">Personal Data</strong> is any information that
+                  <strong className="text-[#fd5202]">Personal Data</strong> is any information that
                   relates to an identified or identifiable individual.
                 </p>
               </li>
               <li className="bg-gray-50 p-4 rounded-lg">
                 <p>
-                  <strong className="text-[#2aaac6]">Service</strong> refers to the Website.
+                  <strong className="text-[#fd5202]">Service</strong> refers to the Website.
                 </p>
               </li>
               <li className="bg-gray-50 p-4 rounded-lg">
                 <p>
-                  <strong className="text-[#2aaac6]">Service Provider</strong> means any natural or
+                  <strong className="text-[#fd5202]">Service Provider</strong> means any natural or
                   legal person who processes the data on behalf of the Company. It refers to
                   third-party companies or individuals employed by the Company to facilitate the
                   Service, to provide the Service on behalf of the Company, to perform services
@@ -113,35 +113,35 @@ const PrivacyPolicy: React.FC = () => {
               </li>
               <li className="bg-gray-50 p-4 rounded-lg">
                 <p>
-                  <strong className="text-[#2aaac6]">Usage Data</strong> refers to data collected
+                  <strong className="text-[#fd5202]">Usage Data</strong> refers to data collected
                   automatically, either generated by the use of the Service or from the Service
                   infrastructure itself (for example, the duration of a page visit).
                 </p>
               </li>
               <li className="bg-gray-50 p-4 rounded-lg">
                 <p>
-                  <strong className="text-[#2aaac6]">Website</strong> refers to Dawan Africa,
+                  <strong className="text-[#fd5202]">Website</strong> refers to ADN TV News,
                   accessible from{' '}
                   <a
-                    href="https://www.dawan.africa"
-                    className="text-[#2aaac6] hover:underline"
+                    href="https://www.adntvnews.com"
+                    className="text-[#fd5202] hover:underline"
                     rel="external nofollow noopener"
                     target="_blank"
                   >
-                    https://www.dawan.africa
+                    https://www.adntvnews.com
                   </a>
                 </p>
               </li>
               <li className="bg-gray-50 p-4 rounded-lg">
                 <p>
-                  <strong className="text-[#2aaac6]">You</strong> means the individual accessing or
+                  <strong className="text-[#fd5202]">You</strong> means the individual accessing or
                   using the Service, or the company, or other legal entity on behalf of which such
                   individual is accessing or using the Service, as applicable.
                 </p>
               </li>
             </ul>
 
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#2aaac6] pb-2">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#fd5202] pb-2">
               Collecting and Using Your Personal Data
             </h2>
 
@@ -189,7 +189,7 @@ const PrivacyPolicy: React.FC = () => {
               scripts to collect and track information and to improve and analyze Our Service.
             </p>
 
-            <div className="bg-blue-50 border-l-4 border-[#2aaac6] p-6 mb-8">
+            <div className="bg-blue-50 border-l-4 border-[#fd5202] p-6 mb-8">
               <h5 className="font-semibold text-gray-800 mb-2">Important Note</h5>
               <p className="text-gray-600">
                 For more detailed information about cookies and your privacy rights, please contact
@@ -197,7 +197,7 @@ const PrivacyPolicy: React.FC = () => {
               </p>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#2aaac6] pb-2">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#fd5202] pb-2">
               Contact Us
             </h2>
             <p className="text-gray-600 leading-relaxed mb-4">
@@ -207,15 +207,15 @@ const PrivacyPolicy: React.FC = () => {
             <div className="bg-gray-50 p-6 rounded-lg">
               <ul className="space-y-3">
                 <li className="flex items-center">
-                  <span className="font-semibold text-[#2aaac6] mr-2">Email:</span>
-                  <a href="mailto:info@dawan.africa" className="text-gray-700 hover:text-[#2aaac6]">
-                    info@dawan.africa
+                  <span className="font-semibold text-[#fd5202] mr-2">Email:</span>
+                  <a href="mailto:info@adntvnews.com" className="text-gray-700 hover:text-[#fd5202]">
+                    info@adntvnews.com
                   </a>
                 </li>
                 <li className="flex items-center">
-                  <span className="font-semibold text-[#2aaac6] mr-2">Phone:</span>
-                  <a href="tel:+252628881171" className="text-gray-700 hover:text-[#2aaac6]">
-                    +252628881171
+                  <span className="font-semibold text-[#fd5202] mr-2">Phone:</span>
+                  <a href="tel:+252000000000" className="text-gray-700 hover:text-[#fd5202]">
+                    +252000000000
                   </a>
                 </li>
               </ul>

@@ -51,7 +51,7 @@ export const PodcastFiltersSheet: React.FC<PodcastFiltersSheetProps> = ({
           className="fixed bottom-4 left-4 z-50 bg-white rounded-lg shadow-2xl border border-gray-200 transition-all duration-300 w-16 h-16 flex items-center justify-center group hover:scale-105 cursor-pointer"
           aria-label="Filter Podcasts"
         >
-          <div className="w-12 h-12 flex items-center justify-center bg-[#2aaac6] group-hover:bg-[#2194ac] text-white rounded-lg transition-colors">
+          <div className="w-12 h-12 flex items-center justify-center bg-[#fd5202] group-hover:bg-[#c43d02] text-white rounded-lg transition-colors">
             <SlidersHorizontal className="w-6 h-6" />
           </div>
         </button>
@@ -68,7 +68,7 @@ export const PodcastFiltersSheet: React.FC<PodcastFiltersSheetProps> = ({
 
         <div className="flex flex-col h-full">
           {/* Simple Header */}
-          <div className="bg-[#2aaac6] p-4">
+          <div className="bg-[#fd5202] p-4">
             <div className="flex items-center gap-2">
               <Filter className="w-5 h-5 text-white" />
               <h2 className="text-lg font-semibold text-white">Filters</h2>

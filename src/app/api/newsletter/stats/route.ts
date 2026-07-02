@@ -55,7 +55,7 @@ export async function GET(request: NextRequest) {
       cleanedCount: cleanedCount,
       bouncedCount: bouncedCount,
       campaignsSent: totalCampaigns,
-      audienceName: 'Dawan Africa Newsletter',
+      audienceName: 'ADN TV News Newsletter',
       lastUpdated: new Date().toISOString(),
     }
 

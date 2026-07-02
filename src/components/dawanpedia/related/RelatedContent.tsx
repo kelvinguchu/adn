@@ -21,7 +21,7 @@ export function RelatedContent({ blogPosts, entries }: Readonly<RelatedContentPr
             {blogPosts.map((post) => (
               <li key={post.id} className="flex items-start gap-3 group">
                 <svg
-                  className="w-5 h-5 text-[#2aaac6] flex-shrink-0 mt-0.5"
+                  className="w-5 h-5 text-[#fd5202] flex-shrink-0 mt-0.5"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -35,7 +35,7 @@ export function RelatedContent({ blogPosts, entries }: Readonly<RelatedContentPr
                 </svg>
                 <Link
                   href={`/news/${post.slug}`}
-                  className="text-gray-700 hover:text-[#2aaac6] transition-colors group-hover:underline"
+                  className="text-gray-700 hover:text-[#fd5202] transition-colors group-hover:underline"
                 >
                   {post.name}
                 </Link>
@@ -52,7 +52,7 @@ export function RelatedContent({ blogPosts, entries }: Readonly<RelatedContentPr
             {entries.map((entry) => (
               <li key={entry.id} className="flex items-start gap-3 group">
                 <svg
-                  className="w-5 h-5 text-[#2aaac6] flex-shrink-0 mt-0.5"
+                  className="w-5 h-5 text-[#fd5202] flex-shrink-0 mt-0.5"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -66,7 +66,7 @@ export function RelatedContent({ blogPosts, entries }: Readonly<RelatedContentPr
                 </svg>
                 <Link
                   href={`/dp/${entry.slug}`}
-                  className="text-gray-700 hover:text-[#2aaac6] transition-colors group-hover:underline"
+                  className="text-gray-700 hover:text-[#fd5202] transition-colors group-hover:underline"
                 >
                   {entry.name}
                 </Link>

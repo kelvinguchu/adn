@@ -22,8 +22,8 @@ const TermsAndConditions: React.FC = () => {
             <div className="mb-8">
               <p className="text-gray-600 leading-relaxed">
                 These Terms and Conditions (&quot;Terms&quot;, &quot;Terms and Conditions&quot;)
-                govern your relationship with Dawan Africa website (the &quot;Service&quot;)
-                operated by Dawan Media Group (&quot;us&quot;, &quot;we&quot;, or &quot;our&quot;).
+                govern your relationship with ADN TV News website (the &quot;Service&quot;)
+                operated by ADN TV News (&quot;us&quot;, &quot;we&quot;, or &quot;our&quot;).
               </p>
               <p className="text-gray-600 leading-relaxed mt-4">
                 Please read these Terms and Conditions carefully before using our Service. Your
@@ -33,46 +33,46 @@ const TermsAndConditions: React.FC = () => {
               </p>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#2aaac6] pb-2">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#fd5202] pb-2">
               Definitions
             </h2>
 
             <ul className="space-y-4 mb-8">
               <li className="bg-gray-50 p-4 rounded-lg">
                 <p>
-                  <strong className="text-[#2aaac6]">Service</strong> refers to the Dawan Africa
-                  website operated by Dawan Media Group.
+                  <strong className="text-[#fd5202]">Service</strong> refers to the ADN TV News
+                  website operated by ADN TV News.
                 </p>
               </li>
               <li className="bg-gray-50 p-4 rounded-lg">
                 <p>
-                  <strong className="text-[#2aaac6]">Terms</strong> refer to these Terms and
-                  Conditions that form the entire agreement between you and Dawan Media Group
+                  <strong className="text-[#fd5202]">Terms</strong> refer to these Terms and
+                  Conditions that form the entire agreement between you and ADN TV News
                   regarding the use of the Service.
                 </p>
               </li>
               <li className="bg-gray-50 p-4 rounded-lg">
                 <p>
-                  <strong className="text-[#2aaac6]">User</strong> refers to the individual
+                  <strong className="text-[#fd5202]">User</strong> refers to the individual
                   accessing or using the Service.
                 </p>
               </li>
               <li className="bg-gray-50 p-4 rounded-lg">
                 <p>
-                  <strong className="text-[#2aaac6]">Account</strong> refers to a unique account
+                  <strong className="text-[#fd5202]">Account</strong> refers to a unique account
                   created for you to access our Service or parts of our Service.
                 </p>
               </li>
               <li className="bg-gray-50 p-4 rounded-lg">
                 <p>
-                  <strong className="text-[#2aaac6]">Content</strong> refers to content such as
+                  <strong className="text-[#fd5202]">Content</strong> refers to content such as
                   text, images, or other information that can be posted, uploaded, linked to or
                   otherwise made available, regardless of the form of that content.
                 </p>
               </li>
             </ul>
 
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#2aaac6] pb-2">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#fd5202] pb-2">
               User Accounts
             </h2>
 
@@ -112,7 +112,7 @@ const TermsAndConditions: React.FC = () => {
               </p>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#2aaac6] pb-2">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#fd5202] pb-2">
               Subscription Services
             </h2>
 
@@ -137,19 +137,19 @@ const TermsAndConditions: React.FC = () => {
             <div className="bg-gray-50 p-6 rounded-lg mb-6">
               <ul className="space-y-3">
                 <li>
-                  <strong className="text-[#2aaac6]">Recurring Payments:</strong> Subscription fees
+                  <strong className="text-[#fd5202]">Recurring Payments:</strong> Subscription fees
                   are charged on a recurring basis according to your selected billing cycle.
                 </li>
                 <li>
-                  <strong className="text-[#2aaac6]">Price Changes:</strong> We reserve the right to
+                  <strong className="text-[#fd5202]">Price Changes:</strong> We reserve the right to
                   modify subscription prices with 30 days advance notice.
                 </li>
                 <li>
-                  <strong className="text-[#2aaac6]">Failed Payments:</strong> If payment fails, we
+                  <strong className="text-[#fd5202]">Failed Payments:</strong> If payment fails, we
                   may suspend access until payment is resolved.
                 </li>
                 <li>
-                  <strong className="text-[#2aaac6]">Refunds:</strong> Refunds are provided
+                  <strong className="text-[#fd5202]">Refunds:</strong> Refunds are provided
                   according to our refund policy, available upon request.
                 </li>
               </ul>
@@ -165,7 +165,7 @@ const TermsAndConditions: React.FC = () => {
               required by law.
             </p>
 
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#2aaac6] pb-2">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#fd5202] pb-2">
               Acceptable Use Policy
             </h2>
 
@@ -183,18 +183,18 @@ const TermsAndConditions: React.FC = () => {
               <li>Collecting or harvesting personal information of other users</li>
             </ul>
 
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#2aaac6] pb-2">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#fd5202] pb-2">
               Intellectual Property Rights
             </h2>
 
             <p className="text-gray-600 leading-relaxed mb-4">
               The Service and its original content, features, and functionality are and will remain
-              the exclusive property of Dawan Media Group and its licensors. The Service is
+              the exclusive property of ADN TV News and its licensors. The Service is
               protected by copyright, trademark, and other laws. Our trademarks and trade dress may
               not be used without our prior written consent.
             </p>
 
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#2aaac6] pb-2">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#fd5202] pb-2">
               Privacy Policy
             </h2>
 
@@ -204,22 +204,22 @@ const TermsAndConditions: React.FC = () => {
               of your personal information.
             </p>
 
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#2aaac6] pb-2">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#fd5202] pb-2">
               Limitation of Liability
             </h2>
 
             <p className="text-gray-600 leading-relaxed mb-6">
-              In no event shall Dawan Media Group, its directors, employees, partners, agents,
+              In no event shall ADN TV News, its directors, employees, partners, agents,
               suppliers, or affiliates be liable for any indirect, incidental, special,
               consequential, or punitive damages, including loss of profits, data, use, goodwill, or
               other intangible losses, resulting from your use of the Service.
             </p>
 
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#2aaac6] pb-2">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#fd5202] pb-2">
               Changes to Terms
             </h2>
 
-            <div className="bg-blue-50 border-l-4 border-[#2aaac6] p-6 mb-8">
+            <div className="bg-blue-50 border-l-4 border-[#fd5202] p-6 mb-8">
               <p className="text-gray-600">
                 We reserve the right to modify or replace these Terms at any time. If a revision is
                 material, we will try to provide at least 30 days notice prior to any new terms
@@ -228,7 +228,7 @@ const TermsAndConditions: React.FC = () => {
               </p>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#2aaac6] pb-2">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#fd5202] pb-2">
               Contact Information
             </h2>
             <p className="text-gray-600 leading-relaxed mb-4">
@@ -238,23 +238,23 @@ const TermsAndConditions: React.FC = () => {
             <div className="bg-gray-50 p-6 rounded-lg">
               <ul className="space-y-3">
                 <li className="flex items-center">
-                  <span className="font-semibold text-[#2aaac6] mr-2">Email:</span>
-                  <a href="mailto:info@dawan.africa" className="text-gray-700 hover:text-[#2aaac6]">
-                    info@dawan.africa
+                  <span className="font-semibold text-[#fd5202] mr-2">Email:</span>
+                  <a href="mailto:info@adntvnews.com" className="text-gray-700 hover:text-[#fd5202]">
+                    info@adntvnews.com
                   </a>
                 </li>
                 <li className="flex items-center">
-                  <span className="font-semibold text-[#2aaac6] mr-2">Phone:</span>
-                  <a href="tel:+252628881171" className="text-gray-700 hover:text-[#2aaac6]">
-                    +252628881171
+                  <span className="font-semibold text-[#fd5202] mr-2">Phone:</span>
+                  <a href="tel:+252000000000" className="text-gray-700 hover:text-[#fd5202]">
+                    +252000000000
                   </a>
                 </li>
                 <li className="flex items-start">
-                  <span className="font-semibold text-[#2aaac6] mr-2">Address:</span>
+                  <span className="font-semibold text-[#fd5202] mr-2">Address:</span>
                   <span className="text-gray-700">
-                    Dawan Media Group
+                    ADN TV News
                     <br />
-                    Marinio Rd, Mogadishu, Somalia
+                    Mogadishu, Somalia
                   </span>
                 </li>
               </ul>

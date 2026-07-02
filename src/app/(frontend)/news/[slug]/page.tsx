@@ -147,7 +147,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!post) {
     return {
       ...sharedMetadata,
-      title: 'Article Not Found | Dawan Africa',
+      title: 'Article Not Found | ADN TV News',
     }
   }
 
@@ -157,16 +157,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     ...sharedMetadata,
-    title: `${post.name} | Dawan Africa`,
+    title: `${post.name} | ADN TV News`,
     description:
       excerpt ||
-      'Read this insightful article on Dawan Africa, your trusted source for African news and perspectives.',
+      'Read this insightful article on ADN TV News, your trusted source for African news and perspectives.',
     openGraph: {
       ...sharedMetadata.openGraph,
       title: post.name,
       description:
         excerpt ||
-        'Read this insightful article on Dawan Africa, your trusted source for African news and perspectives.',
+        'Read this insightful article on ADN TV News, your trusted source for African news and perspectives.',
       url: new URL(`/news/${slug}`, siteConfig.url).toString(),
       type: 'article',
       publishedTime: resolveArticlePublicationDate(post),
@@ -186,7 +186,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: post.name,
       description:
         excerpt ||
-        'Read this insightful article on Dawan Africa, your trusted source for African news and perspectives.',
+        'Read this insightful article on ADN TV News, your trusted source for African news and perspectives.',
       images: [ogImageUrl],
     },
     alternates: {

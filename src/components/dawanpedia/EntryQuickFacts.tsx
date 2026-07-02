@@ -15,8 +15,8 @@ export function EntryQuickFacts({ entry }: Readonly<EntryQuickFactsProps>) {
   return (
     <section className="rounded-2xl border border-gray-200/80 bg-gradient-to-br from-white to-gray-50/50 p-6 shadow-sm">
       <header className="mb-5 flex items-center gap-3 border-b border-gray-200/80 pb-4">
-        <div className="rounded-lg bg-[#2aaac6]/10 p-2">
-          <Info className="h-5 w-5 text-[#2aaac6]" />
+        <div className="rounded-lg bg-[#fd5202]/10 p-2">
+          <Info className="h-5 w-5 text-[#fd5202]" />
         </div>
         <div>
           <h2 className="text-lg font-semibold tracking-tight text-gray-900">Quick Facts</h2>
@@ -41,7 +41,7 @@ export function EntryQuickFacts({ entry }: Readonly<EntryQuickFactsProps>) {
               className="border-b border-gray-200/60 pb-4 last:border-0 last:pb-0"
             >
               <dt className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gray-500">
-                <span className="h-1 w-1 rounded-full bg-[#2aaac6]" />
+                <span className="h-1 w-1 rounded-full bg-[#fd5202]" />
                 {fact.label}
               </dt>
               <dd className={cn('text-sm leading-relaxed text-gray-900')}>{factText}</dd>

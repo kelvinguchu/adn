@@ -15,18 +15,18 @@ const SocialIcons: React.FC<SocialIconsProps> = ({
   return (
     <div className={className}>
       <a
-        href="https://youtube.com/@dawanafrica?si=MeDNmWJDGkFWiF45"
+        href="https://youtube.com/@adntvnews?si=MeDNmWJDGkFWiF45"
         target="_blank"
         rel="noopener noreferrer"
-        className="text-gray-500 hover:text-[#2aaac6] transition-colors"
+        className="text-gray-500 hover:text-[#fd5202] transition-colors"
       >
         <BiLogoYoutube size={iconSize} />
       </a>
       <a
-        href="https://x.com/dawanafrica?s=11&t=cGgYbc_v8C1zcdmiZHSiRg"
+        href="https://x.com/adntvnews"
         target="_blank"
         rel="noopener noreferrer"
-        className="text-gray-500 hover:text-[#2aaac6] transition-colors"
+        className="text-gray-500 hover:text-[#fd5202] transition-colors"
       >
         <BiLogoTwitter size={iconSize} />
       </a>
@@ -34,15 +34,15 @@ const SocialIcons: React.FC<SocialIconsProps> = ({
         href="https://www.facebook.com/share/1DLeMnVa2e/?mibextid=wwXIfr"
         target="_blank"
         rel="noopener noreferrer"
-        className="text-gray-500 hover:text-[#2aaac6] transition-colors"
+        className="text-gray-500 hover:text-[#fd5202] transition-colors"
       >
         <BiLogoFacebook size={iconSize} />
       </a>
       <a
-        href="https://www.tiktok.com/@dawanafrica?_t=ZS-8wXUI4l8QKX&_r=1"
+        href="https://www.tiktok.com/@adntvnews?_t=ZS-8wXUI4l8QKX&_r=1"
         target="_blank"
         rel="noopener noreferrer"
-        className="text-gray-500 hover:text-[#2aaac6] transition-colors"
+        className="text-gray-500 hover:text-[#fd5202] transition-colors"
       >
         <BiLogoTiktok size={iconSize} />
       </a>

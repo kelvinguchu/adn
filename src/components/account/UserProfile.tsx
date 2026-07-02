@@ -72,7 +72,7 @@ export const UserProfile: React.FC<UserProfileProps> = ({ user, onUpdate }) => {
                 onChange={handleNameChange}
                 placeholder="Enter your full name"
                 disabled={isSavingName}
-                className="bg-white border-slate-200 focus:border-[#2aaac6] focus:ring-[#2aaac6]/10 text-sm"
+                className="bg-white border-slate-200 focus:border-[#fd5202] focus:ring-[#fd5202]/10 text-sm"
               />
             </div>
 
@@ -93,7 +93,7 @@ export const UserProfile: React.FC<UserProfileProps> = ({ user, onUpdate }) => {
               <Button
                 type="submit"
                 disabled={isSavingName || name === (user.name ?? '')}
-                className="bg-[#2aaac6] hover:bg-[#238da1] shadow-sm transition-colors w-full sm:w-auto text-sm"
+                className="bg-[#fd5202] hover:bg-[#d64402] shadow-sm transition-colors w-full sm:w-auto text-sm"
               >
                 {isSavingName ? 'Saving...' : 'Save Changes'}
               </Button>
@@ -138,7 +138,7 @@ export const UserProfile: React.FC<UserProfileProps> = ({ user, onUpdate }) => {
                 {!user.isEmailVerified && (
                   <Button
                     variant="link"
-                    className="p-0 h-auto text-xs text-[#2aaac6] hover:text-[#238da1] mt-1"
+                    className="p-0 h-auto text-xs text-[#fd5202] hover:text-[#d64402] mt-1"
                     onClick={handleResendVerification}
                   >
                     Resend verification email

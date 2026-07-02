@@ -110,7 +110,7 @@ export function createCategoryPage({ countryConfig }: CategoryPageFactoryOptions
             url: ogImageUrl,
             width: 1200,
             height: 630,
-            alt: `${category.name} - Dawan Africa`,
+            alt: `${category.name} - ADN TV News`,
           },
         ],
       },
