@@ -3,12 +3,12 @@ import { getPayload } from 'payload'
 
 import config from '@/payload.config'
 import { siteConfig } from '@/app/shared-metadata'
-import type { DawanpediaEntry, Media } from '@/payload-types'
+import type { AdnpediaEntry, Media } from '@/payload-types'
 import { isBuildSkippingDb } from '@/lib/build-flags'
 
 export const revalidate = 1800
 
-const COLLECTION_SLUG = 'dawanpediaEntries' as const
+const COLLECTION_SLUG = 'adnpediaEntries' as const
 
 const escapeXml = (unsafe: string): string =>
   unsafe
@@ -27,7 +27,7 @@ const toAbsoluteUrl = (value: string): string => {
   }
 }
 
-type EntryWithImage = DawanpediaEntry & {
+type EntryWithImage = AdnpediaEntry & {
   primaryImage?: Media | string | null
 }
 
@@ -65,7 +65,7 @@ export async function GET() {
 
     const urlEntries = docs
       .map((entry) => {
-        const profileUrl = toAbsoluteUrl(`/dp/${entry.slug}`)
+        const profileUrl = toAbsoluteUrl(`/ap/${entry.slug}`)
         const displayName = escapeXml(entry.name ?? 'Profile')
 
         const lastModified = entry.updatedAt || entry.publishedDate || entry.createdAt

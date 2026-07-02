@@ -1,7 +1,7 @@
-import type { DawanpediaEntry } from '@/payload-types'
+import type { AdnpediaEntry } from '@/payload-types'
 
 export type LexicalContent = NonNullable<
-  NonNullable<DawanpediaEntry['sections']>[number]['content']
+  NonNullable<AdnpediaEntry['sections']>[number]['content']
 >
 
 export interface ParagraphNode {

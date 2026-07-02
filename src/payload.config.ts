@@ -22,7 +22,7 @@ import { PodcastPlaylists } from './collections/PodcastPlaylists.ts'
 import { PushSubscriptions } from './collections/PushSubscriptions.ts'
 import { MobilePushSubscriptions } from './collections/MobilePushSubscriptions.ts'
 import { NotificationLogs } from './collections/NotificationLogs.ts'
-import { DawanpediaEntries } from './collections/DawanpediaEntries.ts'
+import { AdnpediaEntries } from './collections/AdnpediaEntries.ts'
 import { HeadlineVideos } from './collections/HeadlineVideos.ts'
 import { sendDailyDigestTask } from './jobs/sendDailyDigest.ts'
 
@@ -109,7 +109,7 @@ export default buildConfig({
     HeadlineVideos,
     PodcastAssets,
     PodcastBanners,
-    DawanpediaEntries,
+    AdnpediaEntries,
     BlogPost,
     BlogCategories,
     Podcasts,

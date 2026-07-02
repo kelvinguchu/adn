@@ -72,7 +72,7 @@ export interface Config {
     headlineVideos: HeadlineVideo;
     podcastAssets: PodcastAsset;
     podcastBanners: PodcastBanner;
-    dawanpediaEntries: DawanpediaEntry;
+    adnpediaEntries: AdnpediaEntry;
     blogPosts: BlogPost;
     blogCategories: BlogCategory;
     podcasts: Podcast;
@@ -100,7 +100,7 @@ export interface Config {
     headlineVideos: HeadlineVideosSelect<false> | HeadlineVideosSelect<true>;
     podcastAssets: PodcastAssetsSelect<false> | PodcastAssetsSelect<true>;
     podcastBanners: PodcastBannersSelect<false> | PodcastBannersSelect<true>;
-    dawanpediaEntries: DawanpediaEntriesSelect<false> | DawanpediaEntriesSelect<true>;
+    adnpediaEntries: AdnpediaEntriesSelect<false> | AdnpediaEntriesSelect<true>;
     blogPosts: BlogPostsSelect<false> | BlogPostsSelect<true>;
     blogCategories: BlogCategoriesSelect<false> | BlogCategoriesSelect<true>;
     podcasts: PodcastsSelect<false> | PodcastsSelect<true>;
@@ -657,12 +657,12 @@ export interface PodcastBanner {
   focalY?: number | null;
 }
 /**
- * Structured people and business profiles for the Dawanpedia knowledge hub.
+ * Structured people and business profiles for the ADNpedia knowledge hub.
  *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "dawanpediaEntries".
+ * via the `definition` "adnpediaEntries".
  */
-export interface DawanpediaEntry {
+export interface AdnpediaEntry {
   id: string;
   name: string;
   /**
@@ -737,9 +737,9 @@ export interface DawanpediaEntry {
         citationText?: string | null;
         type?: ('article' | 'official-document' | 'press-release' | 'interview' | 'report' | 'other') | null;
         /**
-         * Link to another Dawanpedia entry if this source refers to an internal profile.
+         * Link to another ADNpedia entry if this source refers to an internal profile.
          */
-        relatedEntry?: (string | null) | DawanpediaEntry;
+        relatedEntry?: (string | null) | AdnpediaEntry;
         verification?: {
           status?: ('unchecked' | 'valid' | 'broken') | null;
           checkedAt?: string | null;
@@ -759,9 +759,9 @@ export interface DawanpediaEntry {
   relatedContent?: {
     blogPosts?: (string | BlogPost)[] | null;
     /**
-     * Optional cross-links to other relevant Dawanpedia entries.
+     * Optional cross-links to other relevant ADNpedia entries.
      */
-    relatedEntries?: (string | DawanpediaEntry)[] | null;
+    relatedEntries?: (string | AdnpediaEntry)[] | null;
   };
   /**
    * Internal notes for editors and reviewers.
@@ -783,7 +783,7 @@ export interface DawanpediaEntry {
     maintainer?: (string | null) | User;
     lastReviewedBy?: (string | null) | User;
     lastReviewedAt?: string | null;
-    potentialDuplicateOf?: (string | null) | DawanpediaEntry;
+    potentialDuplicateOf?: (string | null) | AdnpediaEntry;
     /**
      * Optional 0-1 confidence score for duplicate detection.
      */
@@ -1133,8 +1133,8 @@ export interface PayloadLockedDocument {
         value: string | PodcastBanner;
       } | null)
     | ({
-        relationTo: 'dawanpediaEntries';
-        value: string | DawanpediaEntry;
+        relationTo: 'adnpediaEntries';
+        value: string | AdnpediaEntry;
       } | null)
     | ({
         relationTo: 'blogPosts';
@@ -1380,9 +1380,9 @@ export interface PodcastBannersSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "dawanpediaEntries_select".
+ * via the `definition` "adnpediaEntries_select".
  */
-export interface DawanpediaEntriesSelect<T extends boolean = true> {
+export interface AdnpediaEntriesSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
   status?: T;
