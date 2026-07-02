@@ -1,0 +1,11 @@
+{
+  // Inherit all the settings from your main tsconfig
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    // Override the settings that are causing the conflict
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    // Tell ts-node to treat files as modules
+    "moduleDetection": "force"
+  }
+}

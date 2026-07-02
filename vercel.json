@@ -1,0 +1,53 @@
+{
+  "buildCommand": "pnpm run check:deps && pnpm run lint && pnpm run typecheck && pnpm build",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "header", "key": "x-vercel-ip-country", "value": "SO" }],
+      "destination": "/so",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "header", "key": "x-vercel-ip-country", "value": "KE" }],
+      "destination": "/ke",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "header", "key": "x-vercel-ip-country", "value": "DJ" }],
+      "destination": "/dj",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "header", "key": "x-vercel-ip-country", "value": "ET" }],
+      "destination": "/et",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "header", "key": "x-vercel-ip-country", "value": "ER" }],
+      "destination": "/er",
+      "permanent": false
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/newsletter/daily-digest",
+      "schedule": "0 15 * * *"
+    }
+  ],
+  "functions": {
+    "src/app/api/newsletter/daily-digest/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/generate-audio/[id]/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/**/route.ts": {
+      "maxDuration": 10
+    }
+  }
+}
