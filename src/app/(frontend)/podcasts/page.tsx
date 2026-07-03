@@ -113,9 +113,14 @@ export default async function PodcastsPage({ searchParams }: Readonly<PodcastsPa
     try {
       const playlists = await getPlaylists()
       return (
-        <main className="bg-gray-50 min-h-screen">
-          <div className="container mx-auto px-4 py-8">
-            <h1 className="text-3xl font-bold text-[#fd5202] mb-8">Podcast Playlists</h1>
+        <main className="bg-[#f4f4f7] min-h-screen">
+          <div className="container mx-auto px-4 py-8 sm:py-10">
+            <div className="mb-6 flex items-center gap-3 sm:mb-8">
+              <span className="h-8 w-1.5 bg-[#fd5202]" />
+              <h1 className="font-display text-2xl font-extrabold uppercase tracking-tight text-[#1a166b] sm:text-3xl md:text-4xl">
+                Podcast Playlists
+              </h1>
+            </div>
             <PlaylistGrid playlists={playlists} />
           </div>
         </main>
@@ -149,7 +154,7 @@ export default async function PodcastsPage({ searchParams }: Readonly<PodcastsPa
     ])
 
     return (
-      <main className="bg-gray-50 min-h-screen">
+      <main className="bg-[#f4f4f7] min-h-screen">
         <Suspense fallback={<PodcastsPageSkeleton />}>
           <PodcastList
             podcasts={podcastsData.docs}
@@ -176,7 +181,7 @@ export default async function PodcastsPage({ searchParams }: Readonly<PodcastsPa
     console.error('Error loading podcasts:', error)
 
     return (
-      <main className="bg-gray-50 min-h-screen">
+      <main className="bg-[#f4f4f7] min-h-screen">
         <ErrorFallback
           title="Podcasts Unavailable"
           message="We're having trouble loading the podcast content. Please try again later."

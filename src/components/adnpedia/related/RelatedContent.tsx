@@ -16,7 +16,12 @@ export function RelatedContent({ blogPosts, entries }: Readonly<RelatedContentPr
     <div className="space-y-8">
       {blogPosts && blogPosts.length > 0 && (
         <div>
-          <h2 className="text-xl font-bold text-gray-900 mb-4">Related Articles</h2>
+          <header className="mb-4 flex items-center gap-3">
+            <span className="h-6 w-1.5 bg-[#fd5202]" />
+            <h2 className="font-display text-lg font-bold uppercase tracking-wide text-[#1a166b]">
+              Related Articles
+            </h2>
+          </header>
           <ul className="space-y-3">
             {blogPosts.map((post) => (
               <li key={post.id} className="flex items-start gap-3 group">
@@ -35,7 +40,7 @@ export function RelatedContent({ blogPosts, entries }: Readonly<RelatedContentPr
                 </svg>
                 <Link
                   href={`/news/${post.slug}`}
-                  className="text-gray-700 hover:text-[#fd5202] transition-colors group-hover:underline"
+                  className="font-medium text-[#1a166b] transition-colors hover:text-[#fd5202] group-hover:underline"
                 >
                   {post.name}
                 </Link>
@@ -47,7 +52,12 @@ export function RelatedContent({ blogPosts, entries }: Readonly<RelatedContentPr
 
       {entries && entries.length > 0 && (
         <div>
-          <h2 className="text-xl font-bold text-gray-900 mb-4">Related Entries</h2>
+          <header className="mb-4 flex items-center gap-3">
+            <span className="h-6 w-1.5 bg-[#fd5202]" />
+            <h2 className="font-display text-lg font-bold uppercase tracking-wide text-[#1a166b]">
+              Related Entries
+            </h2>
+          </header>
           <ul className="space-y-3">
             {entries.map((entry) => (
               <li key={entry.id} className="flex items-start gap-3 group">
@@ -66,7 +76,7 @@ export function RelatedContent({ blogPosts, entries }: Readonly<RelatedContentPr
                 </svg>
                 <Link
                   href={`/ap/${entry.slug}`}
-                  className="text-gray-700 hover:text-[#fd5202] transition-colors group-hover:underline"
+                  className="font-medium text-[#1a166b] transition-colors hover:text-[#fd5202] group-hover:underline"
                 >
                   {entry.name}
                 </Link>

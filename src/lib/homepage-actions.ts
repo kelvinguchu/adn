@@ -275,5 +275,9 @@ const getHomePageDataCached = unstable_cache(fetchHomePageData, ['homepage-data'
 })
 
 export async function getHomePageData(): Promise<HomePageData> {
+  if (process.env.NODE_ENV === 'development') {
+    return fetchHomePageData()
+  }
+
   return getHomePageDataCached()
 }

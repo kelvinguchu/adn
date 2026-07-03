@@ -41,9 +41,9 @@ function usePreloadAdImages(assets: readonly RotatingAdStackAsset[]) {
 }
 
 function useRotatingAdIndex(total: number, rotationIntervalMs: number) {
-  const [activeIndex, setActiveIndex] = React.useState(() =>
-    total > 0 ? Math.floor(Math.random() * total) : 0,
-  )
+  // Deterministic first render (index 0) so SSR and hydration match;
+  // the random starting ad is picked after mount in the effect below.
+  const [activeIndex, setActiveIndex] = React.useState(0)
 
   React.useEffect(() => {
     if (total <= 0) {

@@ -12,10 +12,9 @@ export interface CountryTabItem {
 
 interface CountryTabsProps {
   countries: CountryTabItem[]
-  isMobile?: boolean
 }
 
-const CountryTabs: React.FC<CountryTabsProps> = ({ countries, isMobile = false }) => {
+const CountryTabs: React.FC<CountryTabsProps> = ({ countries }) => {
   const router = useRouter()
   const pathname = usePathname()
   const [loadingCountry, setLoadingCountry] = useState<string | null>(null)
@@ -60,21 +59,16 @@ const CountryTabs: React.FC<CountryTabsProps> = ({ countries, isMobile = false }
     return loadingCountry === slug
   }
 
-  const renderCountryButton = (country: CountryTabItem, compact = false) => {
+  const renderCountryButton = (country: CountryTabItem) => {
     const { label, slug } = country
     const isActive = isCountryActive(slug)
     const isLoading = isCountryLoading(slug)
-    const paddingClasses = compact ? 'px-3 py-1 text-xs' : 'px-4 py-1 text-sm'
-    const spacingClasses = compact ? 'gap-1.5' : 'gap-2'
-    const labelClasses = compact ? 'text-[11px]' : 'text-[13px]'
 
-    const widthClasses = compact ? 'min-w-0' : ''
-
-    const baseClasses = `relative flex items-center justify-center ${spacingClasses} whitespace-nowrap rounded-none ${paddingClasses} font-semibold uppercase tracking-wide transition-colors duration-200 border-b-2`
-    const activeClasses = 'text-[#fd5202] border-[#fd5202]'
-    const loadingClasses = 'cursor-wait text-slate-400 border-transparent'
-    const defaultClasses =
-      'text-slate-500 border-transparent hover:text-slate-900 hover:border-slate-200'
+    const baseClasses =
+      'relative flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] transition-colors duration-200'
+    const activeClasses = 'bg-[#fd5202] text-white'
+    const loadingClasses = 'cursor-wait bg-white/10 text-white/40'
+    const defaultClasses = 'text-white/60 hover:bg-white/10 hover:text-white'
     const cursorClass = isLoading ? 'cursor-wait' : 'cursor-pointer'
 
     const stateClass = (() => {
@@ -94,40 +88,23 @@ const CountryTabs: React.FC<CountryTabsProps> = ({ countries, isMobile = false }
         key={slug}
         type="button"
         onClick={() => handleCountryClick(slug)}
-        className={`${baseClasses} ${stateClass} ${widthClasses} ${cursorClass}`.trim()}
+        className={`${baseClasses} ${stateClass} ${cursorClass}`.trim()}
         disabled={isLoading}
         aria-pressed={isActive}
       >
-        <span className={`flex items-center ${spacingClasses}`}>
-          {isLoading && <BiLoaderAlt className="h-3 w-3 animate-spin" />}
-          <span className={labelClasses}>{label}</span>
-        </span>
+        {isLoading && <BiLoaderAlt className="h-3 w-3 animate-spin" />}
+        <span>{label}</span>
       </button>
     )
   }
 
-  if (isMobile) {
-    return (
-      <div className="w-full border-t border-gray-100 bg-white px-3 py-2 sm:px-4 lg:hidden">
-        <div className="mx-auto flex min-h-[36px] w-full max-w-6xl items-center justify-center">
-          <div className="w-full overflow-x-auto">
-            <div className="flex min-w-full items-center justify-center gap-3 md:gap-4">
-              {countries.map((country) => renderCountryButton(country, true))}
-            </div>
-          </div>
-        </div>
-      </div>
-    )
-  }
-
   return (
-    <div className="hidden w-full border-t border-gray-100 bg-white px-4 py-2 lg:block">
-      <div className="mx-auto w-full max-w-6xl">
-        <div className="overflow-x-auto">
-          <div className="flex min-w-max items-center justify-center gap-3">
-            {countries.map((country) => renderCountryButton(country))}
-          </div>
-        </div>
+    <div className="flex items-center gap-2 font-display">
+      <span className="hidden shrink-0 items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-[#fd5202] xl:flex">
+        Editions
+      </span>
+      <div className="no-scrollbar flex items-center gap-1 overflow-x-auto">
+        {countries.map((country) => renderCountryButton(country))}
       </div>
     </div>
   )

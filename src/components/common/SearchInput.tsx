@@ -15,6 +15,7 @@ interface SearchInputProps {
   redirectPath?: string
   autoFocus?: boolean
   isHeaderSearch?: boolean
+  hideButton?: boolean
 }
 
 export const SearchInput: React.FC<SearchInputProps> = ({
@@ -25,6 +26,7 @@ export const SearchInput: React.FC<SearchInputProps> = ({
   redirectPath = '/news',
   autoFocus = false,
   isHeaderSearch = false,
+  hideButton = false,
 }) => {
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -126,20 +128,23 @@ export const SearchInput: React.FC<SearchInputProps> = ({
           <button
             type="button"
             onClick={handleClearSearch}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+            aria-label="Clear search"
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#fd5202]"
           >
             <X className="h-4 w-4" />
           </button>
         )}
       </div>
-      <Button
-        type="submit"
-        size={isHeaderSearch ? 'sm' : 'default'}
-        className={`${buttonClassName} ${isHeaderSearch ? 'rounded-full bg-[#fd5202] hover:bg-[#d64402]' : 'bg-[#fd5202] hover:bg-[#d64402]'}`}
-      >
-        <Search className={`${isHeaderSearch ? 'h-4 w-4' : 'h-5 w-5'}`} />
-        <span className="sr-only">Search</span>
-      </Button>
+      {!hideButton && (
+        <Button
+          type="submit"
+          size={isHeaderSearch ? 'sm' : 'default'}
+          className={`${buttonClassName} ${isHeaderSearch ? 'rounded-full bg-[#fd5202] hover:bg-[#c43d02]' : 'bg-[#fd5202] hover:bg-[#c43d02]'}`}
+        >
+          <Search className={`${isHeaderSearch ? 'h-4 w-4' : 'h-5 w-5'}`} />
+          <span className="sr-only">Search</span>
+        </Button>
+      )}
     </form>
   )
 }

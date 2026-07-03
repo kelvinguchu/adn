@@ -31,7 +31,7 @@ export const RefreshWidget: React.FC = () => {
         size="sm"
         onClick={handleRefresh}
         disabled={isRefreshing}
-        className="h-8 text-xs"
+        className="h-9 rounded-[3px] border-gray-200 bg-white font-display text-xs font-bold uppercase tracking-wide text-[#1a166b] shadow-lg hover:border-[#fd5202] hover:text-[#fd5202]"
       >
         {isRefreshing ? (
           <>

@@ -527,6 +527,11 @@ export async function getCountryHomePageData({
   countryName,
 }: CountryHomePageConfig): Promise<CountryHomePageData> {
   const serializedKeywords = JSON.stringify(keywords)
+
+  if (process.env.NODE_ENV === 'development') {
+    return fetchHomepageData(countryName, serializedKeywords)
+  }
+
   return getCountryHomePageDataCached(countryName, serializedKeywords)
 }
 

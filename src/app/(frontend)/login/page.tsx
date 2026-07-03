@@ -22,8 +22,8 @@ function LoginClientBoundary() {
 
   if (authLoading || (!authLoading && user)) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-slate-50">
-        <div className="animate-pulse text-slate-500 text-sm">Loading...</div>
+      <div className="flex items-center justify-center min-h-screen bg-[#f4f4f7]">
+        <div className="animate-pulse text-gray-500 text-sm">Loading...</div>
       </div>
     )
   }
@@ -31,9 +31,11 @@ function LoginClientBoundary() {
   return (
     <>
       {registered && (
-        <div className="bg-blue-50 border border-blue-100 text-blue-700 p-4 mb-6 max-w-md mx-auto rounded-md shadow-sm flex items-center">
-          <CheckCircle2 className="h-5 w-5 mr-2 flex-shrink-0 text-[#fd5202]" />
-          <p className="text-sm">Registration successful! Verify your email before signing in.</p>
+        <div className="mx-auto mb-6 flex max-w-md items-center rounded-[3px] border-l-[3px] border-[#fd5202] bg-white p-4 shadow-[0_2px_10px_rgba(26,22,107,0.07)]">
+          <CheckCircle2 className="mr-2 h-5 w-5 flex-shrink-0 text-[#fd5202]" />
+          <p className="text-sm text-[#1a166b]">
+            Registration successful! Verify your email before signing in.
+          </p>
         </div>
       )}
       <LoginForm />
@@ -43,11 +45,11 @@ function LoginClientBoundary() {
 
 export default function LoginPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-slate-50 pb-12 pt-16 sm:pt-24">
+    <div className="flex flex-col min-h-screen bg-[#f4f4f7] pb-12 pt-16 sm:pt-24">
       <Suspense
         fallback={
           <div className="flex items-center justify-center flex-grow">
-            <div className="animate-pulse text-slate-500 text-sm">Loading page content...</div>
+            <div className="animate-pulse text-gray-500 text-sm">Loading page content...</div>
           </div>
         }
       >

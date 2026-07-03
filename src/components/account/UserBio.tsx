@@ -17,7 +17,7 @@ const getInitials = (name?: string | null, email?: string | null): string => {
   if (name) {
     const parts = name.split(' ')
     if (parts.length > 1) {
-      return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase()
+      return `${parts[0][0]}${parts.at(-1)?.[0] ?? ''}`.toUpperCase()
     }
     return name.substring(0, 2).toUpperCase()
   }
@@ -34,7 +34,7 @@ export const UserBio: React.FC<UserBioProps> = ({ user, onUpdate }) => {
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
-    if (event.target.files && event.target.files[0]) {
+    if (event.target.files?.[0]) {
       const file = event.target.files[0]
       setSelectedFile(file)
       setPreviewUrl(URL.createObjectURL(file))
@@ -103,18 +103,26 @@ export const UserBio: React.FC<UserBioProps> = ({ user, onUpdate }) => {
     : 'Unknown'
 
   return (
-    <div className="bg-white border border-slate-200 rounded-lg shadow-sm overflow-hidden">
-      <div className="bg-gradient-to-r from-[#fd5202]/10 to-slate-100 h-24 sm:h-32"></div>
-      <div className="px-4 sm:px-6 pb-5 sm:pb-6 relative">
-        <div className="flex flex-col sm:flex-row gap-4 sm:items-end">
-          <div className="-mt-10 sm:-mt-12 mb-2 sm:mb-3 relative">
-            <Avatar className="h-20 w-20 sm:h-24 sm:w-24 border-4 border-white shadow-md">
+    <div className="overflow-hidden rounded-[3px] border border-gray-200 bg-white">
+      <div className="relative h-24 bg-[#1a166b] sm:h-28">
+        <span
+          aria-hidden
+          className="pointer-events-none absolute right-4 top-3 select-none font-display text-3xl font-black uppercase tracking-tight text-white/[0.06]"
+        >
+          Account
+        </span>
+        <div className="absolute bottom-0 left-0 h-1 w-full bg-[#fd5202]" />
+      </div>
+      <div className="relative px-4 pb-5 sm:px-6 sm:pb-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
+          <div className="relative -mt-10 mb-2 sm:-mt-12 sm:mb-3">
+            <Avatar className="h-20 w-20 border-4 border-white shadow-md sm:h-24 sm:w-24">
               <AvatarImage
                 src={currentProfilePicUrl}
                 alt={user.name ?? 'User profile picture'}
                 className="object-cover"
               />
-              <AvatarFallback className="text-xl sm:text-2xl font-semibold bg-gradient-to-br from-slate-100 to-slate-200 text-slate-500">
+              <AvatarFallback className="bg-[#fd5202] text-xl font-bold text-white sm:text-2xl">
                 {getInitials(user.name, user.email)}
               </AvatarFallback>
             </Avatar>
@@ -127,30 +135,30 @@ export const UserBio: React.FC<UserBioProps> = ({ user, onUpdate }) => {
             />
           </div>
 
-          <div className="flex-1 min-w-0">
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight truncate">
+          <div className="min-w-0 flex-1">
+            <h1 className="truncate font-serif text-xl font-bold tracking-tight text-[#1a166b] sm:text-2xl">
               {user.name || user.email?.split('@')[0]}
             </h1>
-            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 sm:gap-4 mt-2">
-              <div className="flex items-center text-xs sm:text-sm text-slate-500">
-                <Mail className="h-3.5 w-3.5 sm:h-4 sm:w-4 mr-1.5 sm:mr-2 flex-shrink-0" />
+            <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-4">
+              <div className="flex items-center text-xs text-gray-500 sm:text-sm">
+                <Mail className="mr-1.5 h-3.5 w-3.5 flex-shrink-0 text-[#fd5202] sm:mr-2 sm:h-4 sm:w-4" />
                 <span className="truncate">{user.email}</span>
               </div>
-              <div className="flex items-center text-xs sm:text-sm text-slate-500">
-                <Calendar className="h-3.5 w-3.5 sm:h-4 sm:w-4 mr-1.5 sm:mr-2 flex-shrink-0" />
+              <div className="flex items-center text-xs text-gray-500 sm:text-sm">
+                <Calendar className="mr-1.5 h-3.5 w-3.5 flex-shrink-0 text-[#fd5202] sm:mr-2 sm:h-4 sm:w-4" />
                 <span className="truncate">Member since {joinDate}</span>
               </div>
             </div>
           </div>
 
-          <div className="sm:ml-auto flex flex-col sm:flex-row gap-2 mt-3 sm:mt-0">
+          <div className="mt-3 flex flex-col gap-2 sm:ml-auto sm:mt-0 sm:flex-row">
             <Button
               type="button"
               variant="outline"
               size="sm"
               onClick={() => fileInputRef.current?.click()}
               disabled={isUploadingPicture}
-              className="text-xs sm:text-sm shadow-sm w-full sm:w-auto"
+              className="w-full rounded-[3px] border-gray-200 text-xs hover:border-[#fd5202] hover:text-[#fd5202] sm:w-auto sm:text-sm"
             >
               <UploadCloud className="mr-1.5 h-3.5 w-3.5 sm:mr-2 sm:h-4 sm:w-4" />
               Change Photo
@@ -161,7 +169,7 @@ export const UserBio: React.FC<UserBioProps> = ({ user, onUpdate }) => {
                 size="sm"
                 onClick={handlePictureUpload}
                 disabled={isUploadingPicture || !previewUrl}
-                className="bg-[#fd5202] hover:bg-[#d64402] text-xs sm:text-sm shadow-sm w-full sm:w-auto"
+                className="w-full rounded-[3px] bg-[#fd5202] text-xs hover:bg-[#c43d02] sm:w-auto sm:text-sm"
               >
                 {isUploadingPicture ? 'Uploading...' : 'Upload'}
               </Button>

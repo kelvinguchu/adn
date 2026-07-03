@@ -85,15 +85,20 @@ export const PodcastList: React.FC<PodcastListProps> = ({
           <div className="lg:hidden">
             {/* Title and Switcher on same line */}
             <div className="flex items-center justify-between mb-4">
-              <h1 className="text-2xl font-bold text-[#fd5202]">{title}</h1>
+              <div className="flex items-center gap-2.5">
+                <span className="h-6 w-1.5 bg-[#fd5202]" />
+                <h1 className="font-display text-xl font-extrabold uppercase tracking-tight text-[#1a166b]">
+                  {title}
+                </h1>
+              </div>
 
               {/* View Mode Switcher */}
-              <div className="flex items-center rounded-lg border border-slate-200 bg-white p-1 shadow-sm">
+              <div className="flex items-center rounded-[3px] border border-slate-200 bg-white p-1 shadow-sm">
                 <Button
                   variant="ghost"
                   size="sm"
                   onClick={() => setViewMode('grid')}
-                  className={`h-8 px-3 rounded-md transition-all duration-200 ${
+                  className={`h-8 px-3 rounded-[2px] transition-all duration-200 ${
                     viewMode === 'grid'
                       ? 'bg-[#fd5202] text-white shadow-sm'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
@@ -105,7 +110,7 @@ export const PodcastList: React.FC<PodcastListProps> = ({
                   variant="ghost"
                   size="sm"
                   onClick={() => setViewMode('list')}
-                  className={`h-8 px-3 rounded-md transition-all duration-200 ${
+                  className={`h-8 px-3 rounded-[2px] transition-all duration-200 ${
                     viewMode === 'list'
                       ? 'bg-[#fd5202] text-white shadow-sm'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
@@ -126,7 +131,7 @@ export const PodcastList: React.FC<PodcastListProps> = ({
                     placeholder="Search podcasts..."
                     value={searchInput}
                     onChange={(e) => setSearchInput(e.target.value)}
-                    className="pl-10 pr-10 h-10 border-slate-200 focus:border-[#fd5202] focus:ring-[#fd5202]/20 rounded-lg"
+                    className="pl-10 pr-10 h-10 border-slate-200 focus:border-[#fd5202] focus:ring-[#fd5202]/20 rounded-[3px]"
                   />
                   {searchInput && (
                     <button
@@ -140,7 +145,7 @@ export const PodcastList: React.FC<PodcastListProps> = ({
                 </div>
                 <Button
                   type="submit"
-                  className="h-10 px-3 bg-[#fd5202] hover:bg-[#fd5202]/90 text-white rounded-lg"
+                  className="h-10 px-3 bg-[#fd5202] hover:bg-[#c43d02] text-white rounded-[3px]"
                 >
                   <Search className="w-4 h-4" />
                 </Button>
@@ -150,7 +155,12 @@ export const PodcastList: React.FC<PodcastListProps> = ({
 
           {/* Desktop Layout */}
           <div className="hidden lg:flex lg:items-center justify-between gap-6">
-            <h1 className="text-3xl font-bold text-[#fd5202]">{title}</h1>
+            <div className="flex items-center gap-3">
+              <span className="h-8 w-1.5 bg-[#fd5202]" />
+              <h1 className="font-display text-3xl font-extrabold uppercase tracking-tight text-[#1a166b]">
+                {title}
+              </h1>
+            </div>
 
             <div className="flex items-center gap-4">
               {/* Search Bar */}
@@ -163,7 +173,7 @@ export const PodcastList: React.FC<PodcastListProps> = ({
                       placeholder="Search podcasts..."
                       value={searchInput}
                       onChange={(e) => setSearchInput(e.target.value)}
-                      className="pl-10 pr-10 h-10 w-64 border-slate-200 focus:border-[#fd5202] focus:ring-[#fd5202]/20 rounded-lg"
+                      className="pl-10 pr-10 h-10 w-64 border-slate-200 focus:border-[#fd5202] focus:ring-[#fd5202]/20 rounded-[3px]"
                     />
                     {searchInput && (
                       <button
@@ -177,7 +187,7 @@ export const PodcastList: React.FC<PodcastListProps> = ({
                   </div>
                   <Button
                     type="submit"
-                    className="h-10 px-3 bg-[#fd5202] hover:bg-[#fd5202]/90 text-white rounded-lg"
+                    className="h-10 px-3 bg-[#fd5202] hover:bg-[#c43d02] text-white rounded-[3px]"
                   >
                     <Search className="w-4 h-4" />
                   </Button>
@@ -185,12 +195,12 @@ export const PodcastList: React.FC<PodcastListProps> = ({
               )}
 
               {/* View Mode Switcher */}
-              <div className="flex items-center rounded-lg border border-slate-200 bg-white p-1 shadow-sm">
+              <div className="flex items-center rounded-[3px] border border-slate-200 bg-white p-1 shadow-sm">
                 <Button
                   variant="ghost"
                   size="sm"
                   onClick={() => setViewMode('grid')}
-                  className={`h-8 px-3 rounded-md transition-all duration-200 ${
+                  className={`h-8 px-3 rounded-[2px] transition-all duration-200 ${
                     viewMode === 'grid'
                       ? 'bg-[#fd5202] text-white shadow-sm'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
@@ -202,7 +212,7 @@ export const PodcastList: React.FC<PodcastListProps> = ({
                   variant="ghost"
                   size="sm"
                   onClick={() => setViewMode('list')}
-                  className={`h-8 px-3 rounded-md transition-all duration-200 ${
+                  className={`h-8 px-3 rounded-[2px] transition-all duration-200 ${
                     viewMode === 'list'
                       ? 'bg-[#fd5202] text-white shadow-sm'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
@@ -234,10 +244,16 @@ export const PodcastList: React.FC<PodcastListProps> = ({
 
         {/* Empty State */}
         {podcasts.length === 0 && (
-          <div className="text-center py-12">
-            <p className="text-slate-500">No podcasts found</p>
+          <div className="py-12 text-center">
+            <p className="font-display text-lg font-extrabold uppercase tracking-tight text-[#1a166b]">
+              No podcasts found
+            </p>
             {hasActiveFilters && (
-              <Button onClick={clearFilters} variant="outline" className="mt-4">
+              <Button
+                onClick={clearFilters}
+                variant="outline"
+                className="mt-4 rounded-[3px] border-[#fd5202] font-display text-xs font-bold uppercase tracking-wide text-[#fd5202] hover:bg-[#fd5202] hover:text-white"
+              >
                 Clear filters
               </Button>
             )}

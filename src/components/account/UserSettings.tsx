@@ -46,7 +46,7 @@ export const UserSettings: React.FC<UserSettingsProps> = ({ user }) => {
   const handleLogout = async () => {
     try {
       await fetch('/api/users/logout', { method: 'POST' })
-      window.location.href = '/'
+      globalThis.location.href = '/'
     } catch {
       toast.error('An error occurred during logout.')
     }
@@ -85,52 +85,53 @@ export const UserSettings: React.FC<UserSettingsProps> = ({ user }) => {
 
   return (
     <div className="max-w-2xl">
-      <Card className="border-slate-200 shadow-sm">
+      <Card className="rounded-[3px] border-gray-200 shadow-none">
         <CardContent className="p-4 sm:p-6">
-          <div className="flex items-start">
-            <BellIcon className="h-4 w-4 sm:h-5 sm:w-5 text-slate-400 mt-0.5 sm:mt-1 mr-2 sm:mr-3 flex-shrink-0" />
-            <div className="flex-1">
-              <h3 className="text-base sm:text-lg font-semibold text-slate-800 mb-3 sm:mb-4">
-                Notification Settings
-              </h3>
+          <div className="mb-4 flex items-center gap-2.5 sm:mb-5">
+            <span className="h-5 w-1.5 bg-[#fd5202]" />
+            <h3 className="font-display text-sm font-bold uppercase tracking-wide text-[#1a166b]">
+              Notification Settings
+            </h3>
+          </div>
 
-              <div className="space-y-4">
-                <div className="flex items-center justify-between space-x-2">
-                  <Label
-                    htmlFor="email-notifications"
-                    className="text-xs sm:text-sm font-medium text-slate-700 cursor-pointer"
-                  >
-                    Email Newsletter
-                  </Label>
-                  {isEmailSubscribed === null ? (
-                    <Skeleton className="h-6 w-11 rounded-full" />
-                  ) : (
-                    <Switch
-                      id="email-notifications"
-                      checked={isEmailSubscribed}
-                      onCheckedChange={handleEmailNotificationToggle}
-                      disabled={isUpdatingEmail}
-                    />
-                  )}
-                </div>
-
-                <div className="border-t border-slate-100 pt-4">
-                  <Label className="text-xs sm:text-sm font-medium text-slate-700">
-                    Push Notifications
-                  </Label>
-                  <PushNotificationManager />
-                </div>
-                <div className="border-t border-slate-100 pt-4">
-                  <Button
-                    variant="outline"
-                    className="w-full border-red-200 hover:bg-red-50 text-red-600 hover:text-red-700 text-xs sm:text-sm h-8 sm:h-9"
-                    onClick={handleLogout}
-                  >
-                    <LogOut className="h-3.5 w-3.5 sm:h-4 sm:w-4 mr-1.5 sm:mr-2" />
-                    Sign Out
-                  </Button>
-                </div>
+          <div className="space-y-4">
+            <div className="flex items-center justify-between space-x-2">
+              <div className="flex items-center gap-2">
+                <BellIcon className="h-4 w-4 flex-shrink-0 text-[#fd5202]" />
+                <Label
+                  htmlFor="email-notifications"
+                  className="cursor-pointer text-xs font-medium text-[#1a166b] sm:text-sm"
+                >
+                  Email Newsletter
+                </Label>
               </div>
+              {isEmailSubscribed === null ? (
+                <Skeleton className="h-6 w-11 rounded-full" />
+              ) : (
+                <Switch
+                  id="email-notifications"
+                  checked={isEmailSubscribed}
+                  onCheckedChange={handleEmailNotificationToggle}
+                  disabled={isUpdatingEmail}
+                />
+              )}
+            </div>
+
+            <div className="border-t border-gray-100 pt-4">
+              <Label className="text-xs font-medium text-[#1a166b] sm:text-sm">
+                Push Notifications
+              </Label>
+              <PushNotificationManager />
+            </div>
+            <div className="border-t border-gray-100 pt-4">
+              <Button
+                variant="outline"
+                className="h-8 w-full rounded-[3px] border-red-200 text-xs text-red-600 hover:bg-red-50 hover:text-red-700 sm:h-9 sm:text-sm"
+                onClick={handleLogout}
+              >
+                <LogOut className="mr-1.5 h-3.5 w-3.5 sm:mr-2 sm:h-4 sm:w-4" />
+                Sign Out
+              </Button>
             </div>
           </div>
         </CardContent>

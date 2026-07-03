@@ -11,22 +11,18 @@ interface DesktopNavProps {
 
 const DesktopNav: React.FC<DesktopNavProps> = ({ categories }) => {
   return (
-    <div className="py-2 border-b border-gray-100 hidden lg:block">
-      <div className="container mx-auto px-2">
-        <div className="grid grid-cols-12 gap-2 items-center">
-          <div className="col-span-3 relative z-20 bg-white">
-            <SearchInput
-              isHeaderSearch={true}
-              inputClassName="h-9 rounded-full text-sm border-gray-200 focus-visible:ring-[#fd5202] bg-white"
-              buttonClassName="h-9 px-3"
-              redirectPath="/news"
-              placeholder="Search articles..."
-            />
-          </div>
-          <div className="col-span-9 relative z-10 bg-white">
-            <CategoryLinks categories={categories} />
-          </div>
-        </div>
+    <div className="flex items-center gap-6">
+      <div className="min-w-0 flex-1">
+        <CategoryLinks categories={categories} />
+      </div>
+      <div className="w-56 shrink-0 xl:w-64">
+        <SearchInput
+          isHeaderSearch={true}
+          inputClassName="h-9 rounded-full border-transparent bg-white text-sm text-slate-900 placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-[#fd5202]"
+          buttonClassName="h-9 px-3"
+          redirectPath="/news"
+          placeholder="Search stories…"
+        />
       </div>
     </div>
   )

@@ -13,15 +13,15 @@ const MobileSearch: React.FC<MobileSearchProps> = ({ searchOpen }) => {
   }
 
   return (
-    <div className="py-2 border-t border-gray-100 lg:hidden">
+    <div className="border-t border-white/10 bg-[#151257] py-2.5 lg:hidden">
       <div className="container mx-auto px-4">
         <SearchInput
           isHeaderSearch={true}
-          inputClassName="h-10 rounded-full text-sm border-gray-200 focus-visible:ring-[#fd5202]"
+          inputClassName="h-10 rounded-full border-transparent bg-white text-sm text-slate-900 placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-[#fd5202]"
           buttonClassName="h-10 px-4"
           redirectPath="/news"
           autoFocus={true}
-          placeholder="Search articles..."
+          placeholder="Search stories…"
         />
       </div>
     </div>

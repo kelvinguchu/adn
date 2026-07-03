@@ -148,25 +148,35 @@ export const NewsletterPopup: React.FC<NewsletterPopupProps> = ({ delay = 5000 }
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogContent className="sm:max-w-md z-1000 md:max-w-lg border-0 p-0 overflow-hidden w-[calc(100vw-2rem)] max-w-[calc(100vw-2rem)] sm:w-auto">
-        <div className="relative bg-slate-900 p-6 sm:p-8 text-white">
-          <div className="text-center pr-8">
-            <div className="mb-2">
+        <div className="relative overflow-hidden border-b-2 border-[#fd5202] bg-[#1a166b] p-6 text-white sm:p-8">
+          <span
+            aria-hidden
+            className="pointer-events-none absolute -right-3 -top-4 select-none font-display text-[7rem] font-black leading-none tracking-tighter text-white/[0.05]"
+          >
+            ADN
+          </span>
+          <div className="relative z-10 pr-8 text-center">
+            <span className="mb-3 inline-flex items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.25em] text-[#fd5202]">
+              <span className="h-2 w-2 bg-[#fd5202]" />
+              Newsletter
+            </span>
+            <div className="mb-1">
               <Image
-                src="/logo.png"
+                src="/logo-light.png"
                 alt="ADN TV News"
                 width={140}
                 height={42}
-                className="mx-auto"
+                className="mx-auto h-8 w-auto"
                 priority
               />
             </div>
             <DialogHeader>
-              <DialogTitle className="text-2xl hidden sm:text-3xl font-bold text-gray-900 leading-tight">
+              <DialogTitle className="hidden font-serif text-2xl font-black leading-tight text-white sm:text-3xl">
                 Never Miss a Story
               </DialogTitle>
-              <DialogDescription className="hidden text-base text-gray-600 mt-2">
+              <DialogDescription className="mt-2 hidden text-base text-white/60">
                 Subscribe to our newsletter for exclusive updates, in-depth articles, and the latest
-                news from across Africa, delivered straight to your inbox.
+                news, delivered straight to your inbox.
               </DialogDescription>
             </DialogHeader>
           </div>
@@ -175,7 +185,7 @@ export const NewsletterPopup: React.FC<NewsletterPopupProps> = ({ delay = 5000 }
         <div className="p-6 sm:p-8 bg-white">
           <form onSubmit={handleSubmit} className="space-y-5">
             <div className="space-y-2">
-              <Label htmlFor="popup-firstName" className="text-sm font-medium text-slate-700">
+              <Label htmlFor="popup-firstName" className="text-sm font-medium text-[#1a166b]">
                 First Name
               </Label>
               <Input
@@ -185,12 +195,12 @@ export const NewsletterPopup: React.FC<NewsletterPopupProps> = ({ delay = 5000 }
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
                 disabled={isLoading}
-                className="h-11 border-slate-200 focus:border-[#fd5202] focus:ring-[#fd5202]/20"
+                className="h-11 rounded-[3px] border-gray-200 focus:border-[#fd5202] focus:ring-[#fd5202]/20"
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="popup-email" className="text-sm font-medium text-slate-700">
+              <Label htmlFor="popup-email" className="text-sm font-medium text-[#1a166b]">
                 Email Address *
               </Label>
               <div className="relative">
@@ -202,15 +212,15 @@ export const NewsletterPopup: React.FC<NewsletterPopupProps> = ({ delay = 5000 }
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   disabled={isLoading}
-                  className="h-11 pl-11 border-slate-200 focus:border-[#fd5202] focus:ring-[#fd5202]/20"
+                  className="h-11 rounded-[3px] border-gray-200 pl-11 focus:border-[#fd5202] focus:ring-[#fd5202]/20"
                 />
-                <Mail className="absolute left-3 top-3.5 h-4 w-4 text-slate-400" />
+                <Mail className="absolute left-3 top-3.5 h-4 w-4 text-[#fd5202]" />
               </div>
             </div>
 
             {message && (
               <Alert
-                className={`${
+                className={`rounded-[3px] ${
                   message.type === 'success'
                     ? 'border-green-200 bg-green-50'
                     : message.type === 'error'
@@ -242,7 +252,7 @@ export const NewsletterPopup: React.FC<NewsletterPopupProps> = ({ delay = 5000 }
             <div className="flex flex-col pt-3">
               <Button
                 type="submit"
-                className="w-full h-11 bg-[#fd5202] hover:bg-[#c43d02] text-white font-medium"
+                className="h-11 w-full rounded-[3px] bg-[#fd5202] font-display font-bold uppercase tracking-wide text-white hover:bg-[#c43d02]"
                 disabled={isLoading || !email.trim()}
               >
                 {isLoading ? (
@@ -256,9 +266,8 @@ export const NewsletterPopup: React.FC<NewsletterPopupProps> = ({ delay = 5000 }
               </Button>
             </div>
 
-            <p className="text-xs text-slate-500 text-center leading-relaxed">
-              Join thousands of readers staying informed about African news. You can unsubscribe at
-              any time.
+            <p className="text-center text-xs leading-relaxed text-gray-500">
+              Join thousands of readers staying informed. You can unsubscribe at any time.
             </p>
           </form>
         </div>

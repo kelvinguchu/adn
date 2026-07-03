@@ -1,77 +1,89 @@
 import React from 'react'
-import { BiBookOpen, BiAnalyse, BiTrendingUp, BiGroup } from 'react-icons/bi'
+import { Square, Circle, Triangle, Hexagon } from 'lucide-react'
+
+const pillars = [
+  {
+    icon: <Square className="h-7 w-7" />,
+    title: 'Placeholder One',
+    description:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt.',
+  },
+  {
+    icon: <Circle className="h-7 w-7" />,
+    title: 'Placeholder Two',
+    description:
+      'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.',
+  },
+  {
+    icon: <Triangle className="h-7 w-7" />,
+    title: 'Placeholder Three',
+    description:
+      'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.',
+  },
+  {
+    icon: <Hexagon className="h-7 w-7" />,
+    title: 'Placeholder Four',
+    description:
+      'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
+  },
+]
 
 export const AboutContent: React.FC = () => {
-  const services = [
-    {
-      icon: <BiBookOpen className="h-6 w-6 sm:h-8 sm:w-8" />,
-      title: 'Comprehensive News',
-      description: 'Breaking news and current affairs from across the Horn of Africa region.',
-    },
-    {
-      icon: <BiAnalyse className="h-6 w-6 sm:h-8 sm:w-8" />,
-      title: 'In-Depth Analysis',
-      description:
-        'Expert analysis and commentary on political, economic, and social developments.',
-    },
-    {
-      icon: <BiTrendingUp className="h-6 w-6 sm:h-8 sm:w-8" />,
-      title: 'Business Insights',
-      description: 'Market trends, economic indicators, and business opportunities in the region.',
-    },
-    {
-      icon: <BiGroup className="h-6 w-6 sm:h-8 sm:w-8" />,
-      title: 'Cultural Stories',
-      description: 'Rich cultural heritage, traditions, and stories that shape our communities.',
-    },
-  ]
-
   return (
-    <section className="bg-gray-50 py-12 sm:py-16 md:py-20">
+    <section className="bg-white py-14 sm:py-20">
       <div className="container mx-auto px-4">
-        <div className="max-w-6xl mx-auto">
-          {/* Main Content */}
-          <div className="text-center mb-12 sm:mb-16">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4 sm:mb-6">
-              Our Mission
-            </h2>
-            <p className="text-base sm:text-lg md:text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
-              ADN TV News is a dynamic media company established in 2023, dedicated to
-              covering the Horn of Africa region. We provide comprehensive news, in-depth analysis,
-              business insights, political coverage, and cultural stories that matter.
+        <div className="mx-auto max-w-5xl">
+          {/* Mission */}
+          <div className="mb-14 sm:mb-20">
+            <div className="mb-5 flex items-center gap-3">
+              <span className="h-8 w-1.5 bg-[#fd5202]" />
+              <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight text-[#1a166b] sm:text-3xl">
+                Section Heading
+              </h2>
+            </div>
+            <p className="max-w-3xl font-serif text-xl font-medium leading-relaxed text-[#1a166b] sm:text-2xl">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+              incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.
             </p>
           </div>
 
-          {/* Services Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-12 sm:mb-16">
-            {services.map((service, index) => (
-              <div
-                key={index}
-                className="bg-white rounded-lg sm:rounded-xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow duration-300 text-center group"
-              >
-                <div className="text-[#fd5202] mb-4 sm:mb-6 group-hover:scale-110 transition-transform duration-300">
-                  {service.icon}
+          {/* Placeholder grid */}
+          <div className="mb-14 sm:mb-20">
+            <div className="mb-6 flex items-center gap-3">
+              <span className="h-8 w-1.5 bg-[#fd5202]" />
+              <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight text-[#1a166b] sm:text-3xl">
+                Section Heading
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {pillars.map((pillar) => (
+                <div
+                  key={pillar.title}
+                  className="group border-t-[3px] border-[#fd5202] bg-[#f4f4f7] p-5 transition-colors hover:bg-white hover:shadow-[0_8px_24px_rgba(26,22,107,0.1)]"
+                >
+                  <div className="mb-4 text-[#fd5202]">{pillar.icon}</div>
+                  <h3 className="mb-2 font-serif text-lg font-bold text-[#1a166b]">{pillar.title}</h3>
+                  <p className="text-sm leading-relaxed text-gray-600">{pillar.description}</p>
                 </div>
-                <h3 className="text-lg sm:text-xl font-semibold text-gray-900 mb-3 sm:mb-4">
-                  {service.title}
-                </h3>
-                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-                  {service.description}
-                </p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
 
-          {/* Vision Statement */}
-          <div className="bg-white rounded-lg sm:rounded-xl p-8 sm:p-12 shadow-sm text-center">
-            <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-4 sm:mb-6">
-              Our Vision
-            </h3>
-            <p className="text-base sm:text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              At ADN TV News, we are committed to informing, engaging, and connecting
-              communities across languages and borders. We believe in the power of authentic
-              storytelling to bridge cultures and foster understanding throughout the Horn of Africa
-              and beyond.
+          {/* Callout */}
+          <div className="relative overflow-hidden bg-[#1a166b] p-8 sm:p-12">
+            <span
+              aria-hidden
+              className="pointer-events-none absolute -right-4 -top-6 select-none font-display text-[10rem] font-black leading-none text-white/[0.04]"
+            >
+              ”
+            </span>
+            <span className="mb-3 flex items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.25em] text-[#fd5202]">
+              <span className="h-2 w-2 bg-[#fd5202]" />
+              Section Heading
+            </span>
+            <p className="max-w-3xl font-serif text-xl font-medium leading-relaxed text-white sm:text-2xl">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+              incididunt ut labore et dolore magna aliqua.
             </p>
           </div>
         </div>

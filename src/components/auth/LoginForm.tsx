@@ -55,23 +55,27 @@ export const LoginForm: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-md w-full px-4 sm:px-0">
-      <Card className="border-slate-200 shadow-sm overflow-hidden">
-        <CardHeader className="bg-white space-y-1 pb-6">
-          <CardTitle className="text-2xl font-semibold text-slate-900 text-center">
+      <Card className="gap-0 overflow-hidden rounded-[3px] border-gray-200 p-0 shadow-[0_2px_10px_rgba(26,22,107,0.07)]">
+        <CardHeader className="space-y-2 border-b-2 border-[#fd5202] bg-[#1a166b] px-6 pb-6 pt-6 text-center">
+          <span className="flex items-center justify-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.25em] text-[#fd5202]">
+            <span className="h-2 w-2 bg-[#fd5202]" />
+            Member Access
+          </span>
+          <CardTitle className="font-serif text-3xl font-black tracking-tight text-white">
             Sign In
           </CardTitle>
-          <CardDescription className="text-slate-500 text-center">
+          <CardDescription className="text-center text-white/60">
             Enter your credentials to access your account
           </CardDescription>
         </CardHeader>
-        <CardContent className="bg-white pt-2 pb-8 px-6">
+        <CardContent className="bg-white px-6 pb-8 pt-6">
           <form className="space-y-5" onSubmit={handleSubmit}>
             <div className="space-y-1.5">
-              <Label htmlFor="email-address" className="text-sm font-medium text-slate-700">
+              <Label htmlFor="email-address" className="text-sm font-medium text-[#1a166b]">
                 Email Address
               </Label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
+                <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400">
                   <User className="h-4 w-4" />
                 </div>
                 <Input
@@ -80,7 +84,7 @@ export const LoginForm: React.FC = () => {
                   type="email"
                   autoComplete="email"
                   required
-                  className="pl-10 bg-white border-slate-200 focus:border-[#fd5202] focus:ring-[#fd5202]/10 text-sm"
+                  className="pl-10 bg-white border-gray-200 rounded-[3px] focus:border-[#fd5202] focus:ring-[#fd5202]/10 text-sm"
                   placeholder="name@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -90,18 +94,18 @@ export const LoginForm: React.FC = () => {
 
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <Label htmlFor="password" className="text-sm font-medium text-slate-700">
+                <Label htmlFor="password" className="text-sm font-medium text-[#1a166b]">
                   Password
                 </Label>
                 <Link
                   href="/forgot-password"
-                  className="text-xs font-medium text-[#fd5202] hover:text-[#d64402]"
+                  className="text-xs font-medium text-[#fd5202] hover:text-[#c43d02]"
                 >
                   Forgot password?
                 </Link>
               </div>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
+                <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400">
                   <KeyRound className="h-4 w-4" />
                 </div>
                 <Input
@@ -110,7 +114,7 @@ export const LoginForm: React.FC = () => {
                   type="password"
                   autoComplete="current-password"
                   required
-                  className="pl-10 bg-white border-slate-200 focus:border-[#fd5202] focus:ring-[#fd5202]/10 text-sm"
+                  className="pl-10 bg-white border-gray-200 rounded-[3px] focus:border-[#fd5202] focus:ring-[#fd5202]/10 text-sm"
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -119,7 +123,7 @@ export const LoginForm: React.FC = () => {
             </div>
 
             {error && (
-              <div className="text-sm text-red-500 bg-red-50 px-3 py-2 rounded-md">
+              <div className="text-sm text-red-600 bg-red-50 px-3 py-2 rounded-[3px] border-l-[3px] border-red-400">
                 {error}
                 {error.includes('verify your email') && (
                   <div className="mt-3 pt-3 border-t border-red-100">
@@ -145,7 +149,7 @@ export const LoginForm: React.FC = () => {
             <div className="pt-2">
               <Button
                 type="submit"
-                className="w-full bg-[#fd5202] hover:bg-[#d64402] shadow-sm transition-colors text-sm"
+                className="w-full rounded-[3px] bg-[#fd5202] hover:bg-[#c43d02] font-display text-sm font-bold uppercase tracking-wide transition-colors"
                 disabled={isLoading}
               >
                 {isLoading ? 'Signing in...' : 'Sign in'}
@@ -154,9 +158,9 @@ export const LoginForm: React.FC = () => {
           </form>
 
           <div className="mt-6 text-center">
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-gray-500">
               Don&apos;t have an account?{' '}
-              <Link href="/register" className="font-medium text-[#fd5202] hover:text-[#d64402]">
+              <Link href="/register" className="font-medium text-[#fd5202] hover:text-[#c43d02]">
                 Create account
               </Link>
             </p>

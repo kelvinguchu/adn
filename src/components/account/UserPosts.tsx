@@ -22,19 +22,19 @@ export const UserPosts: React.FC<UserPostsProps> = ({ user }) => {
   return (
     <div className="space-y-4 sm:space-y-6">
       <Tabs defaultValue="favorites" className="w-full">
-        <TabsList className="bg-white border border-slate-200 inline-flex h-9 sm:h-10 p-1 mb-3 sm:mb-4 w-full sm:w-auto overflow-x-auto">
+        <TabsList className="mb-3 inline-flex h-9 w-full gap-1 overflow-x-auto rounded-[3px] border border-gray-200 bg-white p-1 sm:mb-4 sm:h-10 sm:w-auto">
           <TabsTrigger
             value="favorites"
-            className="data-[state=active]:bg-slate-50 data-[state=active]:text-slate-800 rounded-sm h-7 sm:h-8 px-2 sm:px-3 flex-nowrap"
+            className="h-7 flex-nowrap rounded-[2px] px-2 font-display text-xs font-bold uppercase tracking-wide text-gray-500 data-[state=active]:bg-[#1a166b] data-[state=active]:text-white data-[state=active]:shadow-none sm:h-8 sm:px-3"
           >
-            <BookmarkIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4 mr-1 sm:mr-2 flex-shrink-0" />
+            <BookmarkIcon className="mr-1 h-3.5 w-3.5 flex-shrink-0 sm:mr-2 sm:h-4 sm:w-4" />
             <span className="whitespace-nowrap text-xs sm:text-sm">
               Favorites ({favoritedPosts.length})
             </span>
           </TabsTrigger>
           <TabsTrigger
             value="liked"
-            className="data-[state=active]:bg-slate-50 data-[state=active]:text-slate-800 rounded-sm h-7 sm:h-8 px-2 sm:px-3 flex-nowrap"
+            className="h-7 flex-nowrap rounded-[2px] px-2 font-display text-xs font-bold uppercase tracking-wide text-gray-500 data-[state=active]:bg-[#1a166b] data-[state=active]:text-white data-[state=active]:shadow-none sm:h-8 sm:px-3"
           >
             <ThumbsUp className="h-3.5 w-3.5 sm:h-4 sm:w-4 mr-1 sm:mr-2 flex-shrink-0" />
             <span className="whitespace-nowrap text-xs sm:text-sm">
@@ -80,20 +80,20 @@ const PostCard: React.FC<PostCardProps> = ({ post, type }) => {
   const formattedDate = post.createdAt ? new Date(post.createdAt).toLocaleDateString() : 'No date'
 
   return (
-    <Card className="border-slate-200 shadow-sm hover:shadow transition-shadow">
+    <Card className="group rounded-[3px] border-l-[3px] border-l-[#fd5202] border-gray-200 shadow-none transition-shadow hover:shadow-[0_2px_10px_rgba(26,22,107,0.07)]">
       <CardContent className="p-3 sm:p-4">
         <Link href={`/news/${post.slug}`} className="block">
           <div className="flex items-start">
             {type === 'favorite' ? (
-              <BookmarkIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-amber-500 mt-0.5 sm:mt-1 mr-2 sm:mr-3 flex-shrink-0" />
+              <BookmarkIcon className="mr-2 mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-[#fd5202] sm:mr-3 sm:mt-1 sm:h-4 sm:w-4" />
             ) : (
-              <ThumbsUp className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-blue-500 mt-0.5 sm:mt-1 mr-2 sm:mr-3 flex-shrink-0" />
+              <ThumbsUp className="mr-2 mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-[#1a166b] sm:mr-3 sm:mt-1 sm:h-4 sm:w-4" />
             )}
             <div>
-              <h3 className="font-medium text-sm sm:text-base text-slate-800 leading-tight hover:text-[#fd5202]">
+              <h3 className="font-serif text-sm font-bold leading-tight text-[#1a166b] transition-colors group-hover:text-[#fd5202] sm:text-base">
                 {post.name}
               </h3>
-              <p className="text-xs text-slate-500 mt-0.5 sm:mt-1">{formattedDate}</p>
+              <p className="mt-0.5 text-xs text-gray-500 sm:mt-1">{formattedDate}</p>
             </div>
           </div>
         </Link>
@@ -109,15 +109,18 @@ interface EmptyStateProps {
 
 const EmptyState: React.FC<EmptyStateProps> = ({ type, message }) => {
   return (
-    <div className="bg-white border border-slate-200 rounded-lg p-6 sm:p-8 text-center">
+    <div className="rounded-[3px] border border-gray-200 bg-white p-6 text-center sm:p-8">
       {type === 'favorites' ? (
-        <BookmarkIcon className="h-6 w-6 sm:h-8 sm:w-8 text-slate-300 mx-auto mb-2 sm:mb-3" />
+        <BookmarkIcon className="mx-auto mb-2 h-6 w-6 text-gray-300 sm:mb-3 sm:h-8 sm:w-8" />
       ) : (
-        <ThumbsUp className="h-6 w-6 sm:h-8 sm:w-8 text-slate-300 mx-auto mb-2 sm:mb-3" />
+        <ThumbsUp className="mx-auto mb-2 h-6 w-6 text-gray-300 sm:mb-3 sm:h-8 sm:w-8" />
       )}
-      <p className="text-sm text-slate-500">{message}</p>
+      <p className="text-sm text-gray-500">{message}</p>
       <div className="mt-3 sm:mt-4">
-        <Link href="/news" className="text-xs font-medium text-[#fd5202] hover:text-[#d64402]">
+        <Link
+          href="/news"
+          className="font-display text-xs font-bold uppercase tracking-wide text-[#fd5202] hover:text-[#c43d02]"
+        >
           Browse articles to {type === 'favorites' ? 'favorite' : 'like'}
         </Link>
       </div>

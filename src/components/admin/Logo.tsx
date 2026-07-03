@@ -4,7 +4,7 @@ import Image from 'next/image'
 const Logo = () => (
   <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
     <Image
-      src="/logo.png"
+      src="/logo-light.png"
       alt="ADN TV News Logo"
       width={200}
       height={80}

@@ -136,42 +136,49 @@ export const CategoryPostsList: React.FC<CategoryPostsListProps> = ({
   }
 
   return (
-    <div className="container mx-auto px-4 py-6 sm:py-8 md:py-12">
-      <div className="mb-6 sm:mb-8 md:mb-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 sm:gap-6">
-        <div>
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-sans font-bold text-gray-900 mb-1 sm:mb-2">
-            {categoryName}
-          </h1>
-          <p className="text-gray-600 text-sm sm:text-base md:text-lg">
-            Explore articles in {categoryName.toLowerCase()}.
-          </p>
-        </div>
-        <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 w-full md:w-auto">
-          <CategorySearch
-            inputClassName="h-9 sm:h-10 w-full bg-white shadow-sm text-sm"
-            className="w-full sm:flex-grow"
-            categorySlug={categorySlug}
-            onSearchChange={handleSearchChange}
-          />
-          <Select value={sortBy} onValueChange={handleSortChange}>
-            <SelectTrigger className="h-9 sm:h-10 w-full sm:w-40 md:w-48 bg-white shadow-sm text-xs sm:text-sm">
-              <ListFilter className="h-3.5 w-3.5 sm:h-4 sm:w-4 mr-1.5 sm:mr-2 text-gray-500" />
-              <SelectValue placeholder="Sort by" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="-createdAt">Newest First</SelectItem>
-              <SelectItem value="createdAt">Oldest First</SelectItem>
-              <SelectItem value="name">Alphabetical (A-Z)</SelectItem>
-              <SelectItem value="-name">Alphabetical (Z-A)</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-      </div>
+    <div>
+      <section className="border-b border-gray-200 bg-white">
+        <div className="container mx-auto flex flex-col gap-4 px-4 py-6 md:flex-row md:items-end md:justify-between md:gap-6 md:py-7">
+          <div className="flex items-center gap-3">
+            <span className="h-9 w-1.5 shrink-0 bg-[#fd5202]" />
+            <div>
+              <span className="block font-display text-[10px] font-bold uppercase tracking-[0.25em] text-[#fd5202]">
+                Category
+              </span>
+              <h1 className="font-display text-2xl font-extrabold uppercase leading-none tracking-tight text-[#1a166b] sm:text-3xl">
+                {categoryName}
+              </h1>
+            </div>
+          </div>
 
-      {isLoading ? (
+          <div className="flex w-full items-center gap-2 md:w-auto">
+            <CategorySearch
+              inputClassName="h-10 w-full rounded-[3px] border-gray-200 bg-white text-sm focus-visible:ring-1 focus-visible:ring-[#fd5202]"
+              className="min-w-0 flex-1 md:w-64 md:flex-none"
+              categorySlug={categorySlug}
+              onSearchChange={handleSearchChange}
+            />
+            <Select value={sortBy} onValueChange={handleSortChange}>
+              <SelectTrigger className="h-10 w-[132px] shrink-0 rounded-[3px] border-gray-200 bg-white text-sm sm:w-40">
+                <ListFilter className="mr-1.5 h-4 w-4 shrink-0 text-gray-400" />
+                <SelectValue placeholder="Sort by" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="-createdAt">Newest First</SelectItem>
+                <SelectItem value="createdAt">Oldest First</SelectItem>
+                <SelectItem value="name">Alphabetical (A-Z)</SelectItem>
+                <SelectItem value="-name">Alphabetical (Z-A)</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+      </section>
+
+      <div className="container mx-auto px-4 py-6 sm:py-8 md:py-10">
+        {isLoading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
           {Array.from({ length: POSTS_PER_PAGE > 12 ? 12 : POSTS_PER_PAGE }).map((_, i) => (
-            <Skeleton key={i} className="aspect-[16/10] rounded-lg sm:rounded-xl" />
+            <Skeleton key={i} className="aspect-[16/10] rounded-[3px]" />
           ))}
         </div>
       ) : posts.length > 0 ? (
@@ -198,11 +205,11 @@ export const CategoryPostsList: React.FC<CategoryPostsListProps> = ({
             size="sm"
             onClick={goToPreviousPage}
             disabled={currentPage === 1}
-            className="h-8 w-8 sm:h-10 sm:w-10 p-0 hover:bg-[#fd5202]/10 hover:text-[#fd5202]"
+            className="h-9 w-9 sm:h-10 sm:w-10 p-0 rounded-[3px] border-gray-200 hover:border-[#fd5202] hover:bg-white hover:text-[#fd5202]"
           >
             <ArrowLeft className="h-4 w-4 sm:h-5 sm:w-5" />
           </Button>
-          <span className="text-xs sm:text-sm text-gray-700">
+          <span className="font-display text-xs font-bold uppercase tracking-wide text-[#1a166b]">
             Page {currentPage} of {totalPages}
           </span>
           <Button
@@ -210,12 +217,13 @@ export const CategoryPostsList: React.FC<CategoryPostsListProps> = ({
             size="sm"
             onClick={goToNextPage}
             disabled={currentPage === totalPages}
-            className="h-8 w-8 sm:h-10 sm:w-10 p-0 hover:bg-[#fd5202]/10 hover:text-[#fd5202]"
+            className="h-9 w-9 sm:h-10 sm:w-10 p-0 rounded-[3px] border-gray-200 hover:border-[#fd5202] hover:bg-white hover:text-[#fd5202]"
           >
             <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />
           </Button>
         </div>
       )}
+      </div>
     </div>
   )
 }

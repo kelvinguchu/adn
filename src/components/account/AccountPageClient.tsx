@@ -59,12 +59,13 @@ export default function AccountPageClient(): JSX.Element {
 
   if (authLoading || isLoadingDetailed || !detailedUser) {
     return (
-      <div className="bg-white min-h-screen py-6">
+      <div className="bg-[#f4f4f7] min-h-screen py-6">
         <div className="container mx-auto max-w-6xl px-4">
-          <Skeleton className="h-10 w-full rounded-md" />
+          <Skeleton className="h-28 w-full rounded-[3px]" />
+          <Skeleton className="mt-4 h-10 w-full rounded-[3px]" />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-            <Skeleton className="h-64 rounded-md" />
-            <Skeleton className="h-64 rounded-md" />
+            <Skeleton className="h-64 rounded-[3px]" />
+            <Skeleton className="h-64 rounded-[3px]" />
           </div>
         </div>
       </div>
@@ -73,19 +74,19 @@ export default function AccountPageClient(): JSX.Element {
 
   if (!authUser) {
     return (
-      <div className="bg-white min-h-screen flex items-center justify-center">
-        <p className="text-slate-600 text-sm">Redirecting to login&nbsp;…</p>
+      <div className="bg-[#f4f4f7] min-h-screen flex items-center justify-center">
+        <p className="text-sm text-gray-500">Redirecting to login&nbsp;…</p>
       </div>
     )
   }
 
   return (
-    <div className="bg-slate-50 min-h-screen">
+    <div className="bg-[#f4f4f7] min-h-screen">
       <div className="container mx-auto max-w-6xl px-4 py-6">
         <UserBio user={detailedUser} onUpdate={handleUserUpdate} />
 
         {!detailedUser.isEmailVerified && (
-          <div className="mt-4 p-4 bg-amber-50 border border-amber-200 rounded-lg">
+          <div className="mt-4 border-l-[3px] border-amber-400 bg-amber-50 p-4">
             <div className="flex items-start space-x-3">
               <div className="flex-shrink-0">
                 <svg className="h-5 w-5 text-amber-400" viewBox="0 0 20 20" fill="currentColor">
@@ -109,22 +110,22 @@ export default function AccountPageClient(): JSX.Element {
 
         <div className="mt-6">
           <Tabs defaultValue="profile" className="w-full">
-            <TabsList className="bg-white border border-slate-200 rounded-md p-1 mb-4 max-w-full overflow-x-auto md:overflow-visible">
+            <TabsList className="mb-4 flex h-auto max-w-full gap-1 overflow-x-auto rounded-[3px] border border-gray-200 bg-white p-1 md:overflow-visible">
               <TabsTrigger
                 value="profile"
-                className="data-[state=active]:bg-slate-50 data-[state=active]:text-slate-800 text-sm whitespace-nowrap"
+                className="whitespace-nowrap rounded-[2px] px-4 py-1.5 font-display text-xs font-bold uppercase tracking-wide text-gray-500 data-[state=active]:bg-[#1a166b] data-[state=active]:text-white data-[state=active]:shadow-none"
               >
                 Profile
               </TabsTrigger>
               <TabsTrigger
                 value="posts"
-                className="data-[state=active]:bg-slate-50 data-[state=active]:text-slate-800 text-sm whitespace-nowrap"
+                className="whitespace-nowrap rounded-[2px] px-4 py-1.5 font-display text-xs font-bold uppercase tracking-wide text-gray-500 data-[state=active]:bg-[#1a166b] data-[state=active]:text-white data-[state=active]:shadow-none"
               >
                 Content
               </TabsTrigger>
               <TabsTrigger
                 value="settings"
-                className="data-[state=active]:bg-slate-50 data-[state=active]:text-slate-800 text-sm whitespace-nowrap"
+                className="whitespace-nowrap rounded-[2px] px-4 py-1.5 font-display text-xs font-bold uppercase tracking-wide text-gray-500 data-[state=active]:bg-[#1a166b] data-[state=active]:text-white data-[state=active]:shadow-none"
               >
                 Account
               </TabsTrigger>

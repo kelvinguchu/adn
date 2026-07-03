@@ -1,25 +1,23 @@
 import React from 'react'
 import Link from 'next/link'
-import { BiChevronRight } from 'react-icons/bi'
 import { getFooterData } from '@/lib/footer-utils'
 
 export async function FooterCategories() {
   const { categories } = await getFooterData()
 
   return (
-    <div className="hidden sm:block sm:col-span-1 lg:col-span-2">
-      <h4 className="text-base sm:text-lg font-bold mb-3 sm:mb-4 text-white relative pb-2 before:content-[''] before:absolute before:bottom-0 before:left-0 before:w-10 sm:before:w-12 before:h-0.5 before:bg-[#fd5202]">
+    <div className="font-display">
+      <h4 className="mb-4 text-[11px] font-bold uppercase tracking-[0.2em] text-[#fd5202]">
         Categories
       </h4>
-      <ul className="space-y-1.5 sm:space-y-2 text-sm">
+      <ul className="space-y-2.5 text-sm">
         {[
-          ...categories.map((category) => (
+          ...categories.slice(0, 6).map((category) => (
             <li key={category.slug}>
               <Link
                 href={`/categories/${category.slug}`}
-                className="text-slate-300 hover:text-[#fd5202] transition-colors flex items-center"
+                className="font-medium text-white/70 transition-colors hover:text-white"
               >
-                <BiChevronRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 mr-1.5 sm:mr-2" />
                 {category.name}
               </Link>
             </li>
@@ -27,9 +25,8 @@ export async function FooterCategories() {
           <li key="blockchain-custom">
             <Link
               href="/blockchain"
-              className="text-slate-300 hover:text-[#fd5202] transition-colors flex items-center"
+              className="font-medium text-white/70 transition-colors hover:text-white"
             >
-              <BiChevronRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 mr-1.5 sm:mr-2" />
               Blockchain
             </Link>
           </li>,

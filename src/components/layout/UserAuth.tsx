@@ -12,7 +12,7 @@ const getInitials = (name?: string | null, email?: string | null): string => {
   if (name) {
     const parts = name.split(' ')
     if (parts.length > 1) {
-      return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase()
+      return `${parts[0][0]}${parts.at(-1)?.[0] ?? ''}`.toUpperCase()
     }
     return name.substring(0, 2).toUpperCase()
   }
@@ -31,13 +31,13 @@ const UserAuth: React.FC = () => {
 
   if (user) {
     return (
-      <div className="flex items-center space-x-2">
+      <div className="flex items-center gap-1 font-display">
         <Link
           href="/account"
-          className="flex items-center text-xs text-gray-500 hover:text-[#fd5202] transition-colors"
+          className="flex items-center text-[11px] font-semibold uppercase tracking-wide text-white/85 transition-colors hover:text-white"
         >
           <div className="flex items-center">
-            <Avatar className="h-6 w-6 mr-1.5 border border-slate-200">
+            <Avatar className="mr-1.5 h-6 w-6 border border-white/20">
               <AvatarImage
                 src={
                   user.profilePicture &&
@@ -48,11 +48,11 @@ const UserAuth: React.FC = () => {
                 }
                 alt={user.name ?? 'User'}
               />
-              <AvatarFallback className="text-[10px] font-medium bg-slate-100 text-slate-500">
+              <AvatarFallback className="bg-[#fd5202] text-[10px] font-bold text-white">
                 {getInitials(user.name, user.email)}
               </AvatarFallback>
             </Avatar>
-            <span className="hidden sm:inline max-w-[100px] truncate">
+            <span className="hidden max-w-[100px] truncate sm:inline">
               {user.name ?? user.email?.split('@')[0]}
             </span>
           </div>
@@ -63,32 +63,32 @@ const UserAuth: React.FC = () => {
           onClick={async () => {
             await authLogout()
           }}
-          className="text-gray-600 hover:text-red-500 -mr-2"
+          className="-mr-2 h-8 w-8 text-white/50 hover:bg-white/10 hover:text-[#fd5202]"
           aria-label="Logout"
         >
-          <BiLogOut className="h-5 w-5" />
+          <BiLogOut className="h-4 w-4" />
         </Button>
       </div>
     )
   }
 
   return (
-    <>
+    <div className="flex items-center gap-3 font-display">
       <Link
         href="/login"
-        className="flex items-center text-xs text-gray-500 hover:text-[#fd5202] transition-colors"
+        className="flex items-center text-[11px] font-semibold uppercase tracking-wide text-white/85 transition-colors hover:text-white"
       >
-        <BiUser size={16} className="mr-1" />
+        <BiUser size={15} className="mr-1" />
         <span className="hidden sm:inline">Login</span>
       </Link>
       <Link
         href="/register"
-        className="hidden sm:flex items-center text-xs text-gray-500 hover:text-[#fd5202] transition-colors"
+        className="hidden items-center rounded-[3px] bg-[#fd5202] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#c43d02] sm:flex"
       >
-        <BiUserPlus size={16} className="mr-1" />
-        <span className="hidden sm:inline">Register</span>
+        <BiUserPlus size={15} className="mr-1" />
+        <span>Register</span>
       </Link>
-    </>
+    </div>
   )
 }
 

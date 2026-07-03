@@ -42,10 +42,12 @@ const Football: React.FC<FootballProps> = ({ selectedCompetition, onSelectCompet
             <li key={competition.id}>
               <button
                 onClick={() => onSelectCompetition(competition.id)}
-                className="w-full text-left px-4 py-2 rounded-md hover:bg-gray-100 flex items-center justify-between group"
+                className="group flex w-full items-center justify-between rounded-[3px] border border-gray-200 border-l-[3px] border-l-transparent bg-white px-4 py-2.5 text-left transition-all hover:border-l-[#fd5202] hover:bg-[#f4f4f7]"
               >
-                <span className="font-medium text-gray-800">{competition.name}</span>
-                <ChevronRight className="h-4 w-4 text-gray-400 group-hover:text-[#fd5202] group-hover:translate-x-1 transition-transform" />
+                <span className="font-serif font-bold text-[#1a166b] transition-colors group-hover:text-[#fd5202]">
+                  {competition.name}
+                </span>
+                <ChevronRight className="h-4 w-4 text-gray-400 transition-transform group-hover:translate-x-1 group-hover:text-[#fd5202]" />
               </button>
             </li>
           ))}
@@ -72,7 +74,7 @@ const Football: React.FC<FootballProps> = ({ selectedCompetition, onSelectCompet
     <div className="w-full h-full">
       <div
         id={`scoreaxis-widget-${selectedComp.widgetId}`}
-        className="border border-gray-200 rounded-md bg-white w-full h-full relative"
+        className="relative h-full w-full rounded-[3px] border border-gray-200 bg-white"
       >
         {isLoading && (
           <div className="absolute inset-0 flex items-center justify-center bg-gray-50 bg-opacity-80 z-10">
@@ -87,7 +89,9 @@ const Football: React.FC<FootballProps> = ({ selectedCompetition, onSelectCompet
           <div className="absolute inset-0 flex items-center justify-center bg-gray-50 z-10">
             <div className="flex flex-col items-center max-w-md mx-auto text-center p-6">
               <AlertCircle className="h-8 w-8 text-red-500 mb-2" />
-              <h3 className="text-lg font-medium text-gray-900 mb-1">Failed to load standings</h3>
+              <h3 className="mb-1 font-serif text-lg font-bold text-[#1a166b]">
+                Failed to load standings
+              </h3>
               <p className="text-gray-600 mb-4">
                 We couldn&apos;t load the standings for {selectedComp.name}. Please check your
                 internet connection and try again.
@@ -108,7 +112,7 @@ const Football: React.FC<FootballProps> = ({ selectedCompetition, onSelectCompet
                     }, 100)
                   }
                 }}
-                className="px-4 py-2 bg-[#fd5202] text-white rounded-md hover:bg-[#c43d02] transition-colors"
+                className="rounded-[3px] bg-[#fd5202] px-4 py-2 font-display text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#c43d02]"
               >
                 Try Again
               </button>

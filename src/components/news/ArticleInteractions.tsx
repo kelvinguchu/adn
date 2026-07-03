@@ -18,7 +18,8 @@ export const ArticleInteractions: React.FC<ArticleInteractionsProps> = ({ post, 
   const { user: currentUser, isLoading: isLoadingUser, refreshUser } = useAuth()
 
   // SSR-safe path resolution
-  const resolveCurrentPath = () => (typeof window !== 'undefined' ? window.location.pathname : '/')
+  const resolveCurrentPath = () =>
+    typeof globalThis.location === 'undefined' ? '/' : globalThis.location.pathname
 
   const [isFavorited, setIsFavorited] = useState(false)
   const [currentFavoriteCount, setCurrentFavoriteCount] = useState(0)
@@ -152,7 +153,7 @@ export const ArticleInteractions: React.FC<ArticleInteractionsProps> = ({ post, 
       <div className="flex flex-wrap items-center justify-between gap-y-4 mb-6 sm:mb-8">
         <div className="flex flex-wrap items-center gap-3 sm:gap-4">
           <button
-            className="flex items-center cursor-pointer gap-2 px-3 sm:px-4 py-2 bg-white rounded-full shadow-sm hover:shadow transition-all border border-gray-200 disabled:opacity-50"
+            className="flex items-center cursor-pointer gap-2 px-4 py-2 bg-white rounded-[3px] transition-colors border border-gray-200 hover:border-[#fd5202] disabled:opacity-50"
             onClick={handleToggleLike}
             disabled={isUpdatingLike || isLoadingUser}
           >
@@ -160,7 +161,7 @@ export const ArticleInteractions: React.FC<ArticleInteractionsProps> = ({ post, 
               <Loader2 className="h-4 w-4 text-[#fd5202] animate-spin" />
             ) : (
               <ThumbsUp
-                className={`h-4 w-4 ${isLiked ? 'text-blue-500 fill-blue-500' : 'text-[#fd5202]'}`}
+                className={`h-4 w-4 ${isLiked ? 'text-[#fd5202] fill-[#fd5202]' : 'text-[#fd5202]'}`}
               />
             )}
             <span className="text-sm font-medium">
@@ -168,7 +169,7 @@ export const ArticleInteractions: React.FC<ArticleInteractionsProps> = ({ post, 
             </span>
           </button>
           <button
-            className="flex items-center cursor-pointer gap-2 px-3 sm:px-4 py-2 bg-white rounded-full shadow-sm hover:shadow transition-all border border-gray-200 disabled:opacity-50"
+            className="flex items-center cursor-pointer gap-2 px-4 py-2 bg-white rounded-[3px] transition-colors border border-gray-200 hover:border-[#fd5202] disabled:opacity-50"
             onClick={handleToggleFavorite}
             disabled={isUpdatingFavorite || isLoadingUser}
           >
@@ -176,7 +177,7 @@ export const ArticleInteractions: React.FC<ArticleInteractionsProps> = ({ post, 
               <Loader2 className="h-4 w-4 text-[#fd5202] animate-spin" />
             ) : (
               <Bookmark
-                className={`h-4 w-4 ${isFavorited ? 'text-red-500 fill-red-500' : 'text-[#fd5202]'}`}
+                className={`h-4 w-4 ${isFavorited ? 'text-[#1a166b] fill-[#1a166b]' : 'text-[#fd5202]'}`}
               />
             )}
             <span className="text-sm font-medium">

@@ -114,27 +114,26 @@ export const PodcastDetailsSheet: React.FC<PodcastDetailsSheetProps> = ({
                       className="object-cover object-center"
                       sizes="(max-width: 1024px) 95vw, 40vw"
                     />
-                    <div className="absolute inset-0 bg-linear-to-br from-[#fd5202]/90 via-[#fd5202]/60 to-black/80" />
-                    <div className="absolute inset-0 bg-linear-to-t from-black via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-[#1a166b]/85" />
+                    <div className="absolute inset-0 bg-linear-to-t from-[#151257] via-[#1a166b]/40 to-transparent" />
                   </>
                 ) : (
-                  <div className="absolute inset-0 bg-linear-to-br from-[#fd5202] via-[#fd5202]/80 to-[#fd5202]/60">
-                    <div className="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-transparent" />
-                  </div>
+                  <div className="absolute inset-0 bg-[#1a166b]" />
                 )}
+                <div className="absolute bottom-0 left-0 right-0 h-1 bg-[#fd5202]" />
 
                 <div className="absolute top-6 left-6 right-6 flex justify-between items-start">
                   {podcast.episodeNumber && (
-                    <div className="bg-white/20 backdrop-blur-xl border border-white/30 rounded-2xl px-4 py-2">
-                      <span className="text-white font-bold text-sm">
+                    <div className="rounded-[2px] bg-[#fd5202] px-3 py-1.5">
+                      <span className="font-display text-xs font-bold uppercase tracking-wide text-white">
                         EP. {podcast.episodeNumber}
                       </span>
                     </div>
                   )}
 
                   {podcast.publishedAt && (
-                    <div className="bg-black/30 backdrop-blur-xl border border-white/20 rounded-2xl px-4 py-2">
-                      <div className="flex items-center gap-2 text-white/90 text-sm">
+                    <div className="rounded-[2px] border border-white/20 bg-black/30 px-3 py-1.5 backdrop-blur-xl">
+                      <div className="flex items-center gap-2 text-sm text-white/90">
                         <Calendar className="w-4 h-4" />
                         {formatDate(podcast.publishedAt)}
                       </div>
@@ -143,11 +142,11 @@ export const PodcastDetailsSheet: React.FC<PodcastDetailsSheetProps> = ({
                 </div>
 
                 <div className="absolute bottom-0 left-0 right-0 p-6">
-                  <h1 className="text-3xl lg:text-4xl font-black text-white leading-tight mb-2 drop-shadow-lg">
+                  <h1 className="mb-2 font-serif text-3xl font-black leading-tight text-white lg:text-4xl">
                     {displayTitle}
                   </h1>
                   {peopleInvolved && (
-                    <p className="text-white/90 text-lg font-medium">{peopleInvolved}</p>
+                    <p className="text-lg font-medium text-white/80">{peopleInvolved}</p>
                   )}
                 </div>
               </div>
@@ -155,22 +154,22 @@ export const PodcastDetailsSheet: React.FC<PodcastDetailsSheetProps> = ({
               <div className="px-6 space-y-8">
                 <div className="grid grid-cols-2 gap-4">
                   {podcast.playCount && Number(podcast.playCount) > 0 ? (
-                    <div className="group relative overflow-hidden bg-linear-to-br from-emerald-50 via-emerald-25 to-transparent p-6 rounded-3xl border border-emerald-200 hover:border-emerald-300 transition-all duration-500">
-                      <div className="absolute top-0 right-0 w-20 h-20 bg-emerald-100 rounded-full -translate-y-10 translate-x-10 group-hover:scale-150 transition-transform duration-700"></div>
-                      <Headphones className="w-8 h-8 text-emerald-600 mb-3 relative z-10" />
-                      <div className="text-sm text-slate-500 mb-1 relative z-10">Total Plays</div>
-                      <div className="text-2xl font-black text-slate-900 relative z-10">
+                    <div className="rounded-[3px] border border-gray-200 border-t-2 border-t-[#fd5202] bg-white p-6">
+                      <Headphones className="mb-3 h-7 w-7 text-[#fd5202]" />
+                      <div className="mb-1 font-display text-[11px] font-bold uppercase tracking-wide text-gray-400">
+                        Total Plays
+                      </div>
+                      <div className="text-2xl font-black text-[#1a166b]">
                         {Number(podcast.playCount).toLocaleString()}
                       </div>
                     </div>
                   ) : (
-                    <div className="group relative overflow-hidden bg-linear-to-br from-rose-50 via-rose-25 to-transparent p-6 rounded-3xl border border-rose-200 hover:border-rose-300 transition-all duration-500">
-                      <div className="absolute top-0 right-0 w-20 h-20 bg-rose-100 rounded-full -translate-y-10 translate-x-10 group-hover:scale-150 transition-transform duration-700"></div>
-                      <Heart className="w-8 h-8 text-rose-500 mb-3 relative z-10" />
-                      <div className="text-sm text-slate-500 mb-1 relative z-10">Likes</div>
-                      <div className="text-2xl font-black text-slate-900 relative z-10">
-                        {podcast.likes || 0}
+                    <div className="rounded-[3px] border border-gray-200 border-t-2 border-t-[#fd5202] bg-white p-6">
+                      <Heart className="mb-3 h-7 w-7 text-[#fd5202]" />
+                      <div className="mb-1 font-display text-[11px] font-bold uppercase tracking-wide text-gray-400">
+                        Likes
                       </div>
+                      <div className="text-2xl font-black text-[#1a166b]">{podcast.likes || 0}</div>
                     </div>
                   )}
                 </div>
@@ -179,25 +178,26 @@ export const PodcastDetailsSheet: React.FC<PodcastDetailsSheetProps> = ({
                   <Button
                     variant="outline"
                     size="icon"
-                    className="h-14 w-14 border-2 border-[#fd5202]/30 text-[#fd5202] hover:bg-[#fd5202]/10 hover:border-[#fd5202]/50 rounded-2xl transition-all duration-300"
+                    className="h-12 w-12 rounded-[3px] border-gray-200 text-[#fd5202] transition-all duration-300 hover:border-[#fd5202] hover:bg-[#fd5202]/10"
                     aria-label="Share episode"
                   >
-                    <Share2 className="w-6 h-6" />
+                    <Share2 className="w-5 h-5" />
                   </Button>
                 </div>
 
-                <Separator className="bg-linear-to-r from-transparent via-slate-200 to-transparent" />
+                <Separator className="bg-gray-200" />
 
                 {peopleInvolved && peopleInvolved.trim() !== '' && (
-                  <div className="relative overflow-hidden bg-linear-to-br from-slate-50 via-white to-slate-50/50 p-6 rounded-3xl border border-slate-200/60">
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-[#fd5202]/5 rounded-full -translate-y-16 translate-x-16"></div>
-                    <div className="flex items-start gap-4 relative z-10">
-                      <div className="w-12 h-12 bg-linear-to-br from-[#fd5202] to-[#fd5202]/80 rounded-2xl flex items-center justify-center shrink-0">
-                        <Users className="w-6 h-6 text-white" />
+                  <div className="rounded-[3px] border border-gray-200 bg-[#f4f4f7] p-6">
+                    <div className="flex items-start gap-4">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[2px] bg-[#1a166b]">
+                        <Users className="w-6 h-6 text-[#fd5202]" />
                       </div>
                       <div>
-                        <h3 className="font-bold text-2xl text-slate-900 mb-2">Contributors</h3>
-                        <p className="text-slate-700 font-medium text-lg">{peopleInvolved}</p>
+                        <h3 className="mb-1 font-display text-sm font-bold uppercase tracking-wide text-[#1a166b]">
+                          Contributors
+                        </h3>
+                        <p className="text-lg font-medium text-gray-700">{peopleInvolved}</p>
                       </div>
                     </div>
                   </div>
@@ -205,8 +205,13 @@ export const PodcastDetailsSheet: React.FC<PodcastDetailsSheetProps> = ({
 
                 {categories && categories.length > 0 && (
                   <div>
-                    <h3 className="font-bold text-xl text-slate-900 mb-4">Categories</h3>
-                    <div className="flex flex-wrap gap-3">
+                    <div className="mb-4 flex items-center gap-2.5">
+                      <span className="h-5 w-1.5 bg-[#fd5202]" />
+                      <h3 className="font-display text-sm font-bold uppercase tracking-wide text-[#1a166b]">
+                        Categories
+                      </h3>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
                       {categories.map((category, index) => {
                         const label = isCategoryDoc(category)
                           ? category.name || 'Category'
@@ -218,7 +223,7 @@ export const PodcastDetailsSheet: React.FC<PodcastDetailsSheetProps> = ({
                         return (
                           <Badge
                             key={categoryKey}
-                            className="bg-linear-to-r from-[#fd5202]/15 via-[#fd5202]/10 to-[#fd5202]/5 text-[#fd5202] border-[#fd5202]/30 hover:from-[#fd5202]/25 hover:via-[#fd5202]/20 hover:to-[#fd5202]/10 hover:border-[#fd5202]/50 transition-all duration-300 px-4 py-2 text-sm font-semibold rounded-xl"
+                            className="rounded-[2px] border-[#fd5202]/30 bg-[#fd5202]/10 px-3 py-1.5 text-sm font-semibold text-[#fd5202] transition-all duration-300 hover:bg-[#fd5202]/20"
                           >
                             {label}
                           </Badge>
@@ -229,44 +234,45 @@ export const PodcastDetailsSheet: React.FC<PodcastDetailsSheetProps> = ({
                 )}
 
                 {podcast.description && podcast.description.trim() !== '' && (
-                  <div className="relative overflow-hidden bg-linear-to-br from-amber-50/50 via-white to-orange-50/30 p-6 rounded-3xl border border-amber-200/40">
-                    <div className="absolute bottom-0 left-0 w-24 h-24 bg-amber-100/50 rounded-full translate-y-12 -translate-x-12"></div>
-                    <h3 className="font-bold text-xl text-slate-900 mb-4 relative z-10">
-                      About This Episode
-                    </h3>
-                    <p className="text-slate-700 leading-relaxed text-lg relative z-10">
-                      {podcast.description}
-                    </p>
+                  <div className="rounded-[3px] border border-gray-200 border-l-[3px] border-l-[#fd5202] bg-white p-6">
+                    <div className="mb-4 flex items-center gap-2.5">
+                      <span className="h-5 w-1.5 bg-[#fd5202]" />
+                      <h3 className="font-display text-sm font-bold uppercase tracking-wide text-[#1a166b]">
+                        About This Episode
+                      </h3>
+                    </div>
+                    <p className="text-lg leading-relaxed text-gray-700">{podcast.description}</p>
                   </div>
                 )}
 
                 {playlistDoc && (
-                  <div className="relative overflow-hidden bg-linear-to-br from-[#fd5202]/8 via-[#fd5202]/4 to-transparent p-6 rounded-3xl border border-[#fd5202]/25">
-                    <div className="absolute top-0 left-0 w-40 h-40 bg-[#fd5202]/10 rounded-full -translate-y-20 -translate-x-20"></div>
-                    <div className="relative z-10">
-                      <h3 className="font-bold text-xl text-slate-900 mb-3">Playlist</h3>
-                      <div className="bg-white/60 backdrop-blur-sm p-4 rounded-2xl border border-white/40">
-                        <p className="font-bold text-[#fd5202] text-lg">{playlistDoc.name}</p>
-                        {/* Playlist description removed */}
-                      </div>
+                  <div className="rounded-[3px] border border-gray-200 bg-[#f4f4f7] p-6">
+                    <h3 className="mb-3 font-display text-sm font-bold uppercase tracking-wide text-[#1a166b]">
+                      Playlist
+                    </h3>
+                    <div className="rounded-[3px] border border-gray-200 bg-white p-4">
+                      <p className="font-serif text-lg font-bold text-[#fd5202]">{playlistDoc.name}</p>
+                      {/* Playlist description removed */}
                     </div>
                   </div>
                 )}
 
-                <div className="bg-linear-to-br from-slate-900 via-slate-800 to-slate-900 p-6 rounded-3xl text-white">
-                  <h3 className="font-bold text-lg mb-4 text-slate-200">Episode Metadata</h3>
+                <div className="rounded-[3px] bg-[#1a166b] p-6 text-white">
+                  <h3 className="mb-4 font-display text-sm font-bold uppercase tracking-wide text-white/70">
+                    Episode Metadata
+                  </h3>
                   <div className="grid grid-cols-1 gap-3 text-sm">
                     {podcast.publishedAt && (
-                      <div className="flex justify-between items-center py-2 border-b border-slate-700/50">
-                        <span className="text-slate-400">Published</span>
+                      <div className="flex justify-between items-center py-2 border-b border-white/10">
+                        <span className="text-white/50">Published</span>
                         <span className="font-semibold text-white">
                           {formatDate(podcast.publishedAt)}
                         </span>
                       </div>
                     )}
                     {Number(podcast.playCount) > 0 && (
-                      <div className="flex justify-between items-center py-2 border-b border-slate-700/50">
-                        <span className="text-slate-400">Total Plays</span>
+                      <div className="flex justify-between items-center py-2 border-b border-white/10">
+                        <span className="text-white/50">Total Plays</span>
                         <span className="font-semibold text-white">
                           {Number(podcast.playCount).toLocaleString()}
                         </span>
@@ -274,7 +280,7 @@ export const PodcastDetailsSheet: React.FC<PodcastDetailsSheetProps> = ({
                     )}
                     {podcast.episodeNumber && (
                       <div className="flex justify-between items-center py-2">
-                        <span className="text-slate-400">Episode Number</span>
+                        <span className="text-white/50">Episode Number</span>
                         <span className="font-semibold text-white">#{podcast.episodeNumber}</span>
                       </div>
                     )}
@@ -282,27 +288,29 @@ export const PodcastDetailsSheet: React.FC<PodcastDetailsSheetProps> = ({
                 </div>
 
                 {podcast.externalLinks && podcast.externalLinks.length > 0 && (
-                  <div className="relative overflow-hidden bg-linear-to-br from-blue-50/50 via-white to-indigo-50/30 p-6 rounded-3xl border border-blue-200/40">
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-blue-100/30 rounded-full -translate-y-16 translate-x-16"></div>
-                    <h3 className="font-bold text-xl text-slate-900 mb-4 relative z-10">
-                      Related Links
-                    </h3>
-                    <div className="space-y-3 relative z-10">
+                  <div className="rounded-[3px] border border-gray-200 bg-white p-6">
+                    <div className="mb-4 flex items-center gap-2.5">
+                      <span className="h-5 w-1.5 bg-[#fd5202]" />
+                      <h3 className="font-display text-sm font-bold uppercase tracking-wide text-[#1a166b]">
+                        Related Links
+                      </h3>
+                    </div>
+                    <div className="space-y-3">
                       {podcast.externalLinks.map((link, index) => (
                         <div
                           key={link.id ?? `${link.url}-${index}`}
-                          className="bg-white/60 backdrop-blur-sm p-4 rounded-2xl border border-white/40"
+                          className="rounded-[3px] border border-gray-200 bg-[#f4f4f7] p-4"
                         >
                           <a
                             href={safeHref(link.url)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-semibold text-blue-600 hover:text-blue-800 transition-colors"
+                            className="font-semibold text-[#fd5202] transition-colors hover:text-[#c43d02]"
                           >
                             {link.title}
                           </a>
                           {link.description && (
-                            <p className="text-slate-600 text-sm mt-1">{link.description}</p>
+                            <p className="mt-1 text-sm text-gray-600">{link.description}</p>
                           )}
                         </div>
                       ))}

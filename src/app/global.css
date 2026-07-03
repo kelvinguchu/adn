@@ -4,6 +4,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --font-display: var(--font-archivo), 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), 'Fraunces', Georgia, 'Times New Roman', serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -51,21 +53,21 @@
 }
 
 .article-content h1 {
-  @apply text-3xl md:text-4xl font-bold mt-8 mb-4;
+  @apply font-serif text-3xl md:text-4xl font-black text-[#1a166b] mt-8 mb-4;
 }
 
 .article-content h2 {
-  @apply text-2xl md:text-3xl font-semibold mt-7 mb-3;
+  @apply font-serif text-2xl md:text-3xl font-bold text-[#1a166b] mt-7 mb-3;
 }
 
 .article-content h3 {
-  @apply text-xl md:text-2xl font-medium mt-6 mb-3;
+  @apply font-serif text-xl md:text-2xl font-bold text-[#1a166b] mt-6 mb-3;
 }
 
 .article-content h4,
 .article-content h5,
 .article-content h6 {
-  @apply text-lg md:text-xl font-medium mt-5 mb-2;
+  @apply font-serif text-lg md:text-xl font-bold text-[#1a166b] mt-5 mb-2;
 }
 
 .article-content p {
@@ -90,7 +92,7 @@
 }
 
 .article-content a {
-  @apply text-blue-600 hover:text-blue-800 underline underline-offset-2 transition-colors;
+  @apply text-[#fd5202] hover:text-[#c43d02] underline underline-offset-2 transition-colors;
 }
 
 .article-content blockquote {
@@ -148,7 +150,7 @@
 
 .custom-ol li::before {
   content: counter(item);
-  @apply absolute left-0 top-0 flex items-center justify-center w-6 h-6 bg-blue-100 text-blue-600 rounded-full text-sm font-medium;
+  @apply absolute left-0 top-0 flex items-center justify-center w-6 h-6 bg-[#fd5202]/10 text-[#fd5202] rounded-full text-sm font-medium;
 }
 
 .custom-ul {
@@ -161,7 +163,7 @@
 
 .custom-ul li::before {
   content: '';
-  @apply absolute left-0 top-[0.6em] w-2 h-2 bg-blue-400 rounded-full;
+  @apply absolute left-0 top-[0.6em] w-2 h-2 bg-[#fd5202] rounded-full;
 }
 
 /* Code snippet styling */
@@ -176,18 +178,27 @@
 
 /* Link hover effects */
 .article-content a:hover {
-  @apply text-blue-700 decoration-blue-300;
+  @apply text-[#c43d02] decoration-[#fd5202]/40;
 }
 
 /* Enhance anchor links */
 .article-content h2 a,
 .article-content h3 a {
-  @apply no-underline text-inherit hover:text-blue-700 transition-colors;
+  @apply no-underline text-inherit hover:text-[#fd5202] transition-colors;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  a[href],
+  label[for],
+  summary,
+  select {
+    cursor: pointer;
   }
 }
 
@@ -275,4 +286,39 @@
 
 .eid-particle {
   animation: eid-float 5s ease-in-out infinite;
+}
+
+/* Broadcast headline ticker */
+@keyframes adn-ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  animation: adn-ticker 45s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* Hide scrollbar for horizontal reels while keeping scroll */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Wider content shell across the site */
+@utility container {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 90rem;
 }

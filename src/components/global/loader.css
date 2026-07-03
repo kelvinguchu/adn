@@ -1,13 +1,50 @@
-/* HTML: <div class="loader"></div> */
-.loader {
-  width: 50px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #fd5202;
-  -webkit-mask: radial-gradient(circle closest-side at 50% 40%,#0000 94%, #000);
-  transform-origin: 50% 40%;
-  animation: l25 1s infinite linear;
+/* ADN Broadcast loader — on-air equalizer bars */
+.adn-loader {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 40px;
 }
-@keyframes l25 {
-  100% {transform: rotate(1turn)}
+
+.adn-loader span {
+  display: block;
+  width: 6px;
+  height: 100%;
+  background: #1a166b;
+  transform-origin: bottom center;
+  animation: adn-bars 1.1s ease-in-out infinite;
+}
+
+.adn-loader span:nth-child(1) {
+  animation-delay: -0.44s;
+}
+.adn-loader span:nth-child(2) {
+  background: #fd5202;
+  animation-delay: -0.33s;
+}
+.adn-loader span:nth-child(3) {
+  animation-delay: -0.22s;
+}
+.adn-loader span:nth-child(4) {
+  background: #fd5202;
+  animation-delay: -0.11s;
+}
+.adn-loader span:nth-child(5) {
+  animation-delay: 0s;
+}
+
+@keyframes adn-bars {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adn-loader span {
+    animation-duration: 2.2s;
+  }
 }

@@ -215,7 +215,7 @@ export const VideoHero: React.FC<VideoHeroProps> = ({ video }) => {
   return (
     <div className="flex flex-col gap-4">
       {/* Video Player Container - Edge-to-edge on mobile, contained on desktop */}
-      <div className="sticky top-[105px] lg:top-0 z-50 lg:relative aspect-video w-full overflow-hidden bg-black lg:rounded-xl">
+      <div className="sticky top-[105px] lg:top-0 z-50 lg:relative aspect-video w-full overflow-hidden bg-black lg:rounded-[3px]">
         {video.url ? (
           <video
             ref={videoRef}
@@ -231,30 +231,34 @@ export const VideoHero: React.FC<VideoHeroProps> = ({ video }) => {
             Your browser does not support embedded videos.
           </video>
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#b01c14]/20 to-[#b01c14]/5 text-white">
+          <div className="flex h-full w-full items-center justify-center bg-[#1a166b] font-display text-sm font-bold uppercase tracking-widest text-white/60">
             Video unavailable
           </div>
         )}
       </div>
 
       {/* Video Info - Add padding on mobile */}
-      <div className="px-4 lg:px-0 w-full">
-        <h1 className="text-xl font-bold text-gray-900 sm:text-2xl line-clamp-2">{video.title}</h1>
+      <div className="w-full px-4 lg:px-0">
+        <h1 className="line-clamp-2 font-serif text-2xl font-black leading-tight tracking-tight text-[#1a166b] sm:text-3xl">
+          {video.title}
+        </h1>
 
-        <div className="mt-2 flex flex-wrap items-center gap-4 text-sm text-gray-600">
-          <div className="flex items-center gap-2">
-            <Eye className="h-4 w-4" />
-            <span>{viewCount} views</span>
-          </div>
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+          <span className="flex items-center gap-1.5 font-display text-[11px] font-bold uppercase tracking-wider text-gray-500">
+            <Eye className="h-4 w-4 text-[#fd5202]" />
+            {viewCount} Views
+          </span>
           <button
             onClick={handleToggleLike}
             disabled={isUpdatingLike || isLoadingUser}
-            className={`flex items-center gap-2 px-3 py-1.5 rounded-full transition-colors ${
-              isLiked ? 'bg-red-50 text-[#b01c14]' : 'hover:bg-gray-100'
+            className={`flex items-center gap-1.5 rounded-[3px] px-3 py-1.5 font-display text-xs font-bold uppercase tracking-wide transition-colors ${
+              isLiked
+                ? 'bg-[#fd5202]/10 text-[#fd5202]'
+                : 'text-gray-500 hover:bg-gray-100 hover:text-[#fd5202]'
             }`}
           >
             <ThumbsUp className={`h-4 w-4 ${isLiked ? 'fill-current' : ''}`} />
-            <span>{likeCount}</span>
+            {likeCount}
           </button>
           <MediaShare
             title={video.title}
@@ -262,39 +266,37 @@ export const VideoHero: React.FC<VideoHeroProps> = ({ video }) => {
             description={fullText}
             buttonVariant="ghost"
             buttonSize="sm"
-            className="gap-2 rounded-full hover:bg-gray-100"
+            className="gap-1.5 rounded-[3px] hover:bg-gray-100"
             showLabel={true}
             iconSize={16}
           />
         </div>
 
         {/* Description Box */}
-        <div className="mt-4 rounded-xl bg-gray-50 p-4 text-sm text-gray-800">
-          <div className="flex gap-2 font-semibold text-gray-900 mb-2">
-            <span>{publishedAgo}</span>
-            {/* Add hashtags here if available */}
-            {/* <span className="text-blue-600">#Somalia #News</span> */}
+        <div className="mt-5 border-l-[3px] border-[#fd5202] bg-[#f4f4f7] p-4 text-sm text-gray-700">
+          <div className="mb-2 font-display text-[11px] font-bold uppercase tracking-wider text-[#fd5202]">
+            {publishedAgo}
           </div>
 
           {isDescriptionExpanded ? (
-            <div className="animate-in fade-in duration-300">
+            <div className="article-content animate-in fade-in duration-300">
               <RichTextRenderer content={descriptionContent} />
               <button
                 onClick={() => setIsDescriptionExpanded(false)}
-                className="mt-2 text-[#b01c14] font-semibold hover:underline flex items-center gap-1"
+                className="mt-3 flex items-center gap-1 font-display text-xs font-bold uppercase tracking-wide text-[#fd5202] hover:underline"
               >
                 Show less <ChevronUp className="h-4 w-4" />
               </button>
             </div>
           ) : (
             <div>
-              <p className="leading-relaxed line-clamp-3 text-gray-700">
+              <p className="line-clamp-3 leading-relaxed text-gray-700">
                 {fullText || 'No description available.'}
               </p>
               {fullText.length > 50 && (
                 <button
                   onClick={() => setIsDescriptionExpanded(true)}
-                  className="text-[#b01c14] font-semibold hover:underline inline-flex items-center gap-0.5 mt-1"
+                  className="mt-1.5 inline-flex items-center gap-0.5 font-display text-xs font-bold uppercase tracking-wide text-[#fd5202] hover:underline"
                 >
                   Show more <ChevronDown className="h-3 w-3" />
                 </button>

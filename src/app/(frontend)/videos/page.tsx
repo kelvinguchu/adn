@@ -38,29 +38,39 @@ export default async function VideosPage({ searchParams }: Readonly<VideosPagePr
   const videos = await getVideos({ searchTerm, limit: 24 })
 
   return (
-    <main className="min-h-screen bg-gray-50 pb-16">
-      <div className="container mx-auto px-4 pt-6">
-        <div className="flex flex-col items-start justify-between gap-4 border-b border-gray-200 pb-6 lg:flex-row lg:items-center">
+    <main className="min-h-screen bg-[#f4f4f7] pb-16">
+      <section className="bg-[#1a166b]">
+        <div className="container mx-auto flex flex-col gap-6 px-4 py-10 sm:py-14 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">Videos</h1>
-            <p className="text-sm text-gray-500">
+            <span className="mb-3 flex items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.25em] text-[#fd5202]">
+              <span className="h-2 w-2 bg-[#fd5202]" />
+              Watch
+            </span>
+            <h1 className="font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight text-white sm:text-5xl md:text-6xl">
+              Videos
+            </h1>
+            <p className="mt-4 max-w-xl text-sm text-white/60 sm:text-base">
               In-depth visual explainers, interviews, and on-the-ground reportage.
             </p>
           </div>
-          <div className="w-full max-w-lg">
+          <div className="w-full lg:max-w-md">
             <VideoSearchBar defaultValue={searchTerm} />
           </div>
         </div>
+      </section>
 
+      <div className="container mx-auto px-4 pt-8 sm:pt-10">
         {videos.docs.length === 0 ? (
-          <div className="mt-16 rounded-3xl border border-dashed border-gray-200 bg-white/80 p-12 text-center shadow-sm">
-            <p className="text-lg font-semibold text-gray-900">No videos yet</p>
+          <div className="border border-dashed border-gray-300 bg-white p-12 text-center">
+            <p className="font-display text-lg font-extrabold uppercase tracking-tight text-[#1a166b]">
+              No videos yet
+            </p>
             <p className="mt-2 text-sm text-gray-500">
               Try a different search or check back soon for fresh coverage.
             </p>
           </div>
         ) : (
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3">
             {videos.docs.map((video) => (
               <VideoCard key={video.id} video={video} />
             ))}

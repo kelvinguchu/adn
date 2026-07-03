@@ -128,9 +128,13 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
   return (
     <div className={`newsletter-signup ${className}`}>
       <div className="space-y-4">
-        <div className="text-center space-y-2">
-          <h3 className="text-2xl font-bold">{title}</h3>
-          <p className="text-muted-foreground">{description}</p>
+        <div className="space-y-2 text-center">
+          <span className="inline-flex items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.25em] text-[#fd5202]">
+            <span className="h-2 w-2 bg-[#fd5202]" />
+            Newsletter
+          </span>
+          <h3 className="font-serif text-2xl font-black tracking-tight text-[#1a166b]">{title}</h3>
+          <p className="text-gray-600">{description}</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -145,6 +149,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
                   disabled={isLoading}
+                  className="rounded-[3px]"
                 />
               </div>
               <div className="space-y-2">
@@ -156,6 +161,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
                   disabled={isLoading}
+                  className="rounded-[3px]"
                 />
               </div>
             </div>
@@ -171,10 +177,15 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
               onChange={(e) => setEmail(e.target.value)}
               required
               disabled={isLoading}
+              className="rounded-[3px]"
             />
           </div>
 
-          <Button type="submit" className="w-full" disabled={isLoading || !email.trim()}>
+          <Button
+            type="submit"
+            className="w-full rounded-[3px] bg-[#fd5202] font-display font-bold uppercase tracking-wide hover:bg-[#c43d02]"
+            disabled={isLoading || !email.trim()}
+          >
             {isLoading ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -188,7 +199,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
 
         {message && (
           <Alert
-            className={`${
+            className={`rounded-[3px] ${
               message.type === 'success'
                 ? 'border-green-200 bg-green-50'
                 : message.type === 'error'

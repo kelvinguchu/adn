@@ -39,7 +39,7 @@ export function RSSLink({ category, className = '', children }: RSSLinkProps) {
   return (
     <a
       href={feedUrl}
-      className={`inline-flex items-center gap-2 text-orange-600 hover:text-orange-700 transition-colors ${className}`}
+      className={`inline-flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wide text-[#fd5202] transition-colors hover:text-[#c43d02] ${className}`}
       title="Subscribe to RSS feed"
       target="_blank"
       rel="noopener noreferrer"
@@ -72,12 +72,12 @@ export function RSSButton({
 }: RSSButtonProps) {
   const feedUrl = category ? `/rss/${category}` : '/rss.xml'
   
-  const baseClasses = 'inline-flex items-center gap-2 font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2'
-  
+  const baseClasses = 'inline-flex items-center gap-2 font-display font-bold uppercase tracking-wide rounded-[3px] transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2'
+
   const variantClasses = {
-    primary: 'bg-orange-600 text-white hover:bg-orange-700 focus:ring-orange-500',
-    secondary: 'bg-gray-100 text-gray-900 hover:bg-gray-200 focus:ring-gray-500',
-    outline: 'border border-orange-600 text-orange-600 hover:bg-orange-50 focus:ring-orange-500'
+    primary: 'bg-[#fd5202] text-white hover:bg-[#c43d02] focus:ring-[#fd5202]',
+    secondary: 'bg-[#1a166b] text-white hover:bg-[#151257] focus:ring-[#1a166b]',
+    outline: 'border border-[#fd5202] text-[#fd5202] hover:bg-[#fd5202]/10 focus:ring-[#fd5202]'
   }
   
   const sizeClasses = {

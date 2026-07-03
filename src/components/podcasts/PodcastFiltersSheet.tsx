@@ -48,10 +48,10 @@ export const PodcastFiltersSheet: React.FC<PodcastFiltersSheetProps> = ({
     <Sheet>
       <SheetTrigger asChild>
         <button
-          className="fixed bottom-4 left-4 z-50 bg-white rounded-lg shadow-2xl border border-gray-200 transition-all duration-300 w-16 h-16 flex items-center justify-center group hover:scale-105 cursor-pointer"
+          className="fixed bottom-4 left-4 z-50 bg-white rounded-[3px] shadow-2xl border border-gray-200 transition-all duration-300 w-16 h-16 flex items-center justify-center group hover:scale-105 cursor-pointer"
           aria-label="Filter Podcasts"
         >
-          <div className="w-12 h-12 flex items-center justify-center bg-[#fd5202] group-hover:bg-[#c43d02] text-white rounded-lg transition-colors">
+          <div className="w-12 h-12 flex items-center justify-center bg-[#fd5202] group-hover:bg-[#c43d02] text-white rounded-[2px] transition-colors">
             <SlidersHorizontal className="w-6 h-6" />
           </div>
         </button>
@@ -68,10 +68,12 @@ export const PodcastFiltersSheet: React.FC<PodcastFiltersSheetProps> = ({
 
         <div className="flex flex-col h-full">
           {/* Simple Header */}
-          <div className="bg-[#fd5202] p-4">
+          <div className="bg-[#1a166b] p-4 border-b-2 border-[#fd5202]">
             <div className="flex items-center gap-2">
-              <Filter className="w-5 h-5 text-white" />
-              <h2 className="text-lg font-semibold text-white">Filters</h2>
+              <Filter className="w-5 h-5 text-[#fd5202]" />
+              <h2 className="font-display text-base font-bold uppercase tracking-wide text-white">
+                Filters
+              </h2>
             </div>
           </div>
 
@@ -80,9 +82,9 @@ export const PodcastFiltersSheet: React.FC<PodcastFiltersSheetProps> = ({
             <div className="p-4 space-y-4">
               {/* Category Filter */}
               <div className="space-y-2">
-                <label htmlFor="category-select" className="text-sm font-medium text-slate-700">Category</label>
+                <label htmlFor="category-select" className="text-sm font-medium text-[#1a166b]">Category</label>
                 <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                  <SelectTrigger id="category-select" className="h-10">
+                  <SelectTrigger id="category-select" className="h-10 rounded-[3px]">
                     <SelectValue placeholder="All categories" />
                   </SelectTrigger>
                   <SelectContent>
@@ -98,9 +100,9 @@ export const PodcastFiltersSheet: React.FC<PodcastFiltersSheetProps> = ({
 
               {/* Series Filter */}
               <div className="space-y-2">
-                <label htmlFor="series-select" className="text-sm font-medium text-slate-700">Series</label>
+                <label htmlFor="series-select" className="text-sm font-medium text-[#1a166b]">Series</label>
                 <Select value={selectedSeries} onValueChange={setSelectedSeries}>
-                  <SelectTrigger id="series-select" className="h-10">
+                  <SelectTrigger id="series-select" className="h-10 rounded-[3px]">
                     <SelectValue placeholder="All series" />
                   </SelectTrigger>
                   <SelectContent>
@@ -116,14 +118,14 @@ export const PodcastFiltersSheet: React.FC<PodcastFiltersSheetProps> = ({
 
               {/* Sort Filter */}
               <div className="space-y-2">
-                <label htmlFor="sort-select" className="text-sm font-medium text-slate-700">Sort by</label>
+                <label htmlFor="sort-select" className="text-sm font-medium text-[#1a166b]">Sort by</label>
                 <Select
                   value={sortBy}
                   onValueChange={(value) =>
                     setSortBy(value as 'newest' | 'oldest' | 'duration' | 'popularity')
                   }
                 >
-                  <SelectTrigger id="sort-select" className="h-10">
+                  <SelectTrigger id="sort-select" className="h-10 rounded-[3px]">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -137,8 +139,10 @@ export const PodcastFiltersSheet: React.FC<PodcastFiltersSheetProps> = ({
 
               {/* Active Filters */}
               {hasActiveFilters && (
-                <div className="space-y-2 pt-4 border-t border-slate-200">
-                  <div className="text-sm font-medium text-slate-700">Active Filters</div>
+                <div className="space-y-2 pt-4 border-t border-gray-200">
+                  <div className="font-display text-xs font-bold uppercase tracking-wide text-[#1a166b]">
+                    Active Filters
+                  </div>
                   <div className="flex flex-wrap gap-2">
                     {searchTerm && (
                       <Badge variant="secondary" className="text-xs">
@@ -179,7 +183,7 @@ export const PodcastFiltersSheet: React.FC<PodcastFiltersSheetProps> = ({
                     onClick={clearFilters}
                     variant="outline"
                     size="sm"
-                    className="w-full mt-3"
+                    className="w-full mt-3 rounded-[3px] border-gray-200 hover:border-[#fd5202] hover:text-[#fd5202]"
                   >
                     <X className="w-4 h-4 mr-2" />
                     Clear All

@@ -4,13 +4,25 @@ const TermsAndConditions: React.FC = () => {
   return (
     <div className="bg-white">
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-slate-900 to-slate-800 py-16 sm:py-20">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
+      <section className="relative overflow-hidden border-b-2 border-[#fd5202] bg-[#1a166b] py-16 sm:py-20">
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -right-6 bottom-0 select-none font-display text-[20vw] font-black leading-[0.7] tracking-tighter text-white/[0.04]"
+        >
+          ADN
+        </span>
+        <div className="container relative z-10 mx-auto px-4">
+          <div className="mx-auto max-w-4xl text-center">
+            <span className="mb-4 inline-flex items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.3em] text-[#fd5202]">
+              <span className="h-2 w-2 bg-[#fd5202]" />
+              Legal
+            </span>
+            <h1 className="mb-4 font-serif text-3xl font-black tracking-tight text-white sm:text-4xl md:text-5xl">
               Terms and Conditions
             </h1>
-            <p className="text-lg sm:text-xl text-gray-300">Last updated: June 03, 2025</p>
+            <p className="font-display text-xs font-bold uppercase tracking-[0.2em] text-white/50">
+              Last updated: June 03, 2025
+            </p>
           </div>
         </div>
       </section>
@@ -33,37 +45,37 @@ const TermsAndConditions: React.FC = () => {
               </p>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#fd5202] pb-2">
+            <h2 className="mb-6 border-l-4 border-[#fd5202] pl-3 font-serif text-2xl font-bold text-[#1a166b] sm:text-3xl">
               Definitions
             </h2>
 
             <ul className="space-y-4 mb-8">
-              <li className="bg-gray-50 p-4 rounded-lg">
+              <li className="rounded-[3px] border-l-[3px] border-[#fd5202] bg-[#f4f4f7] p-4">
                 <p>
                   <strong className="text-[#fd5202]">Service</strong> refers to the ADN TV News
                   website operated by ADN TV News.
                 </p>
               </li>
-              <li className="bg-gray-50 p-4 rounded-lg">
+              <li className="rounded-[3px] border-l-[3px] border-[#fd5202] bg-[#f4f4f7] p-4">
                 <p>
                   <strong className="text-[#fd5202]">Terms</strong> refer to these Terms and
                   Conditions that form the entire agreement between you and ADN TV News
                   regarding the use of the Service.
                 </p>
               </li>
-              <li className="bg-gray-50 p-4 rounded-lg">
+              <li className="rounded-[3px] border-l-[3px] border-[#fd5202] bg-[#f4f4f7] p-4">
                 <p>
                   <strong className="text-[#fd5202]">User</strong> refers to the individual
                   accessing or using the Service.
                 </p>
               </li>
-              <li className="bg-gray-50 p-4 rounded-lg">
+              <li className="rounded-[3px] border-l-[3px] border-[#fd5202] bg-[#f4f4f7] p-4">
                 <p>
                   <strong className="text-[#fd5202]">Account</strong> refers to a unique account
                   created for you to access our Service or parts of our Service.
                 </p>
               </li>
-              <li className="bg-gray-50 p-4 rounded-lg">
+              <li className="rounded-[3px] border-l-[3px] border-[#fd5202] bg-[#f4f4f7] p-4">
                 <p>
                   <strong className="text-[#fd5202]">Content</strong> refers to content such as
                   text, images, or other information that can be posted, uploaded, linked to or
@@ -72,11 +84,11 @@ const TermsAndConditions: React.FC = () => {
               </li>
             </ul>
 
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#fd5202] pb-2">
+            <h2 className="mb-6 border-l-4 border-[#fd5202] pl-3 font-serif text-2xl font-bold text-[#1a166b] sm:text-3xl">
               User Accounts
             </h2>
 
-            <h3 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-4">
+            <h3 className="mb-4 font-serif text-xl font-bold text-[#1a166b] sm:text-2xl">
               Account Creation
             </h3>
             <p className="text-gray-600 leading-relaxed mb-4">
@@ -92,7 +104,7 @@ const TermsAndConditions: React.FC = () => {
               <li>Notify us immediately of any unauthorized use of your account</li>
             </ul>
 
-            <h3 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-4">
+            <h3 className="mb-4 font-serif text-xl font-bold text-[#1a166b] sm:text-2xl">
               Account Responsibilities
             </h3>
             <p className="text-gray-600 leading-relaxed mb-4">You are responsible for:</p>
@@ -104,19 +116,19 @@ const TermsAndConditions: React.FC = () => {
               <li>Complying with all applicable laws and regulations</li>
             </ul>
 
-            <div className="bg-amber-50 border-l-4 border-amber-400 p-6 mb-8">
-              <h5 className="font-semibold text-gray-800 mb-2">Account Termination</h5>
+            <div className="rounded-[3px] border-l-[3px] border-amber-400 bg-amber-50 p-6 mb-8">
+              <h5 className="mb-2 font-display text-sm font-bold uppercase tracking-wide text-[#1a166b]">Account Termination</h5>
               <p className="text-gray-600">
                 We reserve the right to suspend or terminate your account at any time if you violate
                 these Terms or engage in conduct that we deem harmful to our Service or other users.
               </p>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#fd5202] pb-2">
+            <h2 className="mb-6 border-l-4 border-[#fd5202] pl-3 font-serif text-2xl font-bold text-[#1a166b] sm:text-3xl">
               Subscription Services
             </h2>
 
-            <h3 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-4">
+            <h3 className="mb-4 font-serif text-xl font-bold text-[#1a166b] sm:text-2xl">
               Subscription Plans
             </h3>
             <p className="text-gray-600 leading-relaxed mb-4">
@@ -131,10 +143,10 @@ const TermsAndConditions: React.FC = () => {
               <li>Comply with the terms specific to your subscription level</li>
             </ul>
 
-            <h3 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-4">
+            <h3 className="mb-4 font-serif text-xl font-bold text-[#1a166b] sm:text-2xl">
               Billing and Payment
             </h3>
-            <div className="bg-gray-50 p-6 rounded-lg mb-6">
+            <div className="rounded-[3px] border border-gray-200 bg-[#f4f4f7] p-6 mb-6">
               <ul className="space-y-3">
                 <li>
                   <strong className="text-[#fd5202]">Recurring Payments:</strong> Subscription fees
@@ -155,7 +167,7 @@ const TermsAndConditions: React.FC = () => {
               </ul>
             </div>
 
-            <h3 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-4">
+            <h3 className="mb-4 font-serif text-xl font-bold text-[#1a166b] sm:text-2xl">
               Cancellation and Refunds
             </h3>
             <p className="text-gray-600 leading-relaxed mb-6">
@@ -165,7 +177,7 @@ const TermsAndConditions: React.FC = () => {
               required by law.
             </p>
 
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#fd5202] pb-2">
+            <h2 className="mb-6 border-l-4 border-[#fd5202] pl-3 font-serif text-2xl font-bold text-[#1a166b] sm:text-3xl">
               Acceptable Use Policy
             </h2>
 
@@ -183,7 +195,7 @@ const TermsAndConditions: React.FC = () => {
               <li>Collecting or harvesting personal information of other users</li>
             </ul>
 
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#fd5202] pb-2">
+            <h2 className="mb-6 border-l-4 border-[#fd5202] pl-3 font-serif text-2xl font-bold text-[#1a166b] sm:text-3xl">
               Intellectual Property Rights
             </h2>
 
@@ -194,7 +206,7 @@ const TermsAndConditions: React.FC = () => {
               not be used without our prior written consent.
             </p>
 
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#fd5202] pb-2">
+            <h2 className="mb-6 border-l-4 border-[#fd5202] pl-3 font-serif text-2xl font-bold text-[#1a166b] sm:text-3xl">
               Privacy Policy
             </h2>
 
@@ -204,7 +216,7 @@ const TermsAndConditions: React.FC = () => {
               of your personal information.
             </p>
 
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#fd5202] pb-2">
+            <h2 className="mb-6 border-l-4 border-[#fd5202] pl-3 font-serif text-2xl font-bold text-[#1a166b] sm:text-3xl">
               Limitation of Liability
             </h2>
 
@@ -215,11 +227,11 @@ const TermsAndConditions: React.FC = () => {
               other intangible losses, resulting from your use of the Service.
             </p>
 
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#fd5202] pb-2">
+            <h2 className="mb-6 border-l-4 border-[#fd5202] pl-3 font-serif text-2xl font-bold text-[#1a166b] sm:text-3xl">
               Changes to Terms
             </h2>
 
-            <div className="bg-blue-50 border-l-4 border-[#fd5202] p-6 mb-8">
+            <div className="rounded-[3px] border-l-[3px] border-[#fd5202] bg-[#f4f4f7] p-6 mb-8">
               <p className="text-gray-600">
                 We reserve the right to modify or replace these Terms at any time. If a revision is
                 material, we will try to provide at least 30 days notice prior to any new terms
@@ -228,14 +240,14 @@ const TermsAndConditions: React.FC = () => {
               </p>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 border-b-2 border-[#fd5202] pb-2">
+            <h2 className="mb-6 border-l-4 border-[#fd5202] pl-3 font-serif text-2xl font-bold text-[#1a166b] sm:text-3xl">
               Contact Information
             </h2>
             <p className="text-gray-600 leading-relaxed mb-4">
               If you have any questions about these Terms and Conditions, please contact us:
             </p>
 
-            <div className="bg-gray-50 p-6 rounded-lg">
+            <div className="rounded-[3px] border border-gray-200 bg-[#f4f4f7] p-6">
               <ul className="space-y-3">
                 <li className="flex items-center">
                   <span className="font-semibold text-[#fd5202] mr-2">Email:</span>

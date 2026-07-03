@@ -60,9 +60,9 @@ export function TimelineSection({ events }: Readonly<TimelineSectionProps>) {
 
         return (
           <article key={key} className="relative group">
-            <span className="absolute -left-[29px] top-1 h-5 w-5 rounded-full bg-[#fd5202] border-4 border-white shadow-sm group-hover:scale-110 transition-transform" />
+            <span className="absolute -left-[27px] top-1 h-4 w-4 rotate-45 bg-[#fd5202] border-2 border-white shadow-sm transition-transform group-hover:scale-110" />
             <header className="space-y-1 mb-3">
-              <div className="font-semibold text-gray-900 text-base">{event.title}</div>
+              <div className="font-serif text-base font-bold text-[#1a166b]">{event.title}</div>
               <time className="text-sm text-gray-500 flex items-center gap-1">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path

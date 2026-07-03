@@ -70,28 +70,24 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ customItems, className = '' }
         }}
       />
       
-      <nav 
-        className={`bg-gray-50 border-b border-gray-200 ${className}`}
+      <nav
+        className={`border-b border-gray-200 bg-white font-display ${className}`}
         aria-label="Breadcrumb"
       >
-        <div className="container mx-auto px-4 py-3">
-          <ol className="flex items-center space-x-2 text-sm">
+        <div className="container mx-auto px-4 py-2.5">
+          <ol className="flex items-center space-x-1 text-[11px] font-semibold uppercase tracking-[0.1em]">
             {breadcrumbs.map((item, index) => (
               <li key={item.href} className="flex items-center">
-                {index > 0 && (
-                  <BiChevronRight className="w-4 h-4 text-gray-400 mx-2" />
-                )}
-                
-                {index === 0 && (
-                  <BiHome className="w-4 h-4 text-gray-500 mr-1" />
-                )}
-                
+                {index > 0 && <BiChevronRight className="mx-1.5 h-3.5 w-3.5 text-[#fd5202]/60" />}
+
+                {index === 0 && <BiHome className="mr-1.5 h-3.5 w-3.5 text-[#fd5202]" />}
+
                 {index === breadcrumbs.length - 1 ? (
-                  <span className="text-gray-900 font-medium">{item.name}</span>
+                  <span className="text-[#1a166b]">{item.name}</span>
                 ) : (
                   <Link
                     href={item.href}
-                    className="text-gray-500 hover:text-[#fd5202] transition-colors duration-200"
+                    className="text-gray-400 transition-colors duration-200 hover:text-[#fd5202]"
                   >
                     {item.name}
                   </Link>

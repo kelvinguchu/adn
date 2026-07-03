@@ -86,9 +86,9 @@ export const MarketTable: React.FC<MarketTableProps> = ({ initialData }) => {
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-sm">
-      <div className="p-4 border-b flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-        <div className="w-full sm:w-auto relative">
+    <div className="rounded-[3px] border border-gray-200 bg-white">
+      <div className="flex flex-col items-start justify-between gap-3 border-b border-gray-200 p-4 sm:flex-row sm:items-center">
+        <div className="relative w-full sm:w-auto">
           <div className="relative flex items-center">
             <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-gray-400" />
             <Input
@@ -96,13 +96,13 @@ export const MarketTable: React.FC<MarketTableProps> = ({ initialData }) => {
               placeholder="Search cryptocurrency..."
               defaultValue={searchTerm}
               onChange={handleSearch}
-              className="pl-8 h-9 bg-white shadow-sm text-sm w-full sm:w-64"
+              className="h-9 w-full rounded-[3px] border-gray-200 bg-white pl-8 text-sm focus:border-[#fd5202] focus:ring-[#fd5202]/10 sm:w-64"
             />
           </div>
         </div>
         <Select value={sortBy} onValueChange={handleSort}>
-          <SelectTrigger className="h-9 w-full sm:w-44 bg-white shadow-sm text-xs">
-            <ListFilter className="h-3.5 w-3.5 mr-1.5 text-gray-500" />
+          <SelectTrigger className="h-9 w-full rounded-[3px] border-gray-200 bg-white text-xs sm:w-44">
+            <ListFilter className="h-3.5 w-3.5 mr-1.5 text-[#fd5202]" />
             <SelectValue placeholder="Sort by" />
           </SelectTrigger>
           <SelectContent>
@@ -121,7 +121,7 @@ export const MarketTable: React.FC<MarketTableProps> = ({ initialData }) => {
       <div className="overflow-x-auto">
         <Table>
           <TableHeader>
-            <TableRow>
+            <TableRow className="bg-[#f4f4f7] hover:bg-[#f4f4f7] [&>th]:font-display [&>th]:text-[11px] [&>th]:font-bold [&>th]:uppercase [&>th]:tracking-wide [&>th]:text-[#1a166b]">
               <TableHead className="w-10">#</TableHead>
               <TableHead>Name</TableHead>
               <TableHead className="text-right">Price</TableHead>
@@ -134,8 +134,8 @@ export const MarketTable: React.FC<MarketTableProps> = ({ initialData }) => {
           </TableHeader>
           <TableBody>
             {cryptoData.map((crypto: CryptoCurrency) => (
-              <TableRow key={crypto.id} className="hover:bg-gray-50">
-                <TableCell>{crypto.rank}</TableCell>
+              <TableRow key={crypto.id} className="hover:bg-[#f4f4f7]">
+                <TableCell className="text-gray-400">{crypto.rank}</TableCell>
                 <TableCell>
                   <div className="flex items-center">
                     <Image
@@ -146,7 +146,7 @@ export const MarketTable: React.FC<MarketTableProps> = ({ initialData }) => {
                       className="w-6 h-6 mr-2"
                     />
                     <div>
-                      <span className="font-medium">{crypto.name}</span>
+                      <span className="font-semibold text-[#1a166b]">{crypto.name}</span>
                       <span className="text-gray-500 text-xs ml-2">{crypto.symbol}</span>
                     </div>
                   </div>
@@ -209,7 +209,12 @@ export const MarketTable: React.FC<MarketTableProps> = ({ initialData }) => {
                       e.preventDefault()
                       handlePageChange(number)
                     }}
-                    isActive={page === number}>
+                    isActive={page === number}
+                    className={
+                      page === number
+                        ? 'rounded-[3px] border-[#1a166b] bg-[#1a166b] text-white hover:bg-[#151257] hover:text-white'
+                        : 'rounded-[3px]'
+                    }>
                     {number}
                   </PaginationLink>
                 </PaginationItem>

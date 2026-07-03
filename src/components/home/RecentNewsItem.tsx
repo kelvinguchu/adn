@@ -27,16 +27,16 @@ export const RecentNewsItem: React.FC<RecentNewsItemProps> = ({ post, imageUrl }
       aria-label={`Read article: ${post.name}`}
     >
       <div className="flex gap-2 sm:gap-3">
-        <div className="flex-1 min-w-0">
-          <div className="mb-1 text-[10px] sm:text-xs font-medium text-gray-500 flex items-center">
-            <Clock className="h-2.5 w-2.5 sm:h-3 sm:w-3 mr-1 text-[#fd5202]" />
+        <div className="min-w-0 flex-1">
+          <div className="mb-1 flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#fd5202] sm:text-[11px]">
+            <Clock className="h-2.5 w-2.5 sm:h-3 sm:w-3" />
             <span>{mounted ? formatTimeAgo(post.createdAt) : ''}</span>
           </div>
-          <p className="mb-1 sm:mb-2 font-sans text-xs sm:text-sm font-medium text-gray-900 transition-colors group-hover:text-[#fd5202] line-clamp-2">
+          <p className="line-clamp-2 font-display text-xs font-bold leading-snug text-[#1a166b] transition-colors group-hover:text-[#fd5202] sm:text-sm">
             {post.name}
           </p>
         </div>
-        <div className="relative h-12 w-12 sm:h-16 sm:w-16 flex-shrink-0 overflow-hidden rounded-md">
+        <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-[2px] sm:h-16 sm:w-16">
           {imageUrl ? (
             <Image
               src={imageUrl}
@@ -47,13 +47,8 @@ export const RecentNewsItem: React.FC<RecentNewsItemProps> = ({ post, imageUrl }
               priority={false}
             />
           ) : (
-            <div
-              className="flex h-full w-full items-center justify-center"
-              style={{ backgroundColor: 'rgba(253, 82, 2, 0.1)' }}
-            >
-              <span className="text-[10px] sm:text-xs" style={{ color: '#fd5202' }}>
-                No image
-              </span>
+            <div className="flex h-full w-full items-center justify-center bg-[#1a166b]/5">
+              <span className="text-[10px] font-bold uppercase text-[#fd5202] sm:text-xs">ADN</span>
             </div>
           )}
         </div>

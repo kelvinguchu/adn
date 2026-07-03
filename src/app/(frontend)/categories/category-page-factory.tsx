@@ -138,7 +138,7 @@ export function createCategoryPage({ countryConfig }: CategoryPageFactoryOptions
 
     if (!countryConfig) {
       return (
-        <main className="bg-gray-50 min-h-screen">
+        <main className="bg-[#f4f4f7] min-h-screen">
           {isSportsCategory && <FootballLeagueButtons />}
           <CategoryPostsList categorySlug={category.slug} categoryName={category.name} />
         </main>
@@ -156,7 +156,7 @@ export function createCategoryPage({ countryConfig }: CategoryPageFactoryOptions
     const derivedCountrySlug = `${countryConfig.countryCode}-${category.slug}`
 
     return (
-      <main className="bg-gray-50 min-h-screen">
+      <main className="bg-[#f4f4f7] min-h-screen">
         {isSportsCategory && <FootballLeagueButtons />}
         <CountryPostsList
           countrySlug={derivedCountrySlug}

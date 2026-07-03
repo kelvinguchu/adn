@@ -15,7 +15,6 @@ import {
 } from 'react-icons/bi'
 import { IoNewspaperOutline } from 'react-icons/io5'
 import { SharePopover } from './SharePopover'
-import { PodcastAd } from '@/components/ads/PodcastAd'
 
 const renderEmptyContentMessage = () => (
   <div className="article-content prose prose-sm sm:prose-base lg:prose-lg max-w-none text-gray-800">
@@ -440,32 +439,34 @@ interface SocialFollowBannerProps {
 
 const SocialFollowBanner: React.FC<SocialFollowBannerProps> = ({ postTitle }) => {
   return (
-    <div className="mb-6 border-b border-gray-200 pb-4">
-      <div className="flex flex-wrap items-center justify-start gap-2">
+    <div className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-gray-200 pb-5">
+      <span className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#fd5202]">
+        Follow
+      </span>
+      <div className="flex flex-wrap items-center gap-1.5">
         {SOCIAL_LINKS.map((link) => (
           <a
             key={link.href}
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full transition-colors ${
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-[3px] transition-colors sm:h-9 sm:w-9 ${
               link.accent
-                ? 'bg-[#fd5202]/15 text-[#1a166b] hover:bg-[#fd5202]/25'
-                : 'bg-gray-100 hover:bg-[#fd5202]/15 hover:text-[#1a166b]'
+                ? 'bg-[#fd5202] text-white hover:bg-[#c43d02]'
+                : 'bg-[#1a166b]/[0.07] text-[#1a166b] hover:bg-[#fd5202] hover:text-white'
             }`}
             aria-label={link.label}
           >
             {link.icon}
           </a>
         ))}
-        <div className="ml-1 border-l border-gray-200 pl-2 sm:pl-3">
-          <SharePopover
-            title={postTitle}
-            buttonVariant="ghost"
-            buttonSize="icon"
-            className="h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-gray-100 hover:bg-[#fd5202]/15 hover:text-[#1a166b]"
-          />
-        </div>
+        <span className="mx-1 h-5 w-px bg-gray-200" />
+        <SharePopover
+          title={postTitle}
+          buttonVariant="ghost"
+          buttonSize="icon"
+          className="h-8 w-8 rounded-[3px] bg-[#1a166b]/[0.07] text-[#1a166b] transition-colors hover:bg-[#fd5202] hover:text-white sm:h-9 sm:w-9"
+        />
       </div>
     </div>
   )
@@ -507,27 +508,20 @@ export const ArticleBodyContent: React.FC<ArticleBodyContentProps> = ({
     hasMidRecommendations,
   )
 
-  const isSponsored = (post as { isSponsored?: boolean }).isSponsored
-
   return (
     <>
       <SocialFollowBanner postTitle={post.name} />
       {firstHalfNodes.length > 0 ? <div className="article-content">{firstHalfNodes}</div> : null}
-      {!isSponsored && (
-        <div className="my-8">
-          <PodcastAd />
-        </div>
-      )}{' '}
       {midRecommendationItems.length > 0 ? (
-        <div className="mx-auto my-6 max-w-3xl rounded-lg border border-gray-100 bg-white shadow-sm">
-          <div className="border-b border-gray-100 px-4 py-2 sm:px-5">
-            <p className="text-xs sm:text-sm font-semibold uppercase tracking-wide text-gray-500">
+        <div className="mx-auto my-8 max-w-4xl border-l-[3px] border-[#fd5202] bg-[#f4f4f7] py-2">
+          <div className="px-4 pt-2 sm:px-5">
+            <p className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#fd5202]">
               {countryContext?.countryName
                 ? `More from ${countryContext.countryName}`
                 : 'Related articles'}
             </p>
           </div>
-          <div className="divide-y divide-gray-100">
+          <div className="divide-y divide-gray-200">
             {midRecommendationItems.map((recommendation) => {
               const imageUrl = getPostImageFromLayout(recommendation.layout)
               return (
@@ -545,15 +539,15 @@ export const ArticleBodyContent: React.FC<ArticleBodyContentProps> = ({
         <div className="article-content mt-6">{secondHalfNodes}</div>
       ) : null}
       {endRecommendationItems.length > 0 ? (
-        <div className="mx-auto my-6 max-w-3xl rounded-lg border border-gray-100 bg-white shadow-sm">
-          <div className="border-b border-gray-100 px-4 py-2 sm:px-5">
-            <p className="text-xs sm:text-sm font-semibold uppercase tracking-wide text-gray-500">
+        <div className="mx-auto my-8 max-w-4xl border-l-[3px] border-[#fd5202] bg-[#f4f4f7] py-2">
+          <div className="px-4 pt-2 sm:px-5">
+            <p className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#fd5202]">
               {countryContext?.countryName
                 ? `Discover more ${countryContext.countryName} updates`
                 : 'More articles for you'}
             </p>
           </div>
-          <div className="divide-y divide-gray-100">
+          <div className="divide-y divide-gray-200">
             {endRecommendationItems.map((recommendation) => {
               const imageUrl = getPostImageFromLayout(recommendation.layout)
               return (

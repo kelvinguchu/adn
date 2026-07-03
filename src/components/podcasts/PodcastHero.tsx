@@ -249,7 +249,7 @@ export const PodcastHero: React.FC<PodcastHeroProps> = ({ podcast }) => {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="sticky top-[105px] sm:top-0 z-50 sm:relative aspect-video w-full sm:w-[90%] mx-auto overflow-hidden bg-black sm:rounded-xl">
+      <div className="sticky top-[105px] sm:top-0 z-50 sm:relative aspect-video w-full sm:w-[90%] mx-auto overflow-hidden bg-black sm:rounded-[3px]">
         {videoUrl ? (
           <video
             ref={videoRef}
@@ -281,7 +281,7 @@ export const PodcastHero: React.FC<PodcastHeroProps> = ({ podcast }) => {
               <div className="absolute inset-0 flex items-center justify-center bg-black/30 backdrop-blur-sm">
                 <Button
                   onClick={handlePlayAudio}
-                  className="h-20 w-20 rounded-full bg-[#fd5202] hover:bg-[#228ca3] text-white shadow-2xl transition-transform hover:scale-105"
+                  className="h-20 w-20 rounded-full bg-[#fd5202] hover:bg-[#c43d02] text-white shadow-2xl transition-transform hover:scale-105"
                 >
                   {isCurrentlyPlaying ? (
                     <Pause className="h-10 w-10" />
@@ -296,22 +296,25 @@ export const PodcastHero: React.FC<PodcastHeroProps> = ({ podcast }) => {
       </div>
 
       <div className="px-4 sm:px-0 w-full sm:w-[90%] mx-auto">
-        <h1 className="text-xl font-bold text-gray-900 sm:text-2xl line-clamp-2">{displayTitle}</h1>
+        <span className="flex items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.2em] text-[#fd5202]">
+          <span className="h-2 w-2 bg-[#fd5202]" />
+          Podcast
+        </span>
+        <h1 className="mt-2 font-serif text-2xl font-black leading-tight tracking-tight text-[#1a166b] sm:text-3xl line-clamp-2">
+          {displayTitle}
+        </h1>
 
-        <div className="mt-2 flex flex-wrap items-center gap-4 text-sm text-gray-600">
-          {peopleInvolved && peopleInvolved !== 'Unknown' && (
-            <>
-              <span>•</span>
-              <span className="flex items-center gap-1">
-                <Users className="w-4 h-4" />
-                {peopleInvolved}
-              </span>
-            </>
-          )}
-        </div>
+        {peopleInvolved && peopleInvolved !== 'Unknown' && (
+          <div className="mt-2 flex flex-wrap items-center gap-4 text-sm text-gray-500">
+            <span className="flex items-center gap-1.5">
+              <Users className="w-4 h-4 text-[#fd5202]" />
+              {peopleInvolved}
+            </span>
+          </div>
+        )}
 
-        <div className="mt-4 flex items-center justify-between border-b border-gray-100 pb-4">
-          <div className="flex gap-6 text-sm text-slate-600">
+        <div className="mt-4 flex items-center justify-between border-b border-gray-200 pb-4">
+          <div className="flex gap-6 text-sm text-gray-600">
             <div className="flex items-center gap-2">
               <Eye className="h-4 w-4" />
               <span className="font-medium">{playCount} Plays</span>
@@ -319,8 +322,8 @@ export const PodcastHero: React.FC<PodcastHeroProps> = ({ podcast }) => {
             <button
               onClick={handleToggleLike}
               disabled={isUpdatingLike || isLoadingUser}
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-full transition-colors ${
-                isLiked ? 'bg-[#fd5202]/10 text-[#fd5202]' : 'hover:bg-gray-100'
+              className={`flex items-center gap-2 px-3 py-1.5 rounded-[3px] transition-colors ${
+                isLiked ? 'bg-[#fd5202]/10 text-[#fd5202]' : 'hover:bg-[#f4f4f7]'
               }`}
             >
               <ThumbsUp className={`h-4 w-4 ${isLiked ? 'fill-current' : ''}`} />
@@ -333,15 +336,15 @@ export const PodcastHero: React.FC<PodcastHeroProps> = ({ podcast }) => {
             description={fullText}
             buttonVariant="ghost"
             buttonSize="sm"
-            className="gap-2 rounded-full hover:bg-gray-100"
+            className="gap-2 rounded-[3px] hover:bg-[#f4f4f7]"
             showLabel={true}
             iconSize={16}
           />
         </div>
 
         {/* Description Box */}
-        <div className="mt-4 rounded-xl bg-gray-50 p-4 text-sm text-gray-800">
-          <div className="flex gap-2 font-semibold text-gray-900 mb-2">
+        <div className="mt-4 rounded-[3px] border-l-[3px] border-[#fd5202] bg-[#f4f4f7] p-4 text-sm text-gray-800">
+          <div className="mb-2 flex gap-2 font-display text-xs font-bold uppercase tracking-wide text-[#1a166b]">
             <span>{publishedAgo}</span>
             {podcast.episodeNumber && <span>• EP {podcast.episodeNumber}</span>}
           </div>

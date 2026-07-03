@@ -13,11 +13,12 @@ export function Hero({ entry }: Readonly<HeroProps>) {
   const isPerson = entry.entryType === 'person'
 
   return (
-    <header className="rounded-xl border border-gray-200 bg-white shadow-sm overflow-hidden">
+    <header className="overflow-hidden rounded-[3px] border border-gray-200 bg-white">
+      <div className="h-1 w-full bg-[#fd5202]" />
       <div className="lg:flex lg:h-[400px]">
         {/* Image Section */}
         {imageUrl && (
-          <div className="relative w-full h-64 sm:h-80 lg:w-1/2 lg:h-full">
+          <div className="relative h-64 w-full sm:h-80 lg:h-full lg:w-1/2">
             <Image
               src={imageUrl}
               alt={getMediaAlt(entry.primaryImage, entry.name)}
@@ -30,33 +31,36 @@ export function Hero({ entry }: Readonly<HeroProps>) {
         )}
 
         {/* Content Section */}
-        <div className="p-6 space-y-4 lg:w-1/2 lg:flex lg:flex-col lg:justify-center lg:p-12">
-          {/* Badge */}
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#fd5202] px-3 py-1.5 text-sm font-semibold text-white">
+        <div className="space-y-5 p-6 lg:flex lg:w-1/2 lg:flex-col lg:justify-center lg:p-12">
+          {/* Kicker */}
+          <div className="flex items-center gap-2">
+            <span className="flex items-center gap-1.5 rounded-[2px] bg-[#fd5202] px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wide text-white">
               {isPerson ? (
                 <>
-                  <User className="h-4 w-4" />
+                  <User className="h-3.5 w-3.5" />
                   <span>Person</span>
                 </>
               ) : (
                 <>
-                  <Building2 className="h-4 w-4" />
+                  <Building2 className="h-3.5 w-3.5" />
                   <span>Business</span>
                 </>
               )}
             </span>
+            <span className="font-display text-[11px] font-bold uppercase tracking-[0.2em] text-gray-400">
+              ADNpedia
+            </span>
           </div>
 
           {/* Title */}
-          <h1 className="text-3xl font-bold leading-tight tracking-tight text-gray-900 sm:text-4xl lg:text-5xl">
+          <h1 className="font-serif text-3xl font-black leading-[1.05] tracking-tight text-[#1a166b] sm:text-4xl lg:text-5xl">
             {entry.name}
           </h1>
 
           {/* Published Date */}
           {entry.publishedDate && (
-            <div className="flex items-center gap-2 text-sm text-gray-600">
-              <Calendar className="h-4 w-4 text-gray-400" />
+            <div className="flex items-center gap-2 text-sm text-gray-500">
+              <Calendar className="h-4 w-4 text-[#fd5202]" />
               <span>
                 Published{' '}
                 {new Date(entry.publishedDate).toLocaleDateString(undefined, {

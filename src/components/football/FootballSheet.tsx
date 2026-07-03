@@ -72,18 +72,27 @@ const FootballSheet: React.FC<FootballSheetProps> = ({ children, defaultCompetit
         side="right"
         className="lg:min-w-[40vw] min-w-[95vw] p-0 overflow-hidden h-screen flex flex-col"
       >
-        <SheetHeader className="px-4 py-3 border-b shrink-0">
+        <SheetHeader className="shrink-0 border-b-2 border-[#fd5202] bg-[#1a166b] px-4 py-3">
           <div className="flex items-center">
             {selectedCompetition && (
-              <Button variant="ghost" size="icon" className="mr-2 -ml-2" onClick={handleBackToList}>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="mr-2 -ml-2 text-white hover:bg-white/10 hover:text-[#fd5202]"
+                onClick={handleBackToList}
+              >
                 <ChevronLeft className="h-5 w-5" />
               </Button>
             )}
             <div>
-              <SheetTitle>
-                {selectedCompetition ? competitionName : 'Football Standings'}
+              <span className="mb-0.5 flex items-center gap-2 font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#fd5202]">
+                <span className="h-1.5 w-1.5 bg-[#fd5202]" />
+                Football
+              </span>
+              <SheetTitle className="font-display text-base font-bold uppercase tracking-wide text-white">
+                {selectedCompetition ? competitionName : 'Standings'}
               </SheetTitle>
-              <SheetDescription>
+              <SheetDescription className="text-white/60">
                 {selectedCompetition
                   ? 'Latest standings and results'
                   : 'Select a competition to view standings'}

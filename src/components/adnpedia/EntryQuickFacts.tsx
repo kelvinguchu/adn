@@ -13,17 +13,17 @@ export function EntryQuickFacts({ entry }: Readonly<EntryQuickFactsProps>) {
   }
 
   return (
-    <section className="rounded-2xl border border-gray-200/80 bg-gradient-to-br from-white to-gray-50/50 p-6 shadow-sm">
-      <header className="mb-5 flex items-center gap-3 border-b border-gray-200/80 pb-4">
-        <div className="rounded-lg bg-[#fd5202]/10 p-2">
-          <Info className="h-5 w-5 text-[#fd5202]" />
-        </div>
-        <div>
-          <h2 className="text-lg font-semibold tracking-tight text-gray-900">Quick Facts</h2>
-          <p className="text-xs text-gray-500">Key details at a glance</p>
+    <section className="overflow-hidden rounded-[3px] border border-gray-200 bg-white shadow-[0_2px_10px_rgba(26,22,107,0.07)]">
+      <header className="flex items-center gap-3 border-b border-gray-200 bg-[#f4f4f7] px-5 py-4">
+        <span className="h-6 w-1.5 bg-[#fd5202]" />
+        <div className="flex items-center gap-2">
+          <Info className="h-4 w-4 text-[#fd5202]" />
+          <h2 className="font-display text-sm font-bold uppercase tracking-wide text-[#1a166b]">
+            Quick Facts
+          </h2>
         </div>
       </header>
-      <dl className="space-y-4">
+      <dl className="divide-y divide-gray-100 px-5">
         {entry.profileFacts.map((fact) => {
           if (!fact?.label) {
             return null
@@ -36,15 +36,12 @@ export function EntryQuickFacts({ entry }: Readonly<EntryQuickFactsProps>) {
           }
 
           return (
-            <div
-              key={fact.label}
-              className="border-b border-gray-200/60 pb-4 last:border-0 last:pb-0"
-            >
-              <dt className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gray-500">
-                <span className="h-1 w-1 rounded-full bg-[#fd5202]" />
+            <div key={fact.label} className="py-3.5">
+              <dt className="mb-1.5 flex items-center gap-2 font-display text-[11px] font-bold uppercase tracking-wider text-[#fd5202]">
+                <span className="h-1 w-1 bg-[#fd5202]" />
                 {fact.label}
               </dt>
-              <dd className={cn('text-sm leading-relaxed text-gray-900')}>{factText}</dd>
+              <dd className={cn('text-sm leading-relaxed text-[#1a166b]')}>{factText}</dd>
             </div>
           )
         })}

@@ -104,7 +104,6 @@ const CountryPostsList: React.FC<CountryPostsListProps> = ({
   countryName,
   initialPosts,
   headingTitle,
-  headingSubtitle,
   searchPlaceholder,
 }) => {
   const [searchInput, setSearchInput] = useState('')
@@ -170,70 +169,67 @@ const CountryPostsList: React.FC<CountryPostsListProps> = ({
   }
 
   const title = headingTitle ?? `${countryName} News`
-  const subtitle = headingSubtitle ?? `Latest from ${countryName}.`
   const searchPlaceholderText =
-    searchPlaceholder ?? `Search articles in ${countryName.toLowerCase()}...`
+    searchPlaceholder ?? `Search articles in ${countryName.toLowerCase()}…`
 
   return (
-    <div className="container mx-auto px-4 py-6 sm:py-8 md:py-12">
-      <div className="mb-6 sm:mb-8 md:mb-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 sm:gap-6">
-        <div>
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-sans font-bold text-gray-900 mb-1 sm:mb-2">
-            {title}
-          </h1>
-          <p className="text-gray-600 text-sm sm:text-base md:text-lg">{subtitle}</p>
-        </div>
-        <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 w-full md:w-auto">
-          <form
-            onSubmit={handleSearchSubmit}
-            className="flex items-center gap-2 w-full sm:flex-grow"
-          >
-            <div className="relative flex-grow">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 sm:h-5 sm:w-5 text-gray-400" />
-              <Input
-                name="search"
-                type="text"
-                placeholder={searchPlaceholderText}
-                value={searchInput}
-                onChange={(event) => setSearchInput(event.target.value)}
-                className="pl-9 sm:pl-10 pr-9 h-9 sm:h-10 bg-white shadow-sm text-sm"
-              />
-              {searchInput && (
-                <button
-                  type="button"
-                  onClick={handleClearSearch}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
-                  aria-label="Clear search"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              )}
+    <div>
+      <section className="border-b border-gray-200 bg-white">
+        <div className="container mx-auto flex flex-col gap-4 px-4 py-6 md:flex-row md:items-end md:justify-between md:gap-6 md:py-7">
+          <div className="flex items-center gap-3">
+            <span className="h-9 w-1.5 shrink-0 bg-[#fd5202]" />
+            <div>
+              <span className="block font-display text-[10px] font-bold uppercase tracking-[0.25em] text-[#fd5202]">
+                {countryName} Edition
+              </span>
+              <h1 className="font-display text-2xl font-extrabold uppercase leading-none tracking-tight text-[#1a166b] sm:text-3xl">
+                {title}
+              </h1>
             </div>
-            <Button
-              type="submit"
-              size="default"
-              className="h-9 sm:h-10 px-3 sm:px-4 bg-[#fd5202] hover:bg-[#d64402]"
-            >
-              <Search className="h-4 w-4 sm:h-5 sm:w-5" />
-              <span className="sr-only">Search</span>
-            </Button>
-          </form>
-          <Select value={sortBy} onValueChange={(value: SortOption) => handleSortChange(value)}>
-            <SelectTrigger className="h-9 sm:h-10 w-full sm:w-40 md:w-48 bg-white shadow-sm text-xs sm:text-sm">
-              <ListFilter className="h-3.5 w-3.5 sm:h-4 sm:w-4 mr-1.5 sm:mr-2 text-gray-500" />
-              <SelectValue placeholder="Sort by" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="-createdAt">Newest First</SelectItem>
-              <SelectItem value="createdAt">Oldest First</SelectItem>
-              <SelectItem value="name">Alphabetical (A-Z)</SelectItem>
-              <SelectItem value="-name">Alphabetical (Z-A)</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-      </div>
+          </div>
 
-      {paginatedPosts.length > 0 ? (
+          <div className="flex w-full items-center gap-2 md:w-auto">
+            <form onSubmit={handleSearchSubmit} className="min-w-0 flex-1 md:w-64 md:flex-none">
+              <div className="relative">
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                <Input
+                  name="search"
+                  type="text"
+                  placeholder={searchPlaceholderText}
+                  value={searchInput}
+                  onChange={(event) => setSearchInput(event.target.value)}
+                  className="h-10 w-full rounded-[3px] border-gray-200 bg-white pl-9 pr-9 text-sm focus-visible:ring-1 focus-visible:ring-[#fd5202]"
+                />
+                {searchInput && (
+                  <button
+                    type="button"
+                    onClick={handleClearSearch}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#fd5202]"
+                    aria-label="Clear search"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                )}
+              </div>
+            </form>
+            <Select value={sortBy} onValueChange={(value: SortOption) => handleSortChange(value)}>
+              <SelectTrigger className="h-10 w-[132px] shrink-0 rounded-[3px] border-gray-200 bg-white text-sm sm:w-40">
+                <ListFilter className="mr-1.5 h-4 w-4 shrink-0 text-gray-400" />
+                <SelectValue placeholder="Sort by" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="-createdAt">Newest First</SelectItem>
+                <SelectItem value="createdAt">Oldest First</SelectItem>
+                <SelectItem value="name">Alphabetical (A-Z)</SelectItem>
+                <SelectItem value="-name">Alphabetical (Z-A)</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+      </section>
+
+      <div className="container mx-auto px-4 py-6 sm:py-8 md:py-10">
+        {paginatedPosts.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
           {paginatedPosts.map((post) => (
             <NewsCard key={post.id} post={post} showCategories={false} />
@@ -257,11 +253,11 @@ const CountryPostsList: React.FC<CountryPostsListProps> = ({
             size="sm"
             onClick={goToPreviousPage}
             disabled={currentPage === 1}
-            className="h-8 w-8 sm:h-10 sm:w-10 p-0 hover:bg-[#fd5202]/10 hover:text-[#fd5202]"
+            className="h-9 w-9 sm:h-10 sm:w-10 p-0 rounded-[3px] border-gray-200 hover:border-[#fd5202] hover:bg-white hover:text-[#fd5202]"
           >
             <ArrowLeft className="h-4 w-4 sm:h-5 sm:w-5" />
           </Button>
-          <span className="text-xs sm:text-sm text-gray-700">
+          <span className="font-display text-xs font-bold uppercase tracking-wide text-[#1a166b]">
             Page {currentPage} of {totalPages}
           </span>
           <Button
@@ -269,12 +265,13 @@ const CountryPostsList: React.FC<CountryPostsListProps> = ({
             size="sm"
             onClick={goToNextPage}
             disabled={currentPage === totalPages}
-            className="h-8 w-8 sm:h-10 sm:w-10 p-0 hover:bg-[#fd5202]/10 hover:text-[#fd5202]"
+            className="h-9 w-9 sm:h-10 sm:w-10 p-0 rounded-[3px] border-gray-200 hover:border-[#fd5202] hover:bg-white hover:text-[#fd5202]"
           >
             <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />
           </Button>
         </div>
       )}
+      </div>
     </div>
   )
 }

@@ -138,8 +138,8 @@ const WeatherDisplay: React.FC<WeatherDisplayProps> = ({ isMobile = false }) => 
     const iconClass = isMobile ? 'mr-1.5 h-4 w-4' : 'mr-1.5 h-3.5 w-3.5'
 
     if (code === 0) return <BiSun className={`${iconClass} text-amber-500`} />
-    if (code >= 1 && code <= 3) return <BiCloud className={`${iconClass} text-gray-400`} />
-    if (code >= 45 && code <= 48) return <BiCloud className={`${iconClass} text-gray-400`} />
+    if (code >= 1 && code <= 3) return <BiCloud className={`${iconClass} text-white/55`} />
+    if (code >= 45 && code <= 48) return <BiCloud className={`${iconClass} text-white/55`} />
     if ((code >= 51 && code <= 55) || (code >= 61 && code <= 65))
       return <BiCloudRain className={`${iconClass} text-blue-400`} />
     if (code >= 56 && code <= 57) return <BiCloudDrizzle className={`${iconClass} text-blue-300`} />
@@ -172,7 +172,7 @@ const WeatherDisplay: React.FC<WeatherDisplayProps> = ({ isMobile = false }) => 
 
   if (isMobile) {
     return (
-      <div className="flex items-center text-xs text-gray-500">
+      <div className="flex items-center text-xs text-white/80">
         {weather.loading ? (
           <div className="flex items-center">
             <Skeleton className="h-4 w-4 mr-1.5 rounded-full" />
@@ -187,15 +187,15 @@ const WeatherDisplay: React.FC<WeatherDisplayProps> = ({ isMobile = false }) => 
           <div className="flex items-center flex-wrap">
             {getWeatherIcon(weather.weatherCode)}
             <span>{Math.round(weather.temperature)}°C</span>
-            <span className="mx-1 text-gray-400">•</span>
+            <span className="mx-1 text-white/55">•</span>
             <span>{getWeatherCondition(weather.weatherCode)}</span>
             <div className="w-full h-1 md:hidden"></div>
-            <BiWind className="mr-1.5 h-4 w-4 text-gray-400" />
+            <BiWind className="mr-1.5 h-4 w-4 text-white/55" />
             <span>{Math.round(weather.windSpeed)} km/h</span>
             {weather.location && (
               <>
-                <span className="mx-1 text-gray-400">•</span>
-                <BiMapPin className="mr-1 h-3.5 w-3.5 text-gray-400" />
+                <span className="mx-1 text-white/55">•</span>
+                <BiMapPin className="mr-1 h-3.5 w-3.5 text-white/55" />
                 <span className="truncate max-w-[100px]">{weather.location}</span>
               </>
             )}
@@ -206,7 +206,7 @@ const WeatherDisplay: React.FC<WeatherDisplayProps> = ({ isMobile = false }) => 
   }
 
   return (
-    <div className="hidden md:flex items-center text-xs text-gray-500">
+    <div className="hidden md:flex items-center text-xs text-white/80">
       {weather.loading ? (
         <div className="flex items-center">
           <Skeleton className="h-3.5 w-3.5 mr-1.5 rounded-full" />
@@ -221,13 +221,13 @@ const WeatherDisplay: React.FC<WeatherDisplayProps> = ({ isMobile = false }) => 
         <div className="flex items-center">
           {getWeatherIcon(weather.weatherCode)}
           <span>{Math.round(weather.temperature)}°C</span>
-          <span className="mx-1 text-gray-400">•</span>
+          <span className="mx-1 text-white/55">•</span>
           <span className="hidden md:inline">{getWeatherCondition(weather.weatherCode)}</span>
-          <BiWind className="mx-1.5 h-3.5 w-3.5 text-gray-400 hidden md:inline-block" />
+          <BiWind className="mx-1.5 h-3.5 w-3.5 text-white/55 hidden md:inline-block" />
           <span className="hidden md:inline">{Math.round(weather.windSpeed)} km/h</span>
           {weather.location && (
             <>
-              <BiMapPin className="mx-1.5 h-3 w-3 text-gray-400 hidden md:inline-block" />
+              <BiMapPin className="mx-1.5 h-3 w-3 text-white/55 hidden md:inline-block" />
               <span className="hidden md:inline">{weather.location}</span>
             </>
           )}

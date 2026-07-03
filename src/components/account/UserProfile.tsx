@@ -54,15 +54,18 @@ export const UserProfile: React.FC<UserProfileProps> = ({ user, onUpdate }) => {
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-      <Card className="border-slate-200 shadow-sm">
+    <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
+      <Card className="rounded-[3px] border-gray-200 shadow-none">
         <CardContent className="p-4 sm:p-6">
-          <h3 className="text-base sm:text-lg font-semibold text-slate-800 mb-3 sm:mb-4">
-            Personal Information
-          </h3>
+          <div className="mb-4 flex items-center gap-2.5 sm:mb-5">
+            <span className="h-5 w-1.5 bg-[#fd5202]" />
+            <h3 className="font-display text-sm font-bold uppercase tracking-wide text-[#1a166b]">
+              Personal Information
+            </h3>
+          </div>
           <form onSubmit={handleNameSubmit} className="space-y-3 sm:space-y-4">
             <div className="space-y-1 sm:space-y-1.5">
-              <Label htmlFor="name" className="text-sm font-medium text-slate-700">
+              <Label htmlFor="name" className="text-sm font-medium text-[#1a166b]">
                 Full Name
               </Label>
               <Input
@@ -72,12 +75,12 @@ export const UserProfile: React.FC<UserProfileProps> = ({ user, onUpdate }) => {
                 onChange={handleNameChange}
                 placeholder="Enter your full name"
                 disabled={isSavingName}
-                className="bg-white border-slate-200 focus:border-[#fd5202] focus:ring-[#fd5202]/10 text-sm"
+                className="rounded-[3px] border-gray-200 bg-white text-sm focus:border-[#fd5202] focus:ring-[#fd5202]/10"
               />
             </div>
 
             <div className="space-y-1 sm:space-y-1.5">
-              <Label htmlFor="email" className="text-sm font-medium text-slate-700">
+              <Label htmlFor="email" className="text-sm font-medium text-[#1a166b]">
                 Email Address
               </Label>
               <Input
@@ -85,7 +88,7 @@ export const UserProfile: React.FC<UserProfileProps> = ({ user, onUpdate }) => {
                 type="email"
                 value={user.email || ''}
                 disabled
-                className="bg-slate-50 text-slate-500 cursor-not-allowed text-sm"
+                className="cursor-not-allowed rounded-[3px] bg-[#f4f4f7] text-sm text-gray-500"
               />
             </div>
 
@@ -93,7 +96,7 @@ export const UserProfile: React.FC<UserProfileProps> = ({ user, onUpdate }) => {
               <Button
                 type="submit"
                 disabled={isSavingName || name === (user.name ?? '')}
-                className="bg-[#fd5202] hover:bg-[#d64402] shadow-sm transition-colors w-full sm:w-auto text-sm"
+                className="w-full rounded-[3px] bg-[#fd5202] text-sm transition-colors hover:bg-[#c43d02] sm:w-auto"
               >
                 {isSavingName ? 'Saving...' : 'Save Changes'}
               </Button>
@@ -102,33 +105,36 @@ export const UserProfile: React.FC<UserProfileProps> = ({ user, onUpdate }) => {
         </CardContent>
       </Card>
 
-      <Card className="border-slate-200 shadow-sm">
+      <Card className="rounded-[3px] border-gray-200 shadow-none">
         <CardContent className="p-4 sm:p-6">
-          <h3 className="text-base sm:text-lg font-semibold text-slate-800 mb-3 sm:mb-4">
-            Account Status
-          </h3>
+          <div className="mb-4 flex items-center gap-2.5 sm:mb-5">
+            <span className="h-5 w-1.5 bg-[#fd5202]" />
+            <h3 className="font-display text-sm font-bold uppercase tracking-wide text-[#1a166b]">
+              Account Status
+            </h3>
+          </div>
 
           <div className="space-y-3 sm:space-y-4">
             <div className="flex items-start space-x-2 sm:space-x-3">
               <div className="mt-0.5">
                 <ShieldCheck
-                  className={`h-4 w-4 sm:h-5 sm:w-5 ${user.isEmailVerified ? 'text-green-500' : 'text-amber-500'}`}
+                  className={`h-4 w-4 sm:h-5 sm:w-5 ${user.isEmailVerified ? 'text-green-600' : 'text-amber-500'}`}
                 />
               </div>
               <div className="flex-1 space-y-1">
-                <div className="flex items-center flex-wrap gap-2">
-                  <h4 className="text-sm font-medium text-slate-700 mr-0">Email Verification</h4>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h4 className="mr-0 text-sm font-medium text-[#1a166b]">Email Verification</h4>
                   {user.isEmailVerified ? (
                     <Badge
                       variant="default"
-                      className="bg-green-100 text-green-800 hover:bg-green-100 shadow-sm text-xs"
+                      className="rounded-[3px] bg-green-100 text-xs text-green-800 hover:bg-green-100"
                     >
                       Verified
                     </Badge>
                   ) : (
                     <Badge
                       variant="outline"
-                      className="bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-50 shadow-sm text-xs"
+                      className="rounded-[3px] border-amber-200 bg-amber-50 text-xs text-amber-700 hover:bg-amber-50"
                     >
                       Pending
                     </Badge>
@@ -138,7 +144,7 @@ export const UserProfile: React.FC<UserProfileProps> = ({ user, onUpdate }) => {
                 {!user.isEmailVerified && (
                   <Button
                     variant="link"
-                    className="p-0 h-auto text-xs text-[#fd5202] hover:text-[#d64402] mt-1"
+                    className="mt-1 h-auto p-0 text-xs text-[#fd5202] hover:text-[#c43d02]"
                     onClick={handleResendVerification}
                   >
                     Resend verification email
@@ -147,14 +153,14 @@ export const UserProfile: React.FC<UserProfileProps> = ({ user, onUpdate }) => {
               </div>
             </div>
 
-            <div className="border-t border-slate-100 pt-3 sm:pt-4">
-              <div className="flex items-center justify-between flex-wrap gap-2">
+            <div className="border-t border-gray-100 pt-3 sm:pt-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h4 className="text-sm font-medium text-slate-700">Subscription Tier</h4>
+                  <h4 className="text-sm font-medium text-[#1a166b]">Subscription Tier</h4>
                 </div>
                 <Badge
                   variant="outline"
-                  className="capitalize bg-slate-50 text-slate-600 border-slate-200 shadow-sm text-xs"
+                  className="rounded-[3px] border-gray-200 bg-[#f4f4f7] text-xs capitalize text-gray-600"
                 >
                   {user.subscriptionTier || 'Free'}
                 </Badge>

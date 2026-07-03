@@ -7,12 +7,10 @@ import { format } from 'date-fns'
 import { useSearchParams } from 'next/navigation'
 import { BiCalendar, BiSearch, BiMenu, BiX, BiDownload } from 'react-icons/bi'
 
-import { BlogCategory, User as AuthUser } from '@/payload-types'
-import { Button } from '@/components/ui/button'
+import { BlogCategory } from '@/payload-types'
 import { useAuth } from '@/contexts/AuthContext'
 import { useSearchStore } from '@/store/searchStore'
 import SocialIcons from './SocialIcons'
-import WeatherDisplay from './WeatherDisplay'
 import UserAuth from './UserAuth'
 import DesktopNav from './DesktopNav'
 import CountryTabs, { CountryTabItem } from './CountryTabs'
@@ -41,6 +39,29 @@ const countries: CountryTabItem[] = [
   { label: 'Ethiopia', slug: 'ethiopia', code: 'ET' },
   { label: 'Eritrea', slug: 'eritrea', code: 'ER' },
 ]
+
+interface BrandLogo {
+  src: string
+  alt: string
+  width: number
+  height: number
+}
+
+const DEFAULT_BRAND: BrandLogo = {
+  src: '/logo-light.png',
+  alt: 'ADN TV News',
+  width: 2194,
+  height: 354,
+}
+
+// per-edition logo shown in the header when viewing a country edition
+const COUNTRY_BRAND: Record<string, BrandLogo> = {
+  ke: { src: '/country_logos/kenya-light.png', alt: 'ADN Kenya', width: 1712, height: 208 },
+  so: { src: '/country_logos/somalia-light.png', alt: 'ADN Somalia', width: 2014, height: 216 },
+  dj: { src: '/country_logos/djibouti-light.png', alt: 'ADN Djibouti', width: 2008, height: 213 },
+  et: { src: '/country_logos/ethiopia-light.png', alt: 'ADN Ethiopia', width: 2037, height: 216 },
+  er: { src: '/country_logos/eritrea-light.png', alt: 'ADN Eritrea', width: 1931, height: 211 },
+}
 
 const getInitials = (name?: string | null, email?: string | null): string => {
   if (name) {
@@ -81,8 +102,12 @@ const Header: React.FC<HeaderProps> = ({ initialCategories = [] }) => {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null)
   const [isInstallable, setIsInstallable] = useState(false)
 
-  const { countryPath } = useCountryPath()
+  const { countryPath, countryCode } = useCountryPath()
   const homeHref = countryPath || '/'
+
+  // keep the edition's logo while browsing that edition — including non-country pages
+  // like /account — by using the persisted country preference, not just the current URL
+  const brand = (countryCode && COUNTRY_BRAND[countryCode]) || DEFAULT_BRAND
 
   const today = new Date()
   const formattedDate = format(today, 'EEEE, MMMM d, yyyy')
@@ -114,17 +139,14 @@ const Header: React.FC<HeaderProps> = ({ initialCategories = [] }) => {
     }
 
     if (typeof globalThis.addEventListener === 'function') {
-      globalThis.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt as EventListener)
-      globalThis.addEventListener('appinstalled', handleAppInstalled as EventListener)
+      globalThis.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
+      globalThis.addEventListener('appinstalled', handleAppInstalled)
     }
 
     return () => {
       if (typeof globalThis.removeEventListener === 'function') {
-        globalThis.removeEventListener(
-          'beforeinstallprompt',
-          handleBeforeInstallPrompt as EventListener,
-        )
-        globalThis.removeEventListener('appinstalled', handleAppInstalled as EventListener)
+        globalThis.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
+        globalThis.removeEventListener('appinstalled', handleAppInstalled)
       }
     }
   }, [])
@@ -146,60 +168,26 @@ const Header: React.FC<HeaderProps> = ({ initialCategories = [] }) => {
   }
 
   return (
-    <header className="sticky top-0 z-[100] w-full bg-white shadow-sm overflow-x-hidden">
-      <div className="border-b border-gray-100">
-        <div className="container mx-auto w-full max-w-full px-3 sm:px-4">
-          <div className="flex items-center justify-between py-2">
-            <div className="lg:hidden">
-              <button
-                onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="flex h-10 w-10 items-center justify-center rounded-md text-gray-600 transition-colors hover:bg-gray-100 hover:text-[#fd5202]"
-                aria-label="Open main menu"
-              >
-                {isMenuOpen ? <BiX className="h-5 w-5" /> : <BiMenu className="h-5 w-5" />}
-              </button>
+    <header className="sticky top-0 z-[100] w-full overflow-x-hidden font-display">
+      {/* Tier 1 — utility strip (hidden on mobile; its contents live in the mobile menu) */}
+      <div className="hidden border-b border-white/10 bg-[#151257] text-white/85 md:block">
+        <div className="container mx-auto px-3 sm:px-4">
+          <div className="flex h-9 items-center gap-3 text-xs">
+            <div className="hidden shrink-0 items-center gap-1.5 md:flex">
+              <BiCalendar className="h-3.5 w-3.5 text-[#fd5202]" />
+              <span className="uppercase tracking-wide">{formattedDate}</span>
+            </div>
+            <span className="hidden h-4 w-px bg-white/20 md:block" />
+
+            <div className="min-w-0 flex-1">
+              <CountryTabs countries={countries} />
             </div>
 
-            <div className="hidden lg:block">
-              <Link href={homeHref}>
-                <Image
-                  src="/logo.png"
-                  alt="ADN TV News"
-                  width={200}
-                  height={45}
-                  className="h-[45px] w-auto"
-                />
-              </Link>
-            </div>
-
-            <div className="flex items-center justify-center space-x-6">
-              <div className="lg:hidden">
-                <Link href={homeHref}>
-                  <Image
-                    src="/logo.png"
-                    alt="ADN TV News"
-                    width={140}
-                    height={32}
-                    className="h-[32px] w-auto"
-                  />
-                </Link>
-              </div>
-
+            <div className="flex shrink-0 items-center gap-4">
               <div className="hidden md:block">
                 <SocialIcons />
               </div>
-
-              <div className="hidden md:flex items-center text-xs text-gray-500">
-                <BiCalendar className="mr-1.5 h-3.5 w-3.5" />
-                <span>{formattedDate}</span>
-              </div>
-            </div>
-
-            <div className="flex items-center space-x-4">
-              <div className="hidden md:block">
-                <WeatherDisplay />
-              </div>
-
+              <span className="hidden h-4 w-px bg-white/20 md:block" />
               <div className="hidden md:block">
                 <PushNotificationManager />
               </div>
@@ -207,34 +195,59 @@ const Header: React.FC<HeaderProps> = ({ initialCategories = [] }) => {
               {isInstallable && (
                 <button
                   onClick={handleInstallClick}
-                  className="hidden cursor-pointer md:flex items-center gap-2 px-1 py-1.5 text-gray-600 hover:text-[#fd5202] hover:bg-gray-100 rounded-md transition-colors"
+                  className="hidden cursor-pointer items-center gap-1.5 rounded-[2px] px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-white/85 transition-colors hover:bg-white/10 hover:text-white md:flex"
                 >
                   <BiDownload className="h-4 w-4" />
-                  <span className="text-xs">Install App</span>
+                  <span>Install App</span>
                 </button>
               )}
 
               <UserAuth />
-
-              <div className="lg:hidden">
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => setSearchOpen(!searchOpen)}
-                  className="text-gray-600 hover:text-[#fd5202]"
-                  aria-label="Search"
-                >
-                  <BiSearch className="h-5 w-5" />
-                </Button>
-              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="border-b border-gray-100/60 bg-white/95 backdrop-blur">
-        <DesktopNav categories={categories} />
-        <CountryTabs countries={countries} />
+      {/* Tier 2 — brand + primary nav */}
+      <div className="bg-[#1a166b] shadow-[0_2px_20px_rgba(18,16,63,0.35)]">
+        <div className="container mx-auto px-3 sm:px-4">
+          <div className="flex items-center gap-4 py-3 lg:gap-8">
+            <Link href={homeHref} className="min-w-0 shrink" aria-label={`${brand.alt} home`}>
+              <Image
+                src={brand.src}
+                alt={brand.alt}
+                width={brand.width}
+                height={brand.height}
+                priority
+                className="h-7 w-auto max-w-[150px] object-contain object-left sm:h-8 sm:max-w-[240px] lg:h-10 lg:max-w-none"
+              />
+            </Link>
+
+            <div className="hidden min-w-0 flex-1 lg:block">
+              <DesktopNav categories={categories} />
+            </div>
+
+            <div className="ml-auto flex items-center gap-1 lg:hidden">
+              <button
+                onClick={() => setSearchOpen(!searchOpen)}
+                className="flex h-10 w-10 items-center justify-center rounded-[3px] text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+                aria-label="Search"
+              >
+                <BiSearch className="h-5 w-5" />
+              </button>
+              <div className="md:hidden">
+                <UserAuth />
+              </div>
+              <button
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                className="flex h-10 w-10 items-center justify-center rounded-[3px] text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+                aria-label="Open main menu"
+              >
+                {isMenuOpen ? <BiX className="h-6 w-6" /> : <BiMenu className="h-6 w-6" />}
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <MobileSearch searchOpen={searchOpen} />
@@ -244,17 +257,15 @@ const Header: React.FC<HeaderProps> = ({ initialCategories = [] }) => {
         setIsMenuOpen={setIsMenuOpen}
         categories={categories}
         countries={countries}
-        user={user as AuthUser | null | undefined}
+        brand={brand}
+        homeHref={homeHref}
+        user={user}
         authLoading={authLoading}
         authLogout={authLogout}
         getInitials={getInitials}
         isInstallable={isInstallable}
         handleInstallClick={handleInstallClick}
       />
-
-      <div className="border-t border-gray-100/60 bg-white/95 backdrop-blur">
-        <CountryTabs countries={countries} isMobile={true} />
-      </div>
     </header>
   )
 }

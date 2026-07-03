@@ -46,23 +46,7 @@ const nextConfig = {
       .filter(Boolean)
       .join(' ')
 
-    const adAssetHeaders = [
-      '/podcast_ad/:path*',
-      '/bananapay_ad/:path*',
-      '/premier_ads/:path*',
-      '/esarif/:path*',
-    ].map((source) => ({
-      source,
-      headers: [
-        {
-          key: 'X-Robots-Tag',
-          value: 'noindex, noimageindex, noarchive',
-        },
-      ],
-    }))
-
     return [
-      ...adAssetHeaders,
       // Cache-Control headers for static assets in public folder
       {
         source: '/images/:path*',

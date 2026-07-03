@@ -7,7 +7,6 @@ import { motion } from 'framer-motion'
 import { BlogCategory } from '@/payload-types'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
-import { Separator } from '@/components/ui/separator'
 import { useCountryPath } from '@/hooks/useCountryPath'
 
 interface CategoryLinksProps {
@@ -74,8 +73,8 @@ const CategoryLinks: React.FC<CategoryLinksProps> = (props) => {
     key?: string,
   ) => {
     const commonClasses = isMobile
-      ? 'px-3 py-2 rounded-md text-gray-700 hover:bg-gray-50 hover:text-[#fd5202] block'
-      : 'text-gray-700 hover:text-[#fd5202] hover:bg-transparent rounded-md whitespace-nowrap shrink-0'
+      ? 'group flex items-center justify-between gap-2 border-b border-white/[0.06] px-4 py-3 text-white/80 hover:bg-white/[0.04] hover:text-white uppercase text-sm font-bold tracking-wide transition-colors'
+      : 'relative text-white/70 hover:text-white hover:bg-transparent rounded-none whitespace-nowrap shrink-0 uppercase text-[13px] font-semibold tracking-wide after:absolute after:inset-x-3 after:bottom-1 after:h-[2px] after:origin-left after:scale-x-0 after:bg-[#fd5202] after:transition-transform after:duration-200 hover:after:scale-x-100'
 
     const content = icon ? (
       <span className="flex items-center">
@@ -97,13 +96,12 @@ const CategoryLinks: React.FC<CategoryLinksProps> = (props) => {
     }
 
     return (
-      <Link
-        key={key}
-        href={href}
-        className={`${commonClasses} ${icon && isMobile ? 'flex items-center' : ''}`}
-        onClick={handleMobileLinkClick}
-      >
-        {content}
+      <Link key={key} href={href} className={commonClasses} onClick={handleMobileLinkClick}>
+        <span className="flex items-center gap-2">
+          {icon}
+          {text}
+        </span>
+        <ChevronRight className="h-4 w-4 shrink-0 text-white/25 transition-all group-hover:translate-x-0.5 group-hover:text-[#fd5202]" />
       </Link>
     )
   }
@@ -236,33 +234,39 @@ const CategoryLinks: React.FC<CategoryLinksProps> = (props) => {
   }, [scrollPosition, updateScrollState])
 
   if (isMobile) {
+    const homeHref = countryPath || '/'
     const mobileDynamicCategoryLinks = orderedDynamicCategoriesData.map((cat) =>
       renderCategoryLinkNode(cat, true),
     )
     return (
       <>
-        <div className="pt-2 pb-1" key="mobile-news-categories-header">
-          <p className="px-3 text-xs font-normal text-gray-500">News Categories</p>
-          {orderedDynamicCategoriesData.length === 0 &&
-            categories.length > 0 &&
-            skeletonPlaceholderKeys.map((key) => (
-              <Skeleton
-                key={`mobile-cat-skeleton-loading-${key}`}
-                className="h-10 w-full rounded-md mt-1"
-              />
-            ))}
-          {orderedDynamicCategoriesData.length === 0 &&
-            categories.length === 0 &&
-            skeletonPlaceholderKeys.map((key) => (
-              <Skeleton
-                key={`mobile-no-cat-skeleton-loading-${key}`}
-                className="h-10 w-full rounded-md mt-1"
-              />
-            ))}
-          {mobileDynamicCategoryLinks}
+        <div className="mb-3 flex items-center gap-2 px-4">
+          <span className="h-3.5 w-1.5 bg-[#fd5202]" />
+          <span className="font-display text-[11px] font-bold uppercase tracking-[0.22em] text-white/45">
+            Browse
+          </span>
         </div>
 
-        <Separator className="my-2" />
+        {renderLink(homeHref, 'Home', undefined, false, 'mobile-home')}
+
+        {orderedDynamicCategoriesData.length === 0 &&
+          categories.length > 0 &&
+          skeletonPlaceholderKeys.map((key) => (
+            <Skeleton
+              key={`mobile-cat-skeleton-loading-${key}`}
+              className="mx-4 my-2 h-8 rounded-[3px] bg-white/10"
+            />
+          ))}
+        {orderedDynamicCategoriesData.length === 0 &&
+          categories.length === 0 &&
+          skeletonPlaceholderKeys.map((key) => (
+            <Skeleton
+              key={`mobile-no-cat-skeleton-loading-${key}`}
+              className="mx-4 my-2 h-8 rounded-[3px] bg-white/10"
+            />
+          ))}
+
+        {mobileDynamicCategoryLinks}
 
         {renderLink('/podcasts', 'Podcasts', undefined, false, 'mobile-podcasts')}
         {renderLink('/videos', 'Videos', undefined, false, 'mobile-videos')}
@@ -299,30 +303,30 @@ const CategoryLinks: React.FC<CategoryLinksProps> = (props) => {
       <button
         type="button"
         onClick={() => scrollBy('left')}
-        className={`hidden md:flex absolute left-0 top-1/2 z-10 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-md ring-1 ring-gray-100 transition-opacity duration-200 ${
+        className={`hidden md:flex absolute left-0 top-1/2 z-20 h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-[#151257] shadow-md ring-1 ring-white/25 transition-opacity duration-200 hover:bg-[#100d45] ${
           canScrollLeft ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
         aria-label="Scroll left"
       >
-        <ChevronLeft className="h-5 w-5 text-gray-700" />
+        <ChevronLeft className="h-4 w-4 text-white" />
       </button>
       <button
         type="button"
         onClick={() => scrollBy('right')}
-        className={`hidden md:flex absolute right-0 top-1/2 z-10 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-md ring-1 ring-gray-100 transition-opacity duration-200 ${
+        className={`hidden md:flex absolute right-0 top-1/2 z-20 h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-[#151257] shadow-md ring-1 ring-white/25 transition-opacity duration-200 hover:bg-[#100d45] ${
           canScrollRight ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
         aria-label="Scroll right"
       >
-        <ChevronRight className="h-5 w-5 text-gray-700" />
+        <ChevronRight className="h-4 w-4 text-white" />
       </button>
 
       <div
-        className="pointer-events-none absolute left-0 top-0 hidden h-full w-24 bg-linear-to-r from-white via-white/90 to-transparent transition-opacity duration-200 md:block"
+        className="pointer-events-none absolute left-0 top-0 z-10 hidden h-full w-20 bg-linear-to-r from-[#1a166b] from-50% to-transparent transition-opacity duration-200 md:block"
         style={{ opacity: canScrollLeft ? 1 : 0 }}
       />
       <div
-        className="pointer-events-none absolute right-0 top-0 hidden h-full w-24 bg-linear-to-l from-white via-white/90 to-transparent transition-opacity duration-200 md:block"
+        className="pointer-events-none absolute right-0 top-0 z-10 hidden h-full w-20 bg-linear-to-l from-[#1a166b] from-50% to-transparent transition-opacity duration-200 md:block"
         style={{ opacity: canScrollRight ? 1 : 0 }}
       />
 

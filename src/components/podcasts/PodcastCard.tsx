@@ -5,7 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { Podcast } from '@/payload-types'
-import { Headphones, Play, Pause, Info, ThumbsUp } from 'lucide-react'
+import { Play, Pause, Info, ThumbsUp } from 'lucide-react'
 import {
   getPodcastDisplayTitle,
   getPodcastCoverImage,
@@ -138,9 +138,9 @@ export const PodcastCard: React.FC<PodcastCardProps> = ({ podcast, variant = 'de
 
   if (variant === 'compact') {
     return (
-      <div className="flex group bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition-all overflow-hidden relative">
+      <div className="group relative flex overflow-hidden rounded-[3px] bg-white shadow-[0_2px_10px_rgba(26,22,107,0.07)] transition-shadow hover:shadow-[0_8px_22px_rgba(26,22,107,0.14)]">
         {/* Cover Image */}
-        <div className="relative w-40 aspect-video flex-shrink-0 bg-slate-100">
+        <div className="relative w-40 aspect-video flex-shrink-0 bg-[#1a166b]/5">
           {coverImageUrl ? (
             <Image
               src={coverImageUrl}
@@ -150,8 +150,8 @@ export const PodcastCard: React.FC<PodcastCardProps> = ({ podcast, variant = 'de
               sizes="160px"
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center bg-slate-100">
-              <Headphones className="w-5 h-5 text-slate-400" />
+            <div className="w-full h-full flex items-center justify-center bg-[#1a166b]/5">
+              <span className="font-display text-sm font-extrabold uppercase text-[#fd5202]">ADN</span>
             </div>
           )}
           {/* Play Overlay */}
@@ -161,7 +161,7 @@ export const PodcastCard: React.FC<PodcastCardProps> = ({ podcast, variant = 'de
               variant="ghost"
               size="sm"
               onClick={handlePlayClick}
-              className="w-10 h-10 rounded-full cursor-pointer bg-black/60 text-white hover:bg-[#fd5202] hover:text-white p-0"
+              className="w-10 h-10 rounded-full cursor-pointer bg-[#fd5202] text-white hover:bg-[#c43d02] p-0"
             >
               {isCurrentlyPlaying ? (
                 <Pause className="w-5 h-5" />
@@ -174,7 +174,7 @@ export const PodcastCard: React.FC<PodcastCardProps> = ({ podcast, variant = 'de
 
         {/* Content */}
         <div className="flex flex-col gap-1 min-w-0 p-3 flex-1">
-          <h3 className="font-semibold text-sm text-gray-900 line-clamp-2 leading-tight group-hover:text-[#fd5202] transition-colors">
+          <h3 className="line-clamp-2 font-serif text-sm font-bold leading-[1.2] text-[#1a166b] group-hover:text-[#fd5202] transition-colors">
             <Link
               href={`/podcasts/${podcast.slug}`}
               className="hover:text-[#fd5202] transition-colors"
@@ -204,8 +204,8 @@ export const PodcastCard: React.FC<PodcastCardProps> = ({ podcast, variant = 'de
   }
 
   return (
-    <div className="group flex flex-col bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all overflow-hidden">
-      <div className="relative aspect-video w-full bg-slate-100">
+    <div className="group flex flex-col overflow-hidden rounded-[3px] bg-white shadow-[0_2px_10px_rgba(26,22,107,0.07)] transition-shadow duration-300 hover:shadow-[0_10px_28px_rgba(26,22,107,0.16)]">
+      <div className="relative aspect-video w-full bg-[#1a166b]/5">
         {/* Cover Image Section */}
         {coverImageUrl ? (
           <Image
@@ -216,8 +216,8 @@ export const PodcastCard: React.FC<PodcastCardProps> = ({ podcast, variant = 'de
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center bg-slate-100">
-            <Headphones className="w-8 h-8 text-slate-400" />
+          <div className="w-full h-full flex items-center justify-center bg-[#1a166b]/5">
+            <span className="font-display text-lg font-extrabold uppercase text-[#fd5202]">ADN</span>
           </div>
         )}
 
@@ -228,7 +228,7 @@ export const PodcastCard: React.FC<PodcastCardProps> = ({ podcast, variant = 'de
             variant="ghost"
             size="icon"
             onClick={handlePlayClick}
-            className="w-12 h-12 cursor-pointer rounded-full bg-black/60 text-white hover:bg-[#fd5202] hover:text-white backdrop-blur-sm transition-all transform hover:scale-110"
+            className="w-12 h-12 cursor-pointer rounded-full bg-[#fd5202] text-white hover:bg-[#c43d02] backdrop-blur-sm transition-all transform hover:scale-110"
           >
             {isCurrentlyPlaying ? <Pause className="w-6 h-6" /> : <Play className="w-6 h-6 ml-1" />}
           </Button>
@@ -236,12 +236,12 @@ export const PodcastCard: React.FC<PodcastCardProps> = ({ podcast, variant = 'de
 
         {/* Duration/Type Badge if needed */}
         {hasVideo && (
-          <div className="absolute bottom-2 right-2 bg-black/80 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
+          <div className="absolute bottom-2 right-2 bg-[#1a166b] px-2 py-0.5 font-display text-[10px] font-bold uppercase tracking-wider text-white">
             VIDEO
           </div>
         )}
         {!hasVideo && hasAudio && (
-          <div className="absolute bottom-2 right-2 bg-black/80 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
+          <div className="absolute bottom-2 right-2 bg-[#1a166b] px-2 py-0.5 font-display text-[10px] font-bold uppercase tracking-wider text-white">
             AUDIO
           </div>
         )}
@@ -250,7 +250,7 @@ export const PodcastCard: React.FC<PodcastCardProps> = ({ podcast, variant = 'de
       {/* Content */}
       <div className="flex flex-col gap-1 p-4">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="font-bold text-base text-gray-900 line-clamp-2 leading-tight group-hover:text-[#fd5202] transition-colors">
+          <h3 className="line-clamp-2 font-serif text-base font-bold leading-[1.2] text-[#1a166b] group-hover:text-[#fd5202] transition-colors">
             <Link
               href={`/podcasts/${podcast.slug}`}
               className="hover:text-[#fd5202] transition-colors"

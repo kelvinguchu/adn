@@ -30,7 +30,12 @@ export function ReferenceList({ references }: Readonly<ReferenceListProps>) {
 
   return (
     <section id="references" className="mt-12 border-t border-gray-200 pt-8">
-      <h3 className="text-xl font-bold text-gray-900 mb-6">References</h3>
+      <header className="mb-6 flex items-center gap-3">
+        <span className="h-6 w-1.5 bg-[#fd5202]" />
+        <h3 className="font-display text-lg font-bold uppercase tracking-wide text-[#1a166b]">
+          References
+        </h3>
+      </header>
       <ol className="space-y-4 text-sm text-gray-700">
         {references.map((reference, index) => {
           const key =
@@ -56,11 +61,11 @@ export function ReferenceList({ references }: Readonly<ReferenceListProps>) {
               key={key}
               className="flex gap-4 pb-4 border-b border-gray-100 last:border-0 last:pb-0"
             >
-              <span className="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-[#fd5202]/10 text-[#fd5202] text-xs font-semibold">
+              <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-[2px] bg-[#1a166b] font-display text-xs font-bold text-white">
                 {index + 1}
               </span>
               <div className="flex-1 space-y-1">
-                <div className="font-semibold text-gray-900">{reference.title}</div>
+                <div className="font-serif font-bold text-[#1a166b]">{reference.title}</div>
                 {reference.publication && (
                   <div className="text-gray-600 italic">{reference.publication}</div>
                 )}

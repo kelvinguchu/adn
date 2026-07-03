@@ -62,7 +62,7 @@ export default async function VideoDetailPage({ params }: VideoDetailPageProps) 
     .slice(0, 5)
 
   return (
-    <main className="min-h-screen bg-gray-50 pb-16">
+    <main className="min-h-screen bg-[#f4f4f7] pb-16">
       {/* Video section - edge-to-edge on mobile */}
       <div className="lg:container lg:mx-auto lg:px-4 lg:pt-6">
         <div className="flex flex-col lg:grid lg:gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">

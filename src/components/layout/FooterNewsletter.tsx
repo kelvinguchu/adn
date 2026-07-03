@@ -85,81 +85,72 @@ export function FooterNewsletter() {
   }
 
   return (
-    <div className="border-t border-slate-800 mt-6 sm:mt-10 pt-6 sm:pt-8">
-      <div className="max-w-2xl mx-auto text-center">
-        <h4 className="text-lg sm:text-xl font-bold text-white mb-2">
-          Stay Updated with African News
-        </h4>
-        <p className="text-slate-300 text-sm mb-6">
-          Get the latest breaking news and analysis delivered to your inbox.
-        </p>
-
-        <form onSubmit={handleNewsletterSubmit} className="max-w-sm mx-auto">
-          <div className="flex flex-col sm:flex-row gap-3">
-            <div className="relative flex-1">
-              <Input
-                type="email"
-                placeholder="Enter your email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                disabled={isSubscribing}
-                className="h-10 pl-10 bg-slate-800 border-slate-700 text-white placeholder:text-slate-400 focus:border-[#fd5202] focus:ring-[#fd5202]/20"
-              />
-              <Mail className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
-            </div>
-            <Button
-              type="submit"
-              disabled={isSubscribing || !email.trim()}
-              className="h-10 px-6 bg-[#fd5202] hover:bg-[#c43d02] text-white border-0"
-            >
-              {isSubscribing ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Subscribing...
-                </>
-              ) : (
-                'Subscribe'
-              )}
-            </Button>
+    <div className="w-full font-display">
+      <form onSubmit={handleNewsletterSubmit}>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <div className="relative flex-1">
+            <Input
+              type="email"
+              placeholder="Enter your email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              disabled={isSubscribing}
+              className="h-12 rounded-none border-white/15 bg-white/5 pl-11 text-white placeholder:text-white/40 focus:border-[#fd5202] focus:ring-[#fd5202]/20"
+            />
+            <Mail className="absolute left-4 top-4 h-4 w-4 text-white/40" />
           </div>
+          <Button
+            type="submit"
+            disabled={isSubscribing || !email.trim()}
+            className="h-12 rounded-none border-0 bg-[#fd5202] px-8 text-sm font-bold uppercase tracking-wide text-white hover:bg-[#c43d02]"
+          >
+            {isSubscribing ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                Subscribing…
+              </>
+            ) : (
+              'Subscribe'
+            )}
+          </Button>
+        </div>
 
-          {subscriptionMessage && (
-            <Alert
-              className={`mt-4 ${
+        {subscriptionMessage && (
+          <Alert
+            className={`mt-4 rounded-none ${
+              subscriptionMessage.type === 'success'
+                ? 'border-green-500/20 bg-green-500/10 text-green-400'
+                : subscriptionMessage.type === 'error'
+                  ? 'border-red-500/20 bg-red-500/10 text-red-400'
+                  : 'border-blue-500/20 bg-blue-500/10 text-blue-400'
+            }`}
+          >
+            {subscriptionMessage.type === 'success' ? (
+              <CheckCircle className="h-4 w-4 text-green-400" />
+            ) : (
+              <AlertCircle
+                className={`h-4 w-4 ${subscriptionMessage.type === 'error' ? 'text-red-400' : 'text-blue-400'}`}
+              />
+            )}
+            <AlertDescription
+              className={
                 subscriptionMessage.type === 'success'
-                  ? 'border-green-500/20 bg-green-500/10 text-green-400'
+                  ? 'text-green-400'
                   : subscriptionMessage.type === 'error'
-                    ? 'border-red-500/20 bg-red-500/10 text-red-400'
-                    : 'border-blue-500/20 bg-blue-500/10 text-blue-400'
-              }`}
+                    ? 'text-red-400'
+                    : 'text-blue-400'
+              }
             >
-              {subscriptionMessage.type === 'success' ? (
-                <CheckCircle className="h-4 w-4 text-green-400" />
-              ) : subscriptionMessage.type === 'error' ? (
-                <AlertCircle className="h-4 w-4 text-red-400" />
-              ) : (
-                <AlertCircle className="h-4 w-4 text-blue-400" />
-              )}
-              <AlertDescription
-                className={
-                  subscriptionMessage.type === 'success'
-                    ? 'text-green-400'
-                    : subscriptionMessage.type === 'error'
-                      ? 'text-red-400'
-                      : 'text-blue-400'
-                }
-              >
-                {subscriptionMessage.text}
-              </AlertDescription>
-            </Alert>
-          )}
-        </form>
+              {subscriptionMessage.text}
+            </AlertDescription>
+          </Alert>
+        )}
+      </form>
 
-        <p className="text-slate-400 text-xs mt-4">
-          Join our community of informed readers. Unsubscribe anytime.
-        </p>
-      </div>
+      <p className="mt-3 text-xs text-white/40">
+        Join our community of informed readers. Unsubscribe anytime.
+      </p>
     </div>
   )
 }

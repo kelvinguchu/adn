@@ -92,8 +92,11 @@ export function TableOfContents({ items }: Readonly<TableOfContentsProps>) {
 
   return (
     <nav aria-label="Table of contents" className="space-y-3">
-      <header className="pb-2 hidden md:block border-b border-border">
-        <h2 className="text-sm font-semibold tracking-tight px-4 md:px-0">Content</h2>
+      <header className="hidden items-center gap-2.5 border-b border-gray-200 pb-2.5 md:flex">
+        <span className="h-4 w-1.5 bg-[#fd5202]" />
+        <h2 className="font-display text-xs font-bold uppercase tracking-wide text-[#1a166b]">
+          Contents
+        </h2>
       </header>
 
       <ul className="space-y-0.5">
@@ -108,11 +111,9 @@ export function TableOfContents({ items }: Readonly<TableOfContentsProps>) {
                 href={`#${item.id}`}
                 onClick={(e) => handleClick(e, item.id)}
                 className={cn(
-                  'group relative flex items-start gap-2 rounded-lg px-3 py-2.5 text-sm transition-all duration-200',
+                  'group relative flex items-start gap-2 rounded-[2px] px-3 py-2.5 text-sm text-gray-600 transition-all duration-200',
                   'hover:bg-[#fd5202]/10 hover:text-[#fd5202]',
-                  isActive &&
-                    'bg-[#fd5202]/10 text-[#fd5202] font-medium border-l-2 border-[#fd5202]',
-                  !isFirstLevel && 'text-sm',
+                  isActive && 'bg-[#fd5202]/10 font-semibold text-[#fd5202] border-l-2 border-[#fd5202]',
                 )}
                 style={{ paddingLeft: `${12 + depthPadding}px` }}
               >
@@ -120,10 +121,8 @@ export function TableOfContents({ items }: Readonly<TableOfContentsProps>) {
                 {!isFirstLevel && (
                   <ChevronRight
                     className={cn(
-                      'h-3.5 w-3.5 flex-shrink-0 mt-0.5 transition-all duration-200',
-                      isActive
-                        ? 'text-[#fd5202]'
-                        : 'text-muted-foreground group-hover:translate-x-0.5',
+                      'mt-0.5 h-3.5 w-3.5 flex-shrink-0 transition-all duration-200',
+                      isActive ? 'text-[#fd5202]' : 'text-gray-400 group-hover:translate-x-0.5',
                     )}
                   />
                 )}
@@ -134,10 +133,8 @@ export function TableOfContents({ items }: Readonly<TableOfContentsProps>) {
                 {isFirstLevel && (
                   <span
                     className={cn(
-                      'flex-shrink-0 rounded-md px-1.5 py-0.5 text-xs font-medium transition-colors duration-200',
-                      isActive
-                        ? 'bg-[#fd5202]/20 text-[#fd5202]'
-                        : 'bg-secondary text-secondary-foreground',
+                      'flex-shrink-0 rounded-[2px] px-1.5 py-0.5 font-display text-[11px] font-bold tracking-wide transition-colors duration-200',
+                      isActive ? 'bg-[#fd5202] text-white' : 'bg-[#f4f4f7] text-gray-500',
                     )}
                   >
                     {String(index + 1).padStart(2, '0')}
@@ -150,8 +147,8 @@ export function TableOfContents({ items }: Readonly<TableOfContentsProps>) {
       </ul>
 
       {/* Visual flourish */}
-      <div className="pt-3 border-t border-border">
-        <p className="text-xs text-muted-foreground text-center">
+      <div className="border-t border-gray-200 pt-3">
+        <p className="text-center text-xs text-gray-400">
           {items.length} {items.length === 1 ? 'section' : 'sections'}
         </p>
       </div>

@@ -44,7 +44,7 @@ export const VideoSearchBar: React.FC<VideoSearchBarProps> = ({ defaultValue = '
           value={value}
           onChange={(event) => setValue(event.target.value)}
           placeholder="Search videos"
-          className="w-full pl-10 pr-9"
+          className="h-11 w-full rounded-[3px] border-transparent bg-white pl-10 pr-9 text-slate-900 placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-[#fd5202]"
         />
         {value && (
           <button
@@ -57,7 +57,7 @@ export const VideoSearchBar: React.FC<VideoSearchBarProps> = ({ defaultValue = '
           </button>
         )}
       </div>
-      <Button type="submit" className="bg-[#fd5202] text-white hover:bg-[#c43d02]">
+      <Button type="submit" className="h-11 rounded-[3px] bg-[#fd5202] px-5 text-white hover:bg-[#c43d02]">
         <Search className="h-5 w-5" />
         <span className="sr-only">Search videos</span>
       </Button>

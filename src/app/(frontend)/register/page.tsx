@@ -19,8 +19,8 @@ function RegisterClientBoundary() {
 
   if (authLoading || (!authLoading && user)) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-slate-50">
-        <div className="animate-pulse text-slate-500 text-sm">Loading...</div>
+      <div className="flex items-center justify-center min-h-screen bg-[#f4f4f7]">
+        <div className="animate-pulse text-gray-500 text-sm">Loading...</div>
       </div>
     )
   }
@@ -29,11 +29,11 @@ function RegisterClientBoundary() {
 
 export default function RegisterPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-slate-50 pb-12 pt-16 sm:pt-24">
+    <div className="flex flex-col min-h-screen bg-[#f4f4f7] pb-12 pt-16 sm:pt-24">
       <Suspense
         fallback={
           <div className="flex items-center justify-center flex-grow">
-            <div className="animate-pulse text-slate-500 text-sm">Loading page content...</div>
+            <div className="animate-pulse text-gray-500 text-sm">Loading page content...</div>
           </div>
         }
       >

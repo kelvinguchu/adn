@@ -35,7 +35,7 @@ const MinimalTriggerButton: React.FC<MinimalTriggerProps> = ({
 }) => (
   <button
     onClick={onClick}
-    className={`inline-flex items-center space-x-2 text-[#fd5202] hover:text-[#d64402] transition-colors ${className}`}
+    className={`inline-flex items-center space-x-2 text-[#fd5202] hover:text-[#c43d02] transition-colors ${className}`}
     title={isCurrentlyPlaying ? 'Pause audio' : 'Play audio'}
   >
     {isCurrentlyPlaying ? (
@@ -43,7 +43,9 @@ const MinimalTriggerButton: React.FC<MinimalTriggerProps> = ({
     ) : (
       <Play className={ICON_SIZE_CLASSES[size]} />
     )}
-    {label ? <span className="text-sm font-medium">{label}</span> : null}
+    {label ? (
+      <span className="font-display text-sm font-bold uppercase tracking-wide">{label}</span>
+    ) : null}
   </button>
 )
 
@@ -62,7 +64,7 @@ const IconTriggerButton: React.FC<IconTriggerProps> = ({
 }) => (
   <button
     onClick={onClick}
-    className={`inline-flex items-center justify-center ${SIZE_CLASSES[size]} bg-[#fd5202] hover:bg-[#d64402] text-white rounded-full transition-all hover:scale-105 ${className}`}
+    className={`inline-flex items-center justify-center ${SIZE_CLASSES[size]} bg-[#fd5202] hover:bg-[#c43d02] text-white rounded-full transition-all hover:scale-105 ${className}`}
     title={isCurrentlyPlaying ? 'Pause audio' : 'Play audio'}
   >
     {isCurrentlyPlaying ? (
@@ -92,10 +94,10 @@ const DefaultTriggerButton: React.FC<DefaultTriggerProps> = ({
 }) => (
   <button
     onClick={onClick}
-    className={`inline-flex items-center space-x-2 px-4 py-2 bg-[#fd5202] hover:bg-[#d64402] text-white rounded-lg transition-all hover:scale-105 ${className}`}
+    className={`inline-flex items-center space-x-2 px-4 py-2 bg-[#fd5202] hover:bg-[#c43d02] text-white rounded-[3px] transition-all hover:scale-105 ${className}`}
   >
     <Volume2 className={ICON_SIZE_CLASSES[size]} />
-    <span className="text-sm font-medium">{label}</span>
+    <span className="font-display text-sm font-bold uppercase tracking-wide">{label}</span>
     {isCurrentTrack ? (
       <div className="flex items-center space-x-1">
         <div

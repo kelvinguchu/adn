@@ -5,7 +5,7 @@ import HeaderServer from '@/components/layout/HeaderServer'
 import Footer from '@/components/layout/Footer'
 
 import NewsletterPopup from '@/components/NewsletterPopup'
-import { Source_Sans_3 } from 'next/font/google'
+import { Source_Sans_3, Archivo, Fraunces } from 'next/font/google'
 import { AuthProvider } from '@/contexts/AuthContext'
 import { QueryProvider } from '@/components/providers/QueryProvider'
 import { AudioPlayerProvider } from '@/contexts/AudioPlayerContext'
@@ -24,6 +24,20 @@ const sourceSans3 = Source_Sans_3({
   subsets: ['latin'],
   weight: ['300', '400', '500', '600', '700'],
   variable: '--font-source-sans-3',
+  display: 'swap',
+})
+
+const archivo = Archivo({
+  subsets: ['latin'],
+  weight: ['600', '700', '800', '900'],
+  variable: '--font-archivo',
+  display: 'swap',
+})
+
+const fraunces = Fraunces({
+  subsets: ['latin'],
+  weight: ['600', '700', '900'],
+  variable: '--font-fraunces',
   display: 'swap',
 })
 
@@ -214,7 +228,11 @@ export default function RootLayout({ children }: { readonly children: React.Reac
   }
 
   return (
-    <html lang="en" suppressHydrationWarning className={`scroll-smooth ${sourceSans3.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`scroll-smooth ${sourceSans3.variable} ${archivo.variable} ${fraunces.variable}`}
+    >
       <head>
         <link rel="manifest" href="/manifest.json" />
         <meta name="apple-mobile-web-app-capable" content="yes" />

@@ -108,11 +108,20 @@ export interface CountryPathState {
 
 export const useCountryPath = (): CountryPathState => {
   const pathname = usePathname()
-  const [storedPath, setStoredPath] = useState<NullableCountryPath>(() =>
-    readPreferredCountryPath(),
-  )
+  // Start empty so the first client render matches the server (which has no cookie);
+  // the preferred-country cookie is read after mount in the effect below to avoid a
+  // hydration mismatch on the header nav/logo hrefs.
+  const [storedPath, setStoredPath] = useState<NullableCountryPath>('')
 
-  const detectedPath = useMemo<NullableCountryPath>(() => {
+  // The shared header lives in a static layout, so `usePathname()` (and the cookie) can
+  // differ between the server HTML and the first client render. Resolve the country only
+  // after mount so SSR and hydration always agree, then update client-side.
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  const rawDetectedPath = useMemo<NullableCountryPath>(() => {
     if (!pathname) {
       return ''
     }
@@ -135,10 +144,10 @@ export const useCountryPath = (): CountryPathState => {
   }, [pathname])
 
   useEffect(() => {
-    if (detectedPath) {
-      if (storedPath !== detectedPath) {
-        setStoredPath(detectedPath)
-        writePreferredCountryPath(detectedPath)
+    if (rawDetectedPath) {
+      if (storedPath !== rawDetectedPath) {
+        setStoredPath(rawDetectedPath)
+        writePreferredCountryPath(rawDetectedPath)
       }
       return
     }
@@ -152,9 +161,11 @@ export const useCountryPath = (): CountryPathState => {
     if (cookieValue) {
       setStoredPath(cookieValue)
     }
-  }, [detectedPath, storedPath])
+  }, [rawDetectedPath, storedPath])
 
-  const countryPath = detectedPath || storedPath
+  // Before mount both the server and the client render an empty (country-less) state.
+  const detectedPath: NullableCountryPath = mounted ? rawDetectedPath : ''
+  const countryPath = mounted ? rawDetectedPath || storedPath : ''
   const countryCode: NullableCountryCode = countryPath ? COUNTRY_PATH_TO_CODE[countryPath] : null
 
   const setCountryPath = (value: NullableCountryPath) => {

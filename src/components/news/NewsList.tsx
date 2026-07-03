@@ -1,9 +1,10 @@
 import React from 'react'
 import Link from 'next/link'
-import { ListFilter, ArrowLeft } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { BlogPost } from '@/payload-types'
 import { cn } from '@/lib/utils'
 import { NewsCard } from './NewsCard'
+import { NewsSort } from './NewsSort'
 import { SearchInput } from '@/components/common/SearchInput'
 import {
   Pagination,
@@ -129,6 +130,15 @@ export const NewsList: React.FC<NewsListProps> = async ({ searchParams = {} }) =
 
   const pages = getVisiblePageNumbers(currentPage, totalPages)
 
+  const sortOptions = SORT_OPTIONS.map((option) => ({
+    value: option.value,
+    label: option.label,
+    href: createUrl(searchParams, {
+      sort: option.value === '-createdAt' ? null : option.value,
+      page: null,
+    }),
+  }))
+
   return (
     <div className="container mx-auto px-4 py-6 sm:py-8 md:py-12">
       {reporterName && (
@@ -143,55 +153,27 @@ export const NewsList: React.FC<NewsListProps> = async ({ searchParams = {} }) =
         </div>
       )}
 
-      <div className="mb-6 sm:mb-8 md:mb-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 sm:gap-6">
-        <div>
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-sans font-bold text-gray-900 mb-1 sm:mb-2">
-            {reporterName ? `Articles by ${reporterName}` : 'Latest News'}
-          </h1>
-          <p className="text-gray-600 text-sm sm:text-base md:text-lg">
-            {reporterName
-              ? `Browse all articles written by ${reporterName}.`
-              : 'Stay updated with our most recent articles and insights.'}
-          </p>
+      <div className="mb-6 flex flex-col gap-4 md:mb-8 md:flex-row md:items-end md:justify-between md:gap-6">
+        <div className="flex items-center gap-3">
+          <span className="h-9 w-1.5 shrink-0 bg-[#fd5202]" />
+          <div>
+            <span className="block font-display text-[10px] font-bold uppercase tracking-[0.25em] text-[#fd5202]">
+              {reporterName ? 'Reporter' : 'News'}
+            </span>
+            <h1 className="font-display text-2xl font-extrabold uppercase leading-none tracking-tight text-[#1a166b] sm:text-3xl">
+              {reporterName ? `Articles by ${reporterName}` : 'Latest News'}
+            </h1>
+          </div>
         </div>
 
-        <div className="flex w-full flex-col items-center gap-3 sm:flex-row sm:items-center sm:gap-4 md:w-auto">
+        <div className="flex w-full items-center gap-2 md:w-auto">
           <SearchInput
-            inputClassName="h-9 sm:h-10 w-full bg-white shadow-sm text-sm"
-            className="w-full sm:flex-grow"
+            hideButton
+            inputClassName="h-10 w-full rounded-[3px] border-gray-200 bg-white text-sm focus-visible:ring-1 focus-visible:ring-[#fd5202]"
+            className="min-w-0 flex-1 md:w-64 md:flex-none"
             redirectPath="/news"
           />
-
-          <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
-            <div className="flex items-center text-xs uppercase tracking-wide text-gray-500 sm:text-sm">
-              <ListFilter className="mr-2 h-4 w-4" /> Sort
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {SORT_OPTIONS.map((option) => {
-                const isActive =
-                  option.value === sortBy || (!searchParams.sort && option.value === '-createdAt')
-                const href = createUrl(searchParams, {
-                  sort: option.value === '-createdAt' ? null : option.value,
-                  page: null,
-                })
-
-                return (
-                  <Link
-                    key={option.value}
-                    href={href}
-                    className={cn(
-                      'rounded-full border px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm',
-                      isActive
-                        ? 'border-[#fd5202] bg-[#fd5202] text-white shadow-sm'
-                        : 'border-gray-200 bg-white text-gray-600 hover:border-[#fd5202] hover:text-[#fd5202]',
-                    )}
-                  >
-                    {option.label}
-                  </Link>
-                )
-              })}
-            </div>
-          </div>
+          <NewsSort value={sortBy} options={sortOptions} />
         </div>
       </div>
 
